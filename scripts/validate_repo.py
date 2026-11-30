@@ -93,21 +93,15 @@ known_logic = {'编年', '层级', '编目', '字母表', '地理'}
 case_meta = {}
 
 def fm_scalar(front, key):
-    match = re.search(rf'(?m)^{re.escape(key)}:\s*(.+?)\s*        print('ERROR:',i)
-    sys.exit(1)
-print(f'OK: {len(files)} markdown documents, {len(logic_files)} logic definitions, {len(label_dirs)} case labels, no broken local links, no images in 01/.')
-, front)
-    return match.group(1).strip().strip('"\'' ) if match else None
+    match = re.search(rf'(?m)^{re.escape(key)}:\s*(.+?)\s*$', front)
+    return match.group(1).strip().strip("\"'") if match else None
 
 def fm_string_array(front, key):
-    match = re.search(rf'(?m)^{re.escape(key)}:\s*\[([^\]\n]*)\]\s*        print('ERROR:',i)
-    sys.exit(1)
-print(f'OK: {len(files)} markdown documents, {len(logic_files)} logic definitions, {len(label_dirs)} case labels, no broken local links, no images in 01/.')
-, front)
+    match = re.search(rf'(?m)^{re.escape(key)}:\s*\[([^\]\n]*)\]\s*$', front)
     if not match:
         return None
     value = match.group(1).strip()
-    return [s.strip().strip('"\'' ) for s in value.split(',') if s.strip()] if value else []
+    return [v.strip().strip("\"'") for v in value.split(',') if v.strip()] if value else []
 
 for f in case_docs:
     body = f.read_text(encoding='utf-8')
