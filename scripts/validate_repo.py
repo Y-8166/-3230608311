@@ -85,6 +85,109 @@ for needed in ('README.md', '案例索引.md', '案例分析模板.md'):
     if not (CASE / needed).is_file():
         issues.append(f'missing 02/ document: {needed}')
 
+# P2 CASE metadata and cross-reference validation (no YAML dependency).
+# This checks a deliberately narrow, stable subset of our simple frontmatter.
+CASE_RECORD_DIR = CASE / '案例记录'
+case_docs = sorted(CASE_RECORD_DIR.glob('CASE-*.md'))
+known_logic = {'编年', '层级', '编目', '字母表', '地理'}
+case_meta = {}
+
+def fm_scalar(front, key):
+    match = re.search(rf'(?m)^{re.escape(key)}:\s*(.+?)\s*        print('ERROR:',i)
+    sys.exit(1)
+print(f'OK: {len(files)} markdown documents, {len(logic_files)} logic definitions, {len(label_dirs)} case labels, no broken local links, no images in 01/.')
+, front)
+    return match.group(1).strip().strip('"\'' ) if match else None
+
+def fm_string_array(front, key):
+    match = re.search(rf'(?m)^{re.escape(key)}:\s*\[([^\]\n]*)\]\s*        print('ERROR:',i)
+    sys.exit(1)
+print(f'OK: {len(files)} markdown documents, {len(logic_files)} logic definitions, {len(label_dirs)} case labels, no broken local links, no images in 01/.')
+, front)
+    if not match:
+        return None
+    value = match.group(1).strip()
+    return [s.strip().strip('"\'' ) for s in value.split(',') if s.strip()] if value else []
+
+for f in case_docs:
+    body = f.read_text(encoding='utf-8')
+    parts = body.split('---', 2)
+    if len(parts) < 3 or parts[0].strip():
+        issues.append(f'CASE missing frontmatter: {f.relative_to(ROOT)}')
+        continue
+    front = parts[1]
+    case_id = fm_scalar(front, 'case_id')
+    filename_id = re.search(r'CASE-\d{4}', f.name)
+    if not filename_id or case_id != filename_id.group():
+        issues.append(f'CASE ID disagrees with filename: {f.relative_to(ROOT)}')
+        continue
+    if case_id in case_meta:
+        issues.append(f'duplicate CASE ID: {case_id}')
+        continue
+    case_meta[case_id] = (f, front)
+    required = ('case_title', 'source_id', 'logic_primary', 'type_primary',
+                'classification_status', 'image_status', 'data_status', 'evidence_level', 'updated')
+    for key in required:
+        if not fm_scalar(front, key):
+            issues.append(f'CASE {case_id} missing field: {key}')
+    for key in ('logic_secondary', 'type_secondary', 'related_cases', 'project_refs'):
+        if fm_string_array(front, key) is None:
+            issues.append(f'CASE {case_id} missing list field: {key}')
+    logic = fm_scalar(front, 'logic_primary')
+    if logic not in known_logic:
+        issues.append(f'CASE {case_id} invalid primary logic: {logic}')
+    typ = fm_scalar(front, 'type_primary')
+    if typ and not (CASE / typ / '00-标签说明.md').is_file():
+        issues.append(f'CASE {case_id} unknown primary type: {typ}')
+    status = fm_scalar(front, 'classification_status')
+    if status not in {'slide-supported', 'review-needed', 'provisional-no-image'}:
+        issues.append(f'CASE {case_id} invalid classification status: {status}')
+    if fm_scalar(front, 'image_status') == 'slide-thumbnail':
+        img = fm_scalar(front, 'image_path')
+        if not img or not (f.parent / img).is_file():
+            issues.append(f'CASE {case_id} thumbnail missing: {img}')
+    for ref in fm_string_array(front, 'logic_secondary') or []:
+        if ref not in known_logic:
+            issues.append(f'CASE {case_id} unknown secondary logic: {ref}')
+
+expected_case_ids = {f'CASE-{n:04d}' for n in range(1, 17)}
+if set(case_meta) != expected_case_ids:
+    issues.append(f'02/ expected sixteen unique CASE files: {sorted(set(case_meta) ^ expected_case_ids)}')
+
+case_index = CASE / '案例索引.md'
+index_text = case_index.read_text(encoding='utf-8') if case_index.is_file() else ''
+for case_id in sorted(expected_case_ids | {'CASE-0017'}):
+    if not re.search(r'\|\s*\[' + case_id + r'\]\(', index_text):
+        issues.append(f'case index missing unique row: {case_id}')
+if len(re.findall(r'(?m)^\|\s*(?:<img|\*暂无).*\|\s*\[CASE-\d{4}\]\(', index_text)) != 17:
+    issues.append('case index expected exactly 17 CASE rows')
+
+for f in logic_files:
+    front_parts = f.read_text(encoding='utf-8').split('---', 2)
+    if len(front_parts) < 3:
+        issues.append(f'logic definition missing metadata: {f.relative_to(ROOT)}')
+        continue
+    support = fm_string_array(front_parts[1], 'supporting_cases')
+    if support is None:
+        issues.append(f'logic definition missing supporting_cases: {f.relative_to(ROOT)}')
+        continue
+    for case_id in support:
+        if case_id not in case_meta:
+            issues.append(f'logic supporting CASE missing: {case_id}')
+        elif fm_scalar(case_meta[case_id][1], 'logic_primary') != {
+            '01': '编年', '02': '层级', '03': '编目', '04': '字母表', '05': '地理'
+        }[f.name[:2]]:
+            issues.append(f'logic supporting CASE does not match main logic: {f.name} -> {case_id}')
+
+word_cloud = CASE / '11-文字可视化' / '00-标签说明.md'
+cloud_text = word_cloud.read_text(encoding='utf-8') if word_cloud.is_file() else ''
+for needed in ('case_id=CASE-0017', 'type_primary=17-词云信息图-Word-Cloud-Infographic',
+               'type_parent=11-文字可视化', 'classification_status=provisional-no-image'):
+    if needed not in cloud_text:
+        issues.append(f'CASE-0017 inline metadata missing: {needed}')
+if list(CASE_RECORD_DIR.glob('CASE-0017*.md')):
+    issues.append('CASE-0017 must remain inline in the existing type document')
+
 if issues:
     for i in issues:
         print('ERROR:',i)
