@@ -28,3 +28,15 @@
 - [03 ISOTYPE 专项](../03-ISOTYPE信息图/README.md) · [返回仓库首页](../README.md)
 
 标签目录层级参考了对方仓库的分类入口。[对方的 02 标签目录](https://github.com/fengbaifan/Infographic-Style-Repository/blob/111a6b42c7f6da436a5ad1ab82b9a40557f365dc/02-信息图形类型案例/README.md)
+
+## 02 专属作品案例的检索与经验提取（2026-11-30）
+
+**主库对象**：完整信息图作品，而非纯插画风格、单个图符或孤立的知觉刺激。已有[CASE 总索引](案例索引.md)是正式案例的唯一权威入口；[17 种表现标签](README.md)按主表现形式分组。每个 CASE 先核对原图证据、主数据逻辑（五选一）、主表现标签及可选辅助标签，再分析 A–E：数据组织、统计与计算、视觉编码、信息架构、视觉叙事。
+
+**已有证据**：CASE-0001–0016 为 73 页课件里的缩图初步观察；CASE-0017 是尚未取得原图、词频和正式数据的词云研究条目。不能把已建档数等同于可复原原始数据的案例数。
+
+**检索字段**：`case_id / primary_logic / secondary_logics / primary_type / secondary_types / source_ref / image_status / data_status / evidence_level / analysis_link`。这些字段是整理方向，尚未形成完整结构化数据表；不为了填满模板而发明作者、数值或风格。
+
+**研究成果回写**：仅把实际图上支持的形式规律与边界写入相关原有标签文件／案例记录；统计计算由[04](../04-统计图形分析/README.md)专门解释，图符由[03](../03-ISOTYPE信息图/README.md)解释，知觉由[05](../05-Gestalt视觉组织原则/README.md)解释，风格由[07](../07-VSCF视觉风格克隆系统/AI视觉风格克隆系统_VSCF.md)解释。同源作品不重复存图，也不重复占用 CASE ID。
+
+[返回跨系统案例检索总览](../08-信息图形设计链路/01-跨系统协同与调度.md#案例库的独立检索与分向经验提取)

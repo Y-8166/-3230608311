@@ -69,3 +69,18 @@
 ### 来源与维护
 
 本研究使用原创中文分析和源码定位链接。应用与两个源码依赖均可查阅其 Apache-2.0 许可证，日历热力图的锁定条目也记录 Apache-2.0。后续核实或补充研究时，直接更新本页与图表研究原文，并在 Git 历史保留差异。[App LICENSE](https://github.com/rawgraphs/rawgraphs-app/blob/48c3b2ee9ff412721a2c99c7bed38e734b3fa534/LICENSE)、[Core LICENSE](https://github.com/rawgraphs/rawgraphs-core/blob/715cc49e2c98f2171aa818f5600817db9a4b3cd6/LICENSE)、[Charts LICENSE](https://github.com/rawgraphs/rawgraphs-charts/blob/265a80e0da305c17df06f6a175713b8dbcbbb2bc/LICENSE)、[日历热力图许可证记录](https://github.com/rawgraphs/rawgraphs-app/blob/48c3b2ee9ff412721a2c99c7bed38e734b3fa534/package-lock.json#L1174-L1182)
+
+## 统计图形样本检索与经验提取
+
+**样本类型**：本库现有[RAWGraphs 固定源码版本研究](README.md#rawgraphs-源码研究)和[32 种图形的编码清单](图表与视觉编码.md)用于检索**图表机制**；如需分析作品内的真实统计模块，则从[02 的 CASE 索引](../02-信息图形类型案例/案例索引.md)反查图片和数据证据。**源码图型数量≠真实已验证作品数量**，无需为空白类型制作假案例。
+
+| 检索输入 | 提取经验 | 必要证据 |
+| --- | --- | --- |
+| 数据结构：字段、数值类型、时间/地理/关系粒度 | 图表能否接受该字段角色、如何汇总或排序 | [32 种图表与字段角色](图表与视觉编码.md)、实际数据字典 |
+| 映射：坐标、长度、面积、角度、符号数量、颜色 | 视觉通道的计算规则、尺度与图例适用边界 | 源码定位或可复核公式；区分编码与布局 |
+| 任务：比较、趋势、分布、组成、联系 | 图形与读者问题匹配程度及误读风险 | 读者任务、重要指标、分母、来源 |
+| 复刻真实作品 | 原作者是否真有某套数值/数据变换 | 原始数据或明确的图面转录、推算说明；不能推断使用了 RAWGraphs |
+
+**可复用记录字段**：`chart_name / version_sha / required_fields / transform / aggregation / visual_channel / scale / task / caveat / source_refs / evidence_level`；真实案例须同时链接其唯一 CASE 原始资料。研究要写清“软件源代码事实”和“信息图设计推断”，静态源码审读不代表实际使用测试。
+
+[跨系统检索总览](../08-信息图形设计链路/01-跨系统协同与调度.md#案例库的独立检索与分向经验提取)
