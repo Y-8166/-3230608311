@@ -1,4 +1,4 @@
-# 02 文字型 / 列表型信息图形（Informational / List Infographics）案例
+# 02 文本型信息图形（Informational / List Infographics）案例
 
 [标签说明](../00-标签说明.md) · [02 标签总目录](../../README.md) · [案例总索引](../../案例索引.md)
 
