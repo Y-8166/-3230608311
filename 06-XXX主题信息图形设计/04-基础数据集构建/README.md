@@ -44,3 +44,15 @@
 - [ ] 结构化数据只有在真实且拥有适当公开许可时才作为 CSV 归档；否则在原 Markdown 中记数据字典和来源。
 
 参考：[案例分析模板的证据分层表](../../02-信息图形类型案例/案例分析模板.md#6-证据分层数据字典与可复现性2026-11-30)。
+
+ 
+## P3｜本阶段质量检查与项目记录
+
+**阶段 Gate：G04**。以下仅列出必要核验点，不表示存在任何已经完成的项目或检查。立项后在本文件原位追加 `### PROJECT-xxxx｜G04`，遵照[08 P3 统一记录规则](../../08-信息图形设计链路/02-八阶段设计链路.md#p3阶段检查与问题追踪统一规则)。
+
+| 核验点 | 判定要求 | 应取得的真实证据 |
+| --- | --- | --- |
+| 原子数据 | 记录粒度、主键、单位、字段字典、缺失规则明确 | 可核对的字段定义及实际数据（如有） |
+| 计算可复核 | 源表、转录、量测、派生值可区分；关键公式可复算 | 来源 ID、计算式、校验记录 |
+
+**实际项目记录字段**：`project_id / gate_id / stage_status / check_result / criterion / evidence_refs / checked_at / reviewer`；检查不通过时补记 `issue_id / failure_reason / corrective_action / return_stage / recheck_result / rechecked_at / residual_risk / next_action`。统一指向[06 项目登记台账](../README.md#多项目登记台账p2)，不能在此生成虚构 PROJECT ID、假证据或“已通过”结果。

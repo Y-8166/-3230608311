@@ -37,3 +37,15 @@
 | 画风与适配 | `style_id`、`style_version`、`locked`、`adaptive`、`format` | 更换题材不应改变数据口径和比例尺 |
 
 来源与方法参照[08 跨系统协同规范](../../08-信息图形设计链路/01-跨系统协同与调度.md)。
+
+ 
+## P3｜本阶段质量检查与项目记录
+
+**阶段 Gate：G02**。以下仅列出必要核验点，不表示存在任何已经完成的项目或检查。立项后在本文件原位追加 `### PROJECT-xxxx｜G02`，遵照[08 P3 统一记录规则](../../08-信息图形设计链路/02-八阶段设计链路.md#p3阶段检查与问题追踪统一规则)。
+
+| 核验点 | 判定要求 | 应取得的真实证据 |
+| --- | --- | --- |
+| 分类有依据 | 主数据逻辑、主表现类型、视觉风格分开判定 | 样本、字段、判断与排除理由 |
+| 不确定性 | 候选归类和待核实条件已标记 | 分类方案、待补证清单 |
+
+**实际项目记录字段**：`project_id / gate_id / stage_status / check_result / criterion / evidence_refs / checked_at / reviewer`；检查不通过时补记 `issue_id / failure_reason / corrective_action / return_stage / recheck_result / rechecked_at / residual_risk / next_action`。统一指向[06 项目登记台账](../README.md#多项目登记台账p2)，不能在此生成虚构 PROJECT ID、假证据或“已通过”结果。

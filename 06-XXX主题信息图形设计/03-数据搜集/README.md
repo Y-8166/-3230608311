@@ -13,3 +13,15 @@
 三类来源汇总时可共用「来源 ID、名称、发布方、覆盖范围、版本或日期、链接、使用条件、拟提取字段」这些记录项。数据进入基础表后保留来源 ID，以便回查原材料。
 
 [进入基础数据集构建](../04-基础数据集构建/README.md)
+
+ 
+## P3｜本阶段质量检查与项目记录
+
+**阶段 Gate：G03**。以下仅列出必要核验点，不表示存在任何已经完成的项目或检查。立项后在本文件原位追加 `### PROJECT-xxxx｜G03`，遵照[08 P3 统一记录规则](../../08-信息图形设计链路/02-八阶段设计链路.md#p3阶段检查与问题追踪统一规则)。
+
+| 核验点 | 判定要求 | 应取得的真实证据 |
+| --- | --- | --- |
+| 溯源与版本 | 关键资料含发布方、时间范围、URL/页码、版本 | 资料清单、可访问源文件 |
+| 许可与缺失 | 数据与图像使用权限明确，未取得信息标未知 | 版权/许可说明、缺口表 |
+
+**实际项目记录字段**：`project_id / gate_id / stage_status / check_result / criterion / evidence_refs / checked_at / reviewer`；检查不通过时补记 `issue_id / failure_reason / corrective_action / return_stage / recheck_result / rechecked_at / residual_risk / next_action`。统一指向[06 项目登记台账](../README.md#多项目登记台账p2)，不能在此生成虚构 PROJECT ID、假证据或“已通过”结果。

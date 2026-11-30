@@ -15,3 +15,15 @@
 把调研结果浓缩为一句设计命题。可用句式为「面向____，在____场景中，用____证据回答____」。
 
 [进入主题内容分析](../02-主题内容分析/README.md) · [仓库案例索引](../../02-信息图形类型案例/案例索引.md)
+
+ 
+## P3｜本阶段质量检查与项目记录
+
+**阶段 Gate：G01**。以下仅列出必要核验点，不表示存在任何已经完成的项目或检查。立项后在本文件原位追加 `### PROJECT-xxxx｜G01`，遵照[08 P3 统一记录规则](../../08-信息图形设计链路/02-八阶段设计链路.md#p3阶段检查与问题追踪统一规则)。
+
+| 核验点 | 判定要求 | 应取得的真实证据 |
+| --- | --- | --- |
+| 选题边界 | 研究对象、时空范围、目标读者、传播场景明确 | 项目 brief / 调研记录 |
+| 问题与来源 | 核心问题可由候选证据回答，已列出资料缺口 | 问题清单、资料来源链接 |
+
+**实际项目记录字段**：`project_id / gate_id / stage_status / check_result / criterion / evidence_refs / checked_at / reviewer`；检查不通过时补记 `issue_id / failure_reason / corrective_action / return_stage / recheck_result / rechecked_at / residual_risk / next_action`。统一指向[06 项目登记台账](../README.md#多项目登记台账p2)，不能在此生成虚构 PROJECT ID、假证据或“已通过”结果。
