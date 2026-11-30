@@ -238,9 +238,16 @@ else:
     for heading in ('### 1. 中文 JSON', '### 2. 英文 JSON', '### 3. 中文简易提示词', '### 4. 自然语言提示词'):
         if heading not in body:
             issues.append(f'VSCF four-output section missing: {heading}')
-    for chapter in ('与参考仓库对齐的三种使用方式', '参考仓库对照升级', '风格档案证据索引'):
-        if chapter not in body:
-            issues.append(f'VSCF reference integration missing: {chapter}')
+    if '参考仓库对照升级' not in body:
+        issues.append('VSCF 01 core transfer rules missing')
+    for name, needle in (
+        ('00-风格系统说明.md', '## 三种调用场景'),
+        ('02-网页大模型记忆.md', '## 一、精简调用指令'),
+        ('03-风格库索引.md', '## 一、风格档案登记与证据状态'),
+    ):
+        page = vscf_dir / name
+        if page.is_file() and needle not in page.read_text(encoding='utf-8'):
+            issues.append(f'VSCF section missing from {name}: {needle}')
 
 if issues:
     for i in issues:
