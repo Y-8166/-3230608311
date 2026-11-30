@@ -183,8 +183,24 @@ for needed in ('case_id=CASE-0017', 'type_primary=17-词云信息图-Word-Cloud-
 if list(CASE_RECORD_DIR.glob('CASE-0017*.md')):
     issues.append('CASE-0017 must remain inline in the existing type document')
 
+# Four-document VSCF architecture and local relative-link coverage.
+vscf_dir = ROOT / '07-VSCF视觉风格克隆系统'
+expected_vscf_docs = {
+    '00-风格系统说明.md', '01-风格克隆系统.md',
+    '02-网页大模型记忆.md', '03-风格库索引.md',
+}
+actual_vscf_docs = {path.name for path in vscf_dir.glob('*.md')}
+if actual_vscf_docs != expected_vscf_docs:
+    issues.append(f'VSCF expects exactly 4 Markdown files: {sorted(actual_vscf_docs)}')
+for name in expected_vscf_docs:
+    if not (vscf_dir / name).is_file():
+        issues.append(f'VSCF missing component: {name}')
+for md in files:
+    if 'AI视觉风格克隆系统_VSCF.md' in md.read_text(encoding='utf-8'):
+        issues.append(f'VSCF retired file name referenced: {md.relative_to(ROOT)}')
+
 # VSCF structural regression checks: preserve existing four-output contract.
-vscf = ROOT / '07-VSCF视觉风格克隆系统' / 'AI视觉风格克隆系统_VSCF.md'
+vscf = ROOT / '07-VSCF视觉风格克隆系统' / '01-风格克隆系统.md'
 if not vscf.is_file():
     issues.append('VSCF main rule file missing')
 else:

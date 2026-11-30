@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CASE_DIR = ROOT / "02-信息图形类型案例" / "案例记录"
 TYPE_ROOT = ROOT / "02-信息图形类型案例"
 CHART_DOC = "04-统计图形分析/图表与视觉编码.md"
-STYLE_DOC = "07-VSCF视觉风格克隆系统/AI视觉风格克隆系统_VSCF.md"
+STYLE_DOC = "07-VSCF视觉风格克隆系统/01-风格克隆系统.md"
 ROLES = {"time", "category", "measure", "region", "hierarchy", "source",
          "target", "term", "weight", "start", "end", "step", "x", "y"}
 TASKS = {"trend", "compare", "spatial", "hierarchy", "flow",

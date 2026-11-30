@@ -37,7 +37,7 @@
 
 **检索字段**：`case_id / primary_logic / secondary_logics / primary_type / secondary_types / source_ref / image_status / data_status / evidence_level / analysis_link`。这些字段是整理方向，尚未形成完整结构化数据表；不为了填满模板而发明作者、数值或风格。
 
-**研究成果回写**：仅把实际图上支持的形式规律与边界写入相关原有标签文件／案例记录；统计计算由[04](../04-统计图形分析/README.md)专门解释，图符由[03](../03-ISOTYPE信息图/README.md)解释，知觉由[05](../05-Gestalt视觉组织原则/README.md)解释，风格由[07](../07-VSCF视觉风格克隆系统/AI视觉风格克隆系统_VSCF.md)解释。同源作品不重复存图，也不重复占用 CASE ID。
+**研究成果回写**：仅把实际图上支持的形式规律与边界写入相关原有标签文件／案例记录；统计计算由[04](../04-统计图形分析/README.md)专门解释，图符由[03](../03-ISOTYPE信息图/README.md)解释，知觉由[05](../05-Gestalt视觉组织原则/README.md)解释，风格由[07](../07-VSCF视觉风格克隆系统/01-风格克隆系统.md)解释。同源作品不重复存图，也不重复占用 CASE ID。
 
 [返回跨系统案例检索总览](../08-信息图形设计链路/01-跨系统协同与调度.md#案例库的独立检索与分向经验提取)
 
