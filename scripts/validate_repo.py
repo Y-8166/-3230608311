@@ -3,6 +3,7 @@
 from __future__ import annotations
 import re
 import sys
+import json
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
@@ -181,6 +182,49 @@ for needed in ('case_id=CASE-0017', 'type_primary=17-词云信息图-Word-Cloud-
         issues.append(f'CASE-0017 inline metadata missing: {needed}')
 if list(CASE_RECORD_DIR.glob('CASE-0017*.md')):
     issues.append('CASE-0017 must remain inline in the existing type document')
+
+# VSCF structural regression checks: preserve existing four-output contract.
+vscf = ROOT / '07-VSCF视觉风格克隆系统' / 'AI视觉风格克隆系统_VSCF.md'
+if not vscf.is_file():
+    issues.append('VSCF main rule file missing')
+else:
+    body = vscf.read_text(encoding='utf-8')
+    expected_systems = {
+        'style_identity', 'color_system', 'lighting_system', 'composition_system',
+        'scale_system', 'painting_language', 'edge_hierarchy', 'finish_control',
+        'information_density', 'material_system', 'subject_system',
+        'anchor_system', 'tension_system',
+    }
+    examples = []
+    for snippet in re.findall(r'(?ms)^\x60\x60\x60json\s*\n(.*?)\n\x60\x60\x60', body):
+        try:
+            example = json.loads(snippet)
+        except json.JSONDecodeError as error:
+            issues.append(f'VSCF JSON example invalid: {error}')
+            continue
+        if isinstance(example, dict) and 'style_profile' in example:
+            examples.append(example)
+    if len(examples) < 2:
+        issues.append('VSCF requires Chinese and English JSON examples')
+    for example in examples[:2]:
+        systems = example.get('style_profile', {}).get('systems', {})
+        if set(systems) != expected_systems:
+            issues.append('VSCF example missing or changed 13 stable system keys')
+        for name, entry in systems.items():
+            if not isinstance(entry, dict) or not isinstance(entry.get('locked'), list) or not isinstance(entry.get('adaptive'), list):
+                issues.append(f'VSCF invalid locked/adaptive entry: {name}')
+    if len(examples) >= 2:
+        one, two = examples[:2]
+        if {one.get('locale'), two.get('locale')} != {'zh-CN', 'en'}:
+            issues.append('VSCF example locales must be zh-CN and en')
+        if (one.get('style_profile', {}).get('id'), one.get('style_profile', {}).get('version')) != (two.get('style_profile', {}).get('id'), two.get('style_profile', {}).get('version')):
+            issues.append('VSCF Chinese/English style identity or version mismatch')
+    for heading in ('### 1. 中文 JSON', '### 2. 英文 JSON', '### 3. 中文简易提示词', '### 4. 自然语言提示词'):
+        if heading not in body:
+            issues.append(f'VSCF four-output section missing: {heading}')
+    for chapter in ('与参考仓库对齐的三种使用方式', '参考仓库对照升级', '风格档案证据索引'):
+        if chapter not in body:
+            issues.append(f'VSCF reference integration missing: {chapter}')
 
 if issues:
     for i in issues:
