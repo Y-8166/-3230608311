@@ -1,6 +1,6 @@
 # 04 基础数据集构建
 
-> **项目归属（P2）**：本页是共享阶段模板。实际开展多个设计项目时，按[06 项目登记台账](../README.md#多项目登记台账p2)分配的 `PROJECT-xxxx` 编号，在本页原位追加各项目独立的同名编号小节；每项记录标注阶段、状态、来源和产出链接，绝不混用不同项目的数据。当前尚未登记项目，本页不预填任何项目实例。
+> **方法模板，不是项目档案**：本页只定义本阶段的步骤、字段和 G04 检查点。实际项目先在[99 的项目总索引](../../99-信息图形设计项目/00-项目索引与建档规范.md)登记 `PROJECT-xxxx`，再把该项目的真实资料、设计决定、Gate/Issue、成果路径写入其独立文件夹；不在本页叠加项目专属段落。
 
 **一列定义一种字段，每行该列的单元格只放一个数据。** 先确定一行代表什么，例如「一个地点」「某地点某一年的一个指标」或「一个素材条目」。每列在不同记录中复用同一种含义和格式。
 
@@ -48,11 +48,11 @@
  
 ## P3｜本阶段质量检查与项目记录
 
-**阶段 Gate：G04**。以下仅列出必要核验点，不表示存在任何已经完成的项目或检查。立项后在本文件原位追加 `### PROJECT-xxxx｜G04`，遵照[08 P3 统一记录规则](../../08-信息图形设计链路/02-八阶段设计链路.md#p3阶段检查与问题追踪统一规则)。
+**阶段 Gate：G04**。以下仅列出必要核验点，不表示存在任何已经完成的项目或检查。立项后在 99 的项目专属文件中记录 `PROJECT-xxxx｜G04`，遵照[08 P3 统一记录规则](../../08-信息图形设计链路/02-八阶段设计链路.md#p3阶段检查与问题追踪统一规则)。
 
 | 核验点 | 判定要求 | 应取得的真实证据 |
 | --- | --- | --- |
 | 原子数据 | 记录粒度、主键、单位、字段字典、缺失规则明确 | 可核对的字段定义及实际数据（如有） |
 | 计算可复核 | 源表、转录、量测、派生值可区分；关键公式可复算 | 来源 ID、计算式、校验记录 |
 
-**实际项目记录字段**：`project_id / gate_id / stage_status / check_result / criterion / evidence_refs / checked_at / reviewer`；检查不通过时补记 `issue_id / failure_reason / corrective_action / return_stage / recheck_result / rechecked_at / residual_risk / next_action`。统一指向[06 项目登记台账](../README.md#多项目登记台账p2)，不能在此生成虚构 PROJECT ID、假证据或“已通过”结果。
+**实际项目记录字段**：`project_id / gate_id / stage_status / check_result / criterion / evidence_refs / checked_at / reviewer`；检查不通过时补记 `issue_id / failure_reason / corrective_action / return_stage / recheck_result / rechecked_at / residual_risk / next_action`。统一指向[99 项目总索引](../../99-信息图形设计项目/00-项目索引与建档规范.md)，本页仅列模板字段，真实记录只在 99 对应项目内保存；不生成虚构 PROJECT ID、假证据或“已通过”结果。
