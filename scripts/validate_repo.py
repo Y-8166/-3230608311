@@ -28,6 +28,20 @@ for f in logic_files:
         issues.append(f'missing 02/ case cross-reference in {f.relative_to(ROOT)}')
 
 pattern = re.compile(r'!?\[[^\]\n]*\]\(([^\)\n]+)\)')
+# Guard against stale paths when infographic type directories are renamed.
+# These literal directory names have been retired; keep the check alongside
+# the existing whole-repository relative-link validation.
+RETIRED_DIRECTORY_NAMES = (
+    '02-文字型与列表型信息图形-Informational-List',
+    '11-可视化文本型-Visualized-Text',
+)
+
+for f in files:
+    src=f.read_text(encoding='utf-8')
+    for retired in RETIRED_DIRECTORY_NAMES:
+        if retired in src:
+            issues.append(f'retired directory reference: {f.relative_to(ROOT)} -> {retired}')
+
 for f in files:
     src=f.read_text(encoding='utf-8')
     # Avoid interpreting example markdown in fenced code and inline code as real links.
