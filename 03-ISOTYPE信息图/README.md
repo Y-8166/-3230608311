@@ -36,3 +36,16 @@ ISOTYPE（International System of Typographic Picture Education）是一套用�
 真实作品的观察记入现有案例记录。保留馆藏或作品出处、数据证据与图符对应规则，区分历史原作、方法应用及视觉借鉴。图符数量的计算见 [04 统计图形分析](../04-统计图形分析/README.md)，分组与可读性检验见 [05 Gestalt](../05-Gestalt视觉组织原则/README.md)。
 
 [研究方法与质量评估](../02-信息图形类型案例/信息图形研究方法与质量评估.md) · [课件来源与分类核验](../02-信息图形类型案例/课件来源与分类核验.md)
+
+## 参考仓库方法对照：从历史名称到转译流程（2026-11-30）
+
+对照[参考仓库 ISOTYPE 专项](https://github.com/fengbaifan/Infographic-Style-Repository/blob/888e9e0691b091c23dcddf71a8695fa1ed008b79/03-ISOTYPE信息图/00-ISOTYPE概念与方法.md)，本库原有纽拉特团队的历史、等大符号重复、数据单位、图例与许可范围的说明已覆盖核心内容，因此**不拆成新的 Markdown 文件**。建议在既有 CASE 研究中额外记录下列字段：
+
+| 研究层 | 可追踪的字段/证据 | 不能冒充的结论 |
+| --- | --- | --- |
+| 历史原作 | 馆藏/出版出处、年代、人物与制作团队、图像版次 | 看到扁平图标不能自动确认为 Neurath 的 ISOTYPE 原作 |
+| 图符词汇表 | `symbol_id, semantic_meaning, visual_form, unit_size, category` | 图标风格相同不等于承担同一数量单位 |
+| 数据转译 | `source_record, aggregation_rule, symbol_unit, rounding_rule` | 只凭符号个数不能推定原始统计口径 |
+| 方法应用 | 图符基线、间距、颜色与文字图例的一致性 | 借鉴剪影插画不等于实施了严格定量 ISOTYPE |
+
+采用三类清晰标签：**历史 ISOTYPE 原作**（需馆藏/作者出处）、**采用 ISOTYPE 式方法**（需实际的图符语法或重复单位编码证据）、**ISOTYPE-inspired 视觉借鉴**（仅表现相似、方法尚未证实）。数量公式及余数规则继续沿用本页现有说明，必要时链接[04 统计图形](../04-统计图形分析/README.md)及[案例模板的证据分层](../02-信息图形类型案例/案例分析模板.md#6-证据分层数据字典与可复现性2026-11-30)。
