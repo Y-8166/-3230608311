@@ -34,4 +34,4 @@
 | 作品形式 | `primary_type`、`secondary_types`、`layout_reason` | 相似符号不自动形成统计图 |
 | 画风与适配 | `style_id`、`style_version`、`locked`、`adaptive`、`format` | 更换题材不应改变数据口径和比例尺 |
 
-来源与方法参照[跨系统协同规则](../README.md#跨系统协同与冲突裁决2026-11-30)。
+来源与方法参照[08 跨系统协同规范](../../08-信息图形设计链路/01-跨系统协同与调度.md)。
