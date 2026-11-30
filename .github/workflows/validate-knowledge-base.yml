@@ -12,3 +12,5 @@ jobs:
           python-version: '3.11'
       - name: Validate internal links, sections, and image placement
         run: python scripts/validate_repo.py
+      - name: Self-test cross-system candidate router
+        run: python scripts/recommend_design.py --self-test
