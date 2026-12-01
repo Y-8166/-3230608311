@@ -94,16 +94,44 @@ case_docs += sorted(p for d in label_dirs for p in (d / '案例').glob('CASE-*/0
 known_logic = {'编年', '层级', '编目', '字母表', '地理'}
 case_meta = {}
 
+def _yaml_inline_value(value):
+    """Read the repository's single-line YAML subset, preserving URL fragments."""
+    quote = None
+    escaped = False
+    for i, char in enumerate(value):
+        if quote == '"' and char == '\\' and not escaped:
+            escaped = True
+            continue
+        if char in "\"'" and not escaped:
+            if quote == char:
+                quote = None
+            elif quote is None:
+                quote = char
+        elif char == '#' and quote is None and (i == 0 or value[i - 1].isspace()):
+            value = value[:i]
+            break
+        escaped = False
+    return value.strip()
+
+
+def _yaml_scalar(value):
+    value = _yaml_inline_value(value)
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        value = value[1:-1]
+    return value
+
+
 def fm_scalar(front, key):
-    match = re.search(rf'(?m)^{re.escape(key)}:\s*(.+?)\s*$', front)
-    return match.group(1).strip().strip("\"'") if match else None
+    match = re.search(rf'(?m)^{re.escape(key)}:[ \t]*(.*)$', front)
+    return _yaml_scalar(match.group(1)) if match else None
+
 
 def fm_string_array(front, key):
-    match = re.search(rf'(?m)^{re.escape(key)}:\s*\[([^\]\n]*)\]\s*$', front)
-    if not match:
+    match = re.search(rf'(?m)^{re.escape(key)}:[ \t]*(.*)$', front)
+    value = _yaml_inline_value(match.group(1)) if match else ''
+    if not (value.startswith('[') and value.endswith(']')):
         return None
-    value = match.group(1).strip()
-    return [v.strip().strip("\"'") for v in value.split(',') if v.strip()] if value else []
+    return [_yaml_scalar(v) for v in value[1:-1].split(',') if v.strip()]
 
 for f in case_docs:
     body = f.read_text(encoding='utf-8')
@@ -114,7 +142,8 @@ for f in case_docs:
     front = parts[1]
     case_id = fm_scalar(front, 'case_id')
     filename_id = re.search(r'CASE-\d{4}', f.name if f.parent == CASE_RECORD_DIR else f.parent.name)
-    if not filename_id or case_id != filename_id.group():
+    expected_id = (filename_id.group() if f.parent == CASE_RECORD_DIR else f.parent.parent.parent.name[:2] + '-' + filename_id.group()) if filename_id else None
+    if not expected_id or case_id != expected_id:
         issues.append(f'CASE ID disagrees with filename: {f.relative_to(ROOT)}')
         continue
     if case_id in case_meta:
@@ -133,6 +162,8 @@ for f in case_docs:
     if logic not in known_logic and not (logic == '未判定' and fm_scalar(front, 'classification_status') == 'review-needed'):
         issues.append(f'CASE {case_id} invalid primary logic: {logic}')
     typ = fm_scalar(front, 'type_primary')
+    if f.parent != CASE_RECORD_DIR and typ != f.parent.parent.parent.name:
+        issues.append(f'CASE {case_id} primary type differs from folder: {typ}')
     if typ and not (CASE / typ / '00-标签说明.md').is_file():
         issues.append(f'CASE {case_id} unknown primary type: {typ}')
     status = fm_scalar(front, 'classification_status')
@@ -142,6 +173,13 @@ for f in case_docs:
         img = fm_scalar(front, 'image_path')
         if not img or not (f.parent / img).is_file():
             issues.append(f'CASE {case_id} thumbnail missing: {img}')
+    if f.parent != CASE_RECORD_DIR and status == 'verified' and fm_scalar(front, 'image_status') == 'documented-original':
+        img = fm_scalar(front, 'image_path')
+        url = fm_scalar(front, 'source_url')
+        has_file = bool(img and (f.parent / img).is_file())
+        has_url = bool(url and urlparse(url).scheme in {'http', 'https'} and urlparse(url).netloc)
+        if not has_file and not has_url:
+            issues.append(f'CASE {case_id} verified original needs an existing image or source URL')
     for ref in fm_string_array(front, 'logic_secondary') or []:
         if ref not in known_logic:
             issues.append(f'CASE {case_id} unknown secondary logic: {ref}')
@@ -154,7 +192,7 @@ if 'CASE-0017' in case_meta:
 
 case_index = CASE / '案例索引.md'
 index_text = case_index.read_text(encoding='utf-8') if case_index.is_file() else ''
-index_ids = re.findall(r'(?m)^\|[^\n]*?\|\s*\[(CASE-\d{4})\]\(', index_text)
+index_ids = re.findall(r'(?m)^\|[^\n]*?\[((?:\d{2}-)?CASE-\d{4})\]\(', index_text)
 for case_id in sorted(set(case_meta) | {'CASE-0017'}):
     if index_ids.count(case_id) != 1:
         issues.append(f'case index must contain one row for {case_id}')
@@ -192,11 +230,11 @@ if list(CASE_RECORD_DIR.glob('CASE-0017*.md')):
 vscf_dir = ROOT / '06-通用视觉风格克隆系统'
 expected_vscf_docs = {
     '00-风格系统说明.md', '01-风格克隆系统.md',
-    '02-网页大模型记忆.md', '03-风格库索引.md',
+    '02-网页大模型记忆.md', '03-风格库索引.md', '04-字段参数词典.md',
 }
 actual_vscf_docs = {path.name for path in vscf_dir.glob('*.md')}
 if actual_vscf_docs != expected_vscf_docs:
-    issues.append(f'VSCF expects exactly 4 Markdown files: {sorted(actual_vscf_docs)}')
+    issues.append(f'VSCF expects the five core Markdown files: {sorted(actual_vscf_docs)}')
 for name in expected_vscf_docs:
     if not (vscf_dir / name).is_file():
         issues.append(f'VSCF missing component: {name}')
@@ -204,7 +242,7 @@ for md in files:
     if 'AI视觉风格克隆系统_VSCF.md' in md.read_text(encoding='utf-8'):
         issues.append(f'VSCF retired file name referenced: {md.relative_to(ROOT)}')
 
-# VSCF structural regression checks: preserve existing four-output contract.
+# VSCF structural regression checks: reference three-output contract plus optional legacy example.
 vscf = ROOT / '06-通用视觉风格克隆系统' / '01-风格克隆系统.md'
 if not vscf.is_file():
     issues.append('VSCF main rule file missing')
@@ -240,9 +278,9 @@ else:
             issues.append('VSCF example locales must be zh-CN and en')
         if (one.get('style_profile', {}).get('id'), one.get('style_profile', {}).get('version')) != (two.get('style_profile', {}).get('id'), two.get('style_profile', {}).get('version')):
             issues.append('VSCF Chinese/English style identity or version mismatch')
-    for heading in ('### 1. 中文 JSON', '### 2. 英文 JSON', '### 3. 中文简易提示词', '### 4. 自然语言提示词'):
+    for heading in ('### 1. 中文 JSON', '### 2. 英文 JSON', '### 3. 中文简易提示词（可选旧示例）', '### 4. 自然语言提示词（默认第 3 版示例）'):
         if heading not in body:
-            issues.append(f'VSCF four-output section missing: {heading}')
+            issues.append(f'VSCF required or optional example section missing: {heading}')
     if '参考仓库对照升级' not in body:
         issues.append('VSCF 01 core transfer rules missing')
     for name, needle in (

@@ -67,3 +67,7 @@
 **索引字段**：`source_ref / object_type / task / applicable_rule_ids / observed_marks / competing_cues / test_status / outcomes_if_tested / limitation / cross_refs`。一个作品可以涉及多条规则，主图片只保存一份，在不同条目交叉引用同一源，不凭知觉分组推断真实数据因果。
 
 [跨系统检索总览](../00-信息图形设计链路/01-跨系统协同与调度.md#案例库的独立检索与分向经验提取)
+
+## 参考案例：相似性与分组冲突
+
+[参考库比较案例的组织分析](https://github.com/fengbaifan/Infographic-Style-Repository/blob/a71cdbb939806b8d9ade674bbcccad71f4f64317/02-信息图形类型案例/06-比较型-Comparison/案例/CASE-0001-第六次生物大灭绝/07-Gestalt分析.md)可用于检查重复图符形状、颜色和邻近关系如何共同形成类组；当同色表示同一状态而不同轮廓代表不同类目时，应分别解释两种编码，避免把视觉相似误判为相同数量。观察图面不等于已做受众实验。

@@ -65,3 +65,7 @@ ISOTYPE（International System of Typographic Picture Education）是一套用�
 与 02 共用作品时，只引用原有 CASE 和主资产，不新增同图编号；定量含义不足时不要从装饰图标逆推数量。后续核实案例只更新本页及既有相关说明，必要时链接有权使用的原图。
 
 [跨系统检索总览](../00-信息图形设计链路/01-跨系统协同与调度.md#案例库的独立检索与分向经验提取)
+
+## 逐图符转译记录
+
+借鉴[参考案例图符分析](https://github.com/fengbaifan/Infographic-Style-Repository/blob/a71cdbb939806b8d9ade674bbcccad71f4f64317/02-信息图形类型案例/06-比较型-Comparison/案例/CASE-0001-第六次生物大灭绝/06-ISOTYPE分析.md)，逐图符记录信息概念、原型、可见轮廓、保留特征、可能简化、正负形、排列、单位与余数；需区分历史 ISOTYPE、方法应用与视觉借鉴。未经原作者资料核实的设计步骤只作为研究者重建，不写成真实工序。模板见[案例分析模板](../02-信息图形类型案例/案例分析模板.md)。

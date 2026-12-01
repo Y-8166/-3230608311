@@ -88,3 +88,7 @@
 **可复用记录字段**：`chart_name / version_sha / required_fields / transform / aggregation / visual_channel / scale / task / caveat / source_refs / evidence_level`；真实案例须同时链接其唯一 CASE 原始资料。研究要写清“软件源代码事实”和“信息图设计推断”，静态源码审读不代表实际使用测试。
 
 [跨系统检索总览](../00-信息图形设计链路/01-跨系统协同与调度.md#案例库的独立检索与分向经验提取)
+
+## 参考案例：类目标记与数量编码的分开核验
+
+[参考库比较案例](https://github.com/fengbaifan/Infographic-Style-Repository/blob/a71cdbb939806b8d9ade674bbcccad71f4f64317/02-信息图形类型案例/06-比较型-Comparison/案例/CASE-0001-第六次生物大灭绝/03-统计图形分析.md)将类目形状与单位重复结合。复核时分别记录类目、单位、分母、取整/余数、颜色与图例，并判断不同图符的占墨面积是否干扰跨类比较；缺源表时不得声称已独立复算。外部案例不计入本库现有 CASE 数。

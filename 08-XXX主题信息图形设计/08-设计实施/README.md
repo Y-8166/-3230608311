@@ -28,7 +28,7 @@
  
 ## P3｜本阶段质量检查与项目记录
 
-**阶段 Gate：G08**。以下仅列出必要核验点，不表示存在任何已经完成的项目或检查。立项后在 99 的项目专属文件中记录 `PROJECT-xxxx｜G08`，遵照[00 P3 统一记录规则](../../00-信息图形设计链路/02-八阶段设计链路.md#p3阶段检查与问题追踪统一规则)。
+**阶段 Gate：G08**。此旧模板覆盖现行九阶段的阶段 08 资产生产与阶段 09 整图装配、人工终测和交付；G08 必须分别记录 `phase=08` 与 `phase=09` 的证据和状态。以下仅列出必要核验点，不表示存在任何已经完成的项目或检查。立项后在 99 的项目专属文件中记录 `PROJECT-xxxx｜G08`，遵照[00 P3 统一记录规则](../../00-信息图形设计链路/02-八阶段设计链路.md#p3阶段检查与问题追踪统一规则)。
 
 | 核验点 | 判定要求 | 应取得的真实证据 |
 | --- | --- | --- |
@@ -36,4 +36,4 @@
 | 问题已闭环 | 阻断性误导及许可问题已修复并复查，遗留风险明示 | 问题 ID、修复证据、复核结果 |
 | G07 状态披露 | 记录 G07 前检与 G08 成稿复检实际状态；未检查项明示 | 交付说明、已执行的其他专项检查 |
 
-**实际项目记录字段**：`project_id / gate_id / stage_status / check_result / criterion / evidence_refs / checked_at / reviewer`；检查不通过时补记 `issue_id / failure_reason / corrective_action / return_stage / recheck_result / rechecked_at / residual_risk / next_action`。统一指向[99 项目总索引](../../99-信息图形设计项目/00-项目索引与建档规范.md)，本页仅列模板字段，真实记录只在 99 对应项目内保存；不生成虚构 PROJECT ID、假证据或“已通过”结果。
+**实际项目记录字段**：`project_id / gate_id / phase / stage_status / check_result / criterion / evidence_refs / checked_at / reviewer`；检查不通过时补记 `issue_id / failure_reason / corrective_action / return_stage / recheck_result / rechecked_at / residual_risk / next_action`。统一指向[99 项目总索引](../../99-信息图形设计项目/00-项目索引与建档规范.md)，本页仅列模板字段，真实记录只在 99 对应项目内保存；不生成虚构 PROJECT ID、假证据或“已通过”结果。

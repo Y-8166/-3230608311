@@ -55,6 +55,33 @@ GESTALT = {
 }
 
 
+def _yaml_inline_value(value):
+    """Read the repository's single-line YAML subset, preserving URL fragments."""
+    quote = None
+    escaped = False
+    for i, char in enumerate(value):
+        if quote == '"' and char == '\\' and not escaped:
+            escaped = True
+            continue
+        if char in "\"'" and not escaped:
+            if quote == char:
+                quote = None
+            elif quote is None:
+                quote = char
+        elif char == '#' and quote is None and (i == 0 or value[i - 1].isspace()):
+            value = value[:i]
+            break
+        escaped = False
+    return value.strip()
+
+
+def _yaml_scalar(value):
+    value = _yaml_inline_value(value)
+    if len(value) >= 2 and value[0] == value[-1] and value[0] in "\"'":
+        value = value[1:-1]
+    return value
+
+
 def _frontmatter(text: str) -> dict[str, str]:
     match = re.match(r"\A---\s*\n(.*?)\n---\s*\n", text, re.S)
     if not match:
@@ -63,7 +90,7 @@ def _frontmatter(text: str) -> dict[str, str]:
     for line in match.group(1).splitlines():
         key, sep, value = line.partition(":")
         if sep and key.strip():
-            result[key.strip()] = value.strip().strip("\"'")
+            result[key.strip()] = _yaml_scalar(value)
     return result
 
 
@@ -316,6 +343,11 @@ def recommend(query: dict) -> dict:
 
 
 def self_test() -> None:
+    parsed = _frontmatter('---\ncase_id: 05-CASE-0001  # id\n'
+                          'source_url: "https://example.org/image#detail" # source\n'
+                          'case_title: "Title #1" # comment\nempty: "" # unknown\n---\n')
+    assert parsed == {"case_id": "05-CASE-0001", "source_url": "https://example.org/image#detail",
+                      "case_title": "Title #1", "empty": ""}, parsed
     scenarios = [
         ({"task": "trend", "fields": [{"name": "year", "role": "time"},
                                        {"name": "cases", "role": "measure"}],
@@ -346,7 +378,9 @@ def self_test() -> None:
                 assert item["source"] == "external-or-custom"
         for item in output["case_candidates"]:
             assert (ROOT / item["path"]).is_file()
-            assert item["classification_status"] == "slide-supported"
+            assert (item["classification_status"], item["image_status"]) in {
+                ("slide-supported", "slide-thumbnail"), ("verified", "documented-original")
+            }
         assert (ROOT / output["references"]["project_registry"]).is_file()
     assert recommend({"task": "text", "fields": [{"name": "a", "role": "term"}]})["primary_type"] == "11-文字可视化"
     assert recommend({"task": "lookup", "fields": [{"name": "x", "role": "category"}],
