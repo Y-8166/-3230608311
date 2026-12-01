@@ -66,4 +66,4 @@
 
 **索引字段**：`source_ref / object_type / task / applicable_rule_ids / observed_marks / competing_cues / test_status / outcomes_if_tested / limitation / cross_refs`。一个作品可以涉及多条规则，主图片只保存一份，在不同条目交叉引用同一源，不凭知觉分组推断真实数据因果。
 
-[跨系统检索总览](../08-信息图形设计链路/01-跨系统协同与调度.md#案例库的独立检索与分向经验提取)
+[跨系统检索总览](../00-信息图形设计链路/01-跨系统协同与调度.md#案例库的独立检索与分向经验提取)

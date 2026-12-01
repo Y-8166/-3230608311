@@ -16,7 +16,7 @@ ROOT = Path(__file__).resolve().parent.parent
 CASE_DIR = ROOT / "02-信息图形类型案例" / "案例记录"
 TYPE_ROOT = ROOT / "02-信息图形类型案例"
 CHART_DOC = "04-统计图形分析/图表与视觉编码.md"
-STYLE_DOC = "07-VSCF视觉风格克隆系统/01-风格克隆系统.md"
+STYLE_DOC = "06-通用视觉风格克隆系统/01-风格克隆系统.md"
 ROLES = {"time", "category", "measure", "region", "hierarchy", "source",
          "target", "term", "weight", "start", "end", "step", "x", "y"}
 TASKS = {"trend", "compare", "spatial", "hierarchy", "flow",
@@ -69,11 +69,14 @@ def _frontmatter(text: str) -> dict[str, str]:
 
 def _candidates(logic: str, type_name: str) -> list[dict]:
     ranked = []
-    for file in sorted(CASE_DIR.glob("CASE-*.md")):
+    files = list(CASE_DIR.glob("CASE-*.md"))
+    files += list(TYPE_ROOT.glob("[0-9][0-9]-*/案例/CASE-*/00-案例概览与原图来源.md"))
+    for file in sorted(files):
         meta = _frontmatter(file.read_text(encoding="utf-8"))
-        if (meta.get("classification_status") != "slide-supported"
-                or meta.get("image_status") != "slide-thumbnail"):
-            continue  # Disputed cases and no-image CASE-0017 are not evidence.
+        if (meta.get("classification_status"), meta.get("image_status")) not in {
+            ("slide-supported", "slide-thumbnail"), ("verified", "documented-original")
+        }:
+            continue  # Unverified classification or missing image remains outside recommendations.
         matched = []
         if logic != "待判" and meta.get("logic_primary") == logic:
             matched.append("主数据逻辑相同")
@@ -305,7 +308,7 @@ def recommend(query: dict) -> dict:
             "logic": "01-信息图形数据逻辑/",
             "case_index": "02-信息图形类型案例/案例索引.md",
             "charts": CHART_DOC,
-            "orchestrator": "08-信息图形设计链路/01-跨系统协同与调度.md",
+            "orchestrator": "00-信息图形设计链路/01-跨系统协同与调度.md",
             "project_registry": "99-信息图形设计项目/00-项目索引与建档规范.md",
         },
         "project_handling": "仅在真实立项后保存至 99 的该 PROJECT 专属目录；本工具不创建项目",

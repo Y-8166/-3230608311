@@ -90,6 +90,7 @@ for needed in ('README.md', '案例索引.md', '案例分析模板.md'):
 # This checks a deliberately narrow, stable subset of our simple frontmatter.
 CASE_RECORD_DIR = CASE / '案例记录'
 case_docs = sorted(CASE_RECORD_DIR.glob('CASE-*.md'))
+case_docs += sorted(p for d in label_dirs for p in (d / '案例').glob('CASE-*/00-案例概览与原图来源.md'))
 known_logic = {'编年', '层级', '编目', '字母表', '地理'}
 case_meta = {}
 
@@ -112,7 +113,7 @@ for f in case_docs:
         continue
     front = parts[1]
     case_id = fm_scalar(front, 'case_id')
-    filename_id = re.search(r'CASE-\d{4}', f.name)
+    filename_id = re.search(r'CASE-\d{4}', f.name if f.parent == CASE_RECORD_DIR else f.parent.name)
     if not filename_id or case_id != filename_id.group():
         issues.append(f'CASE ID disagrees with filename: {f.relative_to(ROOT)}')
         continue
@@ -129,13 +130,13 @@ for f in case_docs:
         if fm_string_array(front, key) is None:
             issues.append(f'CASE {case_id} missing list field: {key}')
     logic = fm_scalar(front, 'logic_primary')
-    if logic not in known_logic:
+    if logic not in known_logic and not (logic == '未判定' and fm_scalar(front, 'classification_status') == 'review-needed'):
         issues.append(f'CASE {case_id} invalid primary logic: {logic}')
     typ = fm_scalar(front, 'type_primary')
     if typ and not (CASE / typ / '00-标签说明.md').is_file():
         issues.append(f'CASE {case_id} unknown primary type: {typ}')
     status = fm_scalar(front, 'classification_status')
-    if status not in {'slide-supported', 'review-needed', 'provisional-no-image'}:
+    if status not in {'slide-supported', 'review-needed', 'provisional-no-image', 'verified'}:
         issues.append(f'CASE {case_id} invalid classification status: {status}')
     if fm_scalar(front, 'image_status') == 'slide-thumbnail':
         img = fm_scalar(front, 'image_path')
@@ -146,16 +147,20 @@ for f in case_docs:
             issues.append(f'CASE {case_id} unknown secondary logic: {ref}')
 
 expected_case_ids = {f'CASE-{n:04d}' for n in range(1, 17)}
-if set(case_meta) != expected_case_ids:
-    issues.append(f'02/ expected sixteen unique CASE files: {sorted(set(case_meta) ^ expected_case_ids)}')
+if not expected_case_ids.issubset(case_meta):
+    issues.append(f'02/ missing legacy CASE files: {sorted(expected_case_ids - set(case_meta))}')
+if 'CASE-0017' in case_meta:
+    issues.append('CASE-0017 remains in the existing type document')
 
 case_index = CASE / '案例索引.md'
 index_text = case_index.read_text(encoding='utf-8') if case_index.is_file() else ''
-for case_id in sorted(expected_case_ids | {'CASE-0017'}):
-    if not re.search(r'\|\s*\[' + case_id + r'\]\(', index_text):
-        issues.append(f'case index missing unique row: {case_id}')
-if len(re.findall(r'(?m)^\|\s*(?:<img|\*暂无).*\|\s*\[CASE-\d{4}\]\(', index_text)) != 17:
-    issues.append('case index expected exactly 17 CASE rows')
+index_ids = re.findall(r'(?m)^\|[^\n]*?\|\s*\[(CASE-\d{4})\]\(', index_text)
+for case_id in sorted(set(case_meta) | {'CASE-0017'}):
+    if index_ids.count(case_id) != 1:
+        issues.append(f'case index must contain one row for {case_id}')
+for case_id in index_ids:
+    if case_id not in case_meta and case_id != 'CASE-0017':
+        issues.append(f'case index references missing case record: {case_id}')
 
 for f in logic_files:
     front_parts = f.read_text(encoding='utf-8').split('---', 2)
@@ -184,7 +189,7 @@ if list(CASE_RECORD_DIR.glob('CASE-0017*.md')):
     issues.append('CASE-0017 must remain inline in the existing type document')
 
 # Four-document VSCF architecture and local relative-link coverage.
-vscf_dir = ROOT / '07-VSCF视觉风格克隆系统'
+vscf_dir = ROOT / '06-通用视觉风格克隆系统'
 expected_vscf_docs = {
     '00-风格系统说明.md', '01-风格克隆系统.md',
     '02-网页大模型记忆.md', '03-风格库索引.md',
@@ -200,7 +205,7 @@ for md in files:
         issues.append(f'VSCF retired file name referenced: {md.relative_to(ROOT)}')
 
 # VSCF structural regression checks: preserve existing four-output contract.
-vscf = ROOT / '07-VSCF视觉风格克隆系统' / '01-风格克隆系统.md'
+vscf = ROOT / '06-通用视觉风格克隆系统' / '01-风格克隆系统.md'
 if not vscf.is_file():
     issues.append('VSCF main rule file missing')
 else:
