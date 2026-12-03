@@ -1,0 +1,15 @@
+ingredient_id,image_group,visible_label,translation_zh,amount_text,unit_text,note
+I01,Tomyum base,shrimp stock,虾高汤块,2,cubes,图面转录
+I02,Tomyum base,water,水,1,litre,图面转录
+I03,Tomyum base,lime leaves,青柠叶,6,pcs.,图面转录
+I04,Tomyum base,lemongrass,香茅,2,stalks,图面转录
+I05,Tomyum base,galangal,高良姜,1/2,inch,分数字符按图保留
+I06,Tomyum base,minced garlic,蒜末,3,cloves,以原文 clove 标注，不换算重量
+I07,Tomyum seasonings,fish sauce,鱼露,3,tbsp.,图面转录
+I08,Tomyum seasonings,sugar,糖,1,tsp.,图面转录
+I09,Tomyum seasonings,Thai chillis,泰国辣椒,5,pcs.,图面转录
+I10,Toppings,mushroom,蘑菇,200,g,图面转录
+I11,Toppings,chicken,鸡肉,200,g,图面转录
+I12,Toppings,shrimp,虾,8,pcs.,图面转录
+I13,Final garnishing,lime,青柠,,,用量小字近似按喜好；拼写待高清复核
+I14,Final garnishing,cilantro,香菜,handful,,手抓量，非标准量具

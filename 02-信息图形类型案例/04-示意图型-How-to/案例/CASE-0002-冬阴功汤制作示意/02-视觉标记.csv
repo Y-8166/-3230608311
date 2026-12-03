@@ -1,0 +1,6 @@
+marker_id,visual_role,x_px,y_px,rgb_hex,method
+P01,红色纹样背景,0,0,#B0241A,Pillow RGB 单点；手选
+P02,上方锅体,290,250,#676976,Pillow RGB 单点；手选
+P03,中央浅色蒸汽,295,410,#FED1A7,Pillow RGB 单点；手选
+P04,底部碗体,300,735,#444C55,Pillow RGB 单点；手选
+P05,成品碗内黄色区域,310,670,#EAC151,Pillow RGB 单点；手选

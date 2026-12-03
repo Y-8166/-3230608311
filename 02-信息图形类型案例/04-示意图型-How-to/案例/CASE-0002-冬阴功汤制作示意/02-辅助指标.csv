@@ -1,0 +1,8 @@
+record_id,subject,value,unit,visible_context,interpretation
+M01,总时间,25,min,TOTAL TIME,图面声明；未实测
+M02,步骤 01,15,min,SET THE BASE,阶段时间；是否与其他时段重叠未知
+M03,步骤 02,5,min,SPICE FOR ZING,阶段时间；是否与其他时段重叠未知
+M04,步骤 03：蘑菇,15,min,mushroom 图标,配料计时起点与重叠关系未说明
+M05,步骤 03：鸡肉,15,min,chicken 图标,配料计时起点与重叠关系未说明
+M06,步骤 03：虾,2,min,shrimp 图标,配料计时起点与重叠关系未说明
+M07,YIELDS 四个碗图符,4,icons,四个碗形图标与 servings 相邻,图标数量；每枚一份仅为候选解释

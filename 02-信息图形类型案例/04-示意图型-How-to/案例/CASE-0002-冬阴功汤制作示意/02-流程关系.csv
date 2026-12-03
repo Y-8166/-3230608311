@@ -1,0 +1,4 @@
+relation_id,source_stage_id,target_stage_id,relation_type,evidence
+R01,S01,S02,ordinal_sequence,图面步骤 01–02；无相应箭头
+R02,S02,S03,ordinal_sequence,图面步骤 02–03；无相应箭头
+R03,S03,S04,ordinal_sequence,图面步骤 03–04；无相应箭头

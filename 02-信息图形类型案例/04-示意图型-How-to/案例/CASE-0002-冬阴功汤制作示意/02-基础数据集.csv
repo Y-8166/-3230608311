@@ -1,0 +1,5 @@
+stage_id,step_number,visible_heading,action_summary,time_text,evidence
+S01,01,SET THE BASE,调制汤底；正文提到一升水和汤底共煮,15 min,用户图编号／标题／文字
+S02,02,SPICE FOR ZING,加入汤品调味并搅拌,5 min,用户图编号／标题／文字
+S03,03,JAZZ IT UP,按图示顺序处理蘑菇、鸡肉和虾,15 min / 15 min / 2 min,用户图编号／配料图标及时间
+S04,04,ONE LAST BIT,最后加入装饰配料,,用户图编号／标题／文字
