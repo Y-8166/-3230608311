@@ -5,14 +5,14 @@
 | 编号 | 标签说明 | 案例入口 | 已登记主案例 |
 | --- | --- | --- | --- |
 | 01 | [混合型信息图形（Mixed Charts）](01-混合型信息图形-Mixed-Charts/00-标签说明.md) | [查看案例](01-混合型信息图形-Mixed-Charts/案例/README.md) | 2 条课件观察 |
-| 02 | [文本型信息图形（Informational / List Infographics）](02-文本型信息图形/00-标签说明.md) | [查看案例](02-文本型信息图形/案例/README.md) | 2 条课件观察，3 条用户参考案例 |
+| 02 | [文本型信息图形（Informational / List Infographics）](02-文本型信息图形/00-标签说明.md) | [查看案例](02-文本型信息图形/案例/README.md) | 2 条课件观察，2 条用户参考主案例 |
 | 03 | [时间轴型信息图形（Timeline Infographics）](03-时间轴型信息图形-Timeline/00-标签说明.md) | [查看案例](03-时间轴型信息图形-Timeline/案例/README.md) | 2 条课件观察 |
 | 04 | [示意图型（How-to Infographics）](04-示意图型-How-to/00-标签说明.md) | [查看案例](04-示意图型-How-to/案例/README.md) | 1 条课件观察 |
 | 05 | [流程图型（Process Infographics）](05-流程图型-Process/00-标签说明.md) | [查看案例](05-流程图型-Process/案例/README.md) | 1 条课件观察 |
 | 06 | [比较型（Comparison Infographics）](06-比较型-Comparison/00-标签说明.md) | [查看案例](06-比较型-Comparison/案例/README.md) | 1 条课件观察 |
 | 07 | [地标型（Location Infographics）](07-地标型-Location/00-标签说明.md) | [查看案例](07-地标型-Location/案例/README.md) | 3 条课件观察，4 条用户参考案例 |
 | 08 | [图片式信息图形（Photo-graphic Infographics）](08-图片式-Photographic/00-标签说明.md) | [查看案例](08-图片式-Photographic/案例/README.md) | 1 条课件观察 |
-| 09 | [层级表现型信息图形（Hierarchical Infographics）](09-层级表现型-Hierarchical/00-标签说明.md) | [查看案例](09-层级表现型-Hierarchical/案例/README.md) | 1 条课件观察 |
+| 09 | [层级表现型信息图形（Hierarchical Infographics）](09-层级表现型-Hierarchical/00-标签说明.md) | [查看案例](09-层级表现型-Hierarchical/案例/README.md) | 1 条课件观察，1 条用户参考主案例 |
 | 10 | [单一图表型信息图形（Single Chart Infographics）](10-单一图表型-Single-Chart/00-标签说明.md) | [查看案例](10-单一图表型-Single-Chart/案例/README.md) | 0 |
 | 11 | [文字可视化（Visualized Text；词云专项的上位类型）](11-文字可视化/00-标签说明.md) | [查看案例](11-文字可视化/案例/README.md) | 0 |
 | 12 | [解剖／剖析型信息图形（Anatomical Infographics）](12-解剖剖析型-Anatomical/00-标签说明.md) | [查看案例](12-解剖剖析型-Anatomical/案例/README.md) | 0 |
