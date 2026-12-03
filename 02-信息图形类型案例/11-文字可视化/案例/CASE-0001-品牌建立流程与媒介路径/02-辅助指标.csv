@@ -1,0 +1,4 @@
+dataset_id,metric,value,unit,formula,inputs,source_dataset_id,evidence_status
+branding_metrics_l2,visible_node_count,18,个,count(nodes),18个可辨圆形词项,branding_nodes_l1,image_count_not_business_universe
+branding_metrics_l2,page_download_size_difference,158,kB,784-626,626 kB; 784 kB,branding_facts_l1,computed_from_rounded_image_values
+branding_metrics_l2,page_download_size_increase,25.24,%,(784-626)/626*100,626 kB; 784 kB,branding_facts_l1,computed_from_rounded_image_values

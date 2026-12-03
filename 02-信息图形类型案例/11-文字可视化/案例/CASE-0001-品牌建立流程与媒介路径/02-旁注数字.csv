@@ -1,0 +1,12 @@
+dataset_id,fact_id,image_topic,value,unit,scope_as_shown,source_hint,source_reference,evidence_status
+branding_facts_l1,F01,网页体积增长,25,%,热门1000网站；画面称过去一年,Pingdom 2011-11-21,Branding-Process-Infographic.webp,image_transcription_historical_not_current
+branding_facts_l1,F02,平均网页起始大小,626,kB,热门1000网站平均下载大小,Pingdom 2011-11-21,Branding-Process-Infographic.webp,image_transcription_historical_not_current
+branding_facts_l1,F03,平均网页结束大小,784,kB,热门1000网站平均下载大小,Pingdom 2011-11-21,Branding-Process-Infographic.webp,image_transcription_historical_not_current
+branding_facts_l1,F04,网页样本,1000,个网站,热门网站,Pingdom 2011-11-21,Branding-Process-Infographic.webp,image_transcription_historical_not_current
+branding_facts_l1,F05,无网站小企业,5,%,图面写small business；分母待核,未唯一匹配,Branding-Process-Infographic.webp,image_transcription_historical_not_current
+branding_facts_l1,F06,认为无需网站,41,%,图面写businesses；分母待核,未唯一匹配,Branding-Process-Infographic.webp,image_transcription_historical_not_current
+branding_facts_l1,F07,电视观看,34,小时/周,图面写average American,Newser 2011-01-03 转述Nielsen,Branding-Process-Infographic.webp,image_transcription_historical_not_current
+branding_facts_l1,F08,Facebook或Twitter,58.2,%,图面写small businesses；实际来源样本较窄,Search Engine Land / Palore 2011,Branding-Process-Infographic.webp,image_transcription_historical_not_current
+branding_facts_l1,F09,同时有两个账号,22,%,图面写small businesses；实际来源样本较窄,Search Engine Land / Palore 2011,Branding-Process-Infographic.webp,image_transcription_historical_not_current
+branding_facts_l1,F10,无移动网站,70,%,图面写companies；调查范围待核,Econsultancy / RedEye 2011,Branding-Process-Infographic.webp,image_transcription_historical_not_current
+branding_facts_l1,F11,首选商业沟通电子邮件,74,%,图面写online adults,Merkle 2011,Branding-Process-Infographic.webp,image_transcription_historical_not_current

@@ -1,0 +1,6 @@
+dataset_id,record_id,element,x,y,r,g,b,hex,sampling_method,source_reference,evidence_status
+branding_color_l3,C01,header,75,30,73,115,96,#497360,single RGB pixel; origin top-left,Branding-Process-Infographic.webp,measured_on_user_webp
+branding_color_l3,C02,background,300,250,191,198,168,#BFC6A8,single RGB pixel; origin top-left,Branding-Process-Infographic.webp,measured_on_user_webp
+branding_color_l3,C03,node_fill,400,600,247,231,207,#F7E7CF,single RGB pixel; origin top-left,Branding-Process-Infographic.webp,measured_on_user_webp
+branding_color_l3,C04,tv_icon,160,635,244,135,33,#F48721,single RGB pixel; origin top-left,Branding-Process-Infographic.webp,measured_on_user_webp
+branding_color_l3,C05,footer,100,1600,34,49,58,#22313A,single RGB pixel; origin top-left,Branding-Process-Infographic.webp,measured_on_user_webp
