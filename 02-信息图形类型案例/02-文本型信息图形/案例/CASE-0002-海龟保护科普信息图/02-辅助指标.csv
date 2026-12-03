@@ -1,0 +1,9 @@
+metric_id,image_claim,min_value,max_value,unit,basis,evidence
+A01,体长范围,51,150,cm,物种与测量方法未说明,L1_image_transcription
+A02,体重范围,50,250,kg,物种与测量方法未说明,L1_image_transcription
+A03,寿命约数,100,100,years,图面约数；物种与条件未说明,L1_image_transcription
+A04,游泳速度范围,27,35,km/h,物种与测量条件未说明,L1_image_transcription
+A05,颈椎数量,8,8,vertebrae,图面主张；物种未说明,L1_image_transcription
+A06,初生至成年存活比例,0.0001,0.001,fraction,图面每一万只至每一千只约一只；分数换算,L1_transcription_L2_conversion
+A07,海龟演化历史,110,110,million_years,图面约数；非个体寿命,L1_image_transcription
+A08,现存物种数量,7,7,species,图面所列七种,L1_image_transcription

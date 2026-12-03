@@ -1,0 +1,6 @@
+record_id,scan_y_px,start_x_px,end_x_px,width_px,method,evidence
+T01,1145,517,576,60,single_scanline_rgb_threshold,L3_image_measurement
+T02,1210,517,591,75,single_scanline_rgb_threshold,L3_image_measurement
+T03,1275,517,638,122,single_scanline_rgb_threshold,L3_image_measurement
+T04,1345,517,696,180,single_scanline_rgb_threshold,L3_image_measurement
+T05,1415,517,721,205,single_scanline_rgb_threshold,L3_image_measurement
