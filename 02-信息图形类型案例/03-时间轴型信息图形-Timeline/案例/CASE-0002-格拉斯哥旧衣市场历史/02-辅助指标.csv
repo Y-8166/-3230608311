@@ -1,0 +1,11 @@
+label_id,display_text,category,evidence
+L01,Merchant’s Steeple,building,L1_image_transcription
+L02,Industrial Revolution,period_theme,L1_image_transcription
+L03,Cotton Industry,industry,L1_image_transcription
+L04,City Clothes Market,market,L1_image_transcription
+L05,St Enoch Station,railway_station,L1_image_transcription
+L06,Train Line through Site,railway,L1_image_transcription
+L07,Glasgow Corporation clothes market,market,L1_image_transcription
+L08,Commonwealth Games,event,L1_image_transcription
+L09,Shipbank Lane,street,L1_image_transcription
+L10,Closure of Paddy’s market,market_closure,L1_image_transcription
