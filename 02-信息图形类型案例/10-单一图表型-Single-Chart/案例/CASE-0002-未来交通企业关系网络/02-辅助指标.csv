@@ -1,0 +1,6 @@
+dataset_id,metric,value,unit,derivation,source_dataset_id,evidence_status
+mobility_node_counts_l2,ride-sharing,6,图面节点,人工按节点色彩图例分类计数,mobility_nodes_l1,image_count_not_population
+mobility_node_counts_l2,tech,9,图面节点,人工按节点色彩图例分类计数,mobility_nodes_l1,image_count_not_population
+mobility_node_counts_l2,automaker,7,图面节点,人工按节点色彩图例分类计数,mobility_nodes_l1,image_count_not_population
+mobility_node_counts_l2,other investor,12,图面节点,人工按节点色彩图例分类计数,mobility_nodes_l1,image_count_not_population
+mobility_node_counts_l2,total,34,图面节点,四类节点相加,mobility_nodes_l1,image_count_not_population

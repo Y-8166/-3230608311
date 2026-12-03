@@ -1,0 +1,35 @@
+dataset_id,node_id,image_label,image_category,independent_self_driving_icon,source_reference,evidence_status
+mobility_nodes_l1,V01,UBER,ride-sharing,visible,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V02,LYFT,ride-sharing,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V03,DIDI,ride-sharing,visible,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V04,UBER CHINA,ride-sharing,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V05,GRAB,ride-sharing,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V06,OLA,ride-sharing,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V07,ALPHABET,tech,visible,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V08,MICROSOFT,tech,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V09,SALESFORCE,tech,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V10,BAIDU,tech,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V11,TENCENT HOLDINGS,tech,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V12,ALIBABA,tech,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V13,APPLE,tech,visible,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V14,SINA WEIBO,tech,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V15,FOXCONN,tech,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V16,VOLVO,automaker,visible,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V17,FIAT CHRYSLER*,automaker,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V18,GM,automaker,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V19,TATA,automaker,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V20,TOYOTA,automaker,visible,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V21,HONDA,automaker,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V22,BMW,automaker,visible,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V23,TROY CARTER,other investor,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V24,PING AN,other investor,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V25,CHINA LIFE INSURANCE,other investor,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V26,BLACKROCK,other investor,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V27,HILLHOUSE CAPITAL,other investor,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V28,TIGER GLOBAL MANAGEMENT,other investor,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V29,CHINA INVESTMENT CORP.,other investor,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V30,GGV CAPITAL,other investor,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V31,SOFT BANK CAPITAL,other investor,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V32,COATUE MANAGEMENT,other investor,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V33,THIRD POINT VENTURES,other investor,,Future-of-Transportation-Network.webp,image_transcription
+mobility_nodes_l1,V34,DST,other investor,,Future-of-Transportation-Network.webp,image_transcription

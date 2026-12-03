@@ -1,0 +1,7 @@
+dataset_id,record_id,element,x,y,r,g,b,hex,sampling_method,source_reference,evidence_status
+mobility_colors_l3,C01,background,10,10,248,248,248,#F8F8F8,single RGB pixel; origin top-left,Future-of-Transportation-Network.webp,measured_on_user_webp
+mobility_colors_l3,C02,ride_sharing,47,87,34,34,34,#222222,single RGB pixel; origin top-left,Future-of-Transportation-Network.webp,measured_on_user_webp
+mobility_colors_l3,C03,tech,290,87,104,184,219,#68B8DB,single RGB pixel; origin top-left,Future-of-Transportation-Network.webp,measured_on_user_webp
+mobility_colors_l3,C04,automaker,479,87,32,94,118,#205E76,single RGB pixel; origin top-left,Future-of-Transportation-Network.webp,measured_on_user_webp
+mobility_colors_l3,C05,other_investor,634,87,192,36,43,#C0242B,single RGB pixel; origin top-left,Future-of-Transportation-Network.webp,measured_on_user_webp
+mobility_colors_l3,C06,partnership_symbol,812,82,170,170,170,#AAAAAA,single RGB pixel; origin top-left,Future-of-Transportation-Network.webp,measured_on_user_webp
