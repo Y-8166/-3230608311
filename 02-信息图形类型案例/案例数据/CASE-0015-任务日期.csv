@@ -1,0 +1,9 @@
+mission,launch_date_image,date_image_iso,source_url,crosscheck_note
+Juno,8/5/11,2011-08-05,https://www.jpl.nasa.gov/missions/juno/,NASA 同日；图片未标时区
+New Horizons,1/19/06,2006-01-19,https://astrobiology.nasa.gov/missions/new-horizons/,NASA 同日；图片未标时区
+Cassini,10/15/97,1997-10-15,https://science.nasa.gov/mission/cassini/quick-facts/,NASA 同日；图片未标时区
+Galileo,10/18/89,1989-10-18,https://science.nasa.gov/mission/galileo/,NASA 同日；图片未标时区
+Voyager 1,9/5/77,1977-09-05,https://nssdc.gsfc.nasa.gov/planetary/voyager.html,NASA 同日；图片未标时区
+Voyager 2,8/20/77,1977-08-20,https://nssdc.gsfc.nasa.gov/planetary/voyager.html,NASA 同日；图片未标时区
+Pioneer 11,4/6/73,1973-04-06,https://science.nasa.gov/mission/pioneer-11/,NASA 为 1973-04-06 02:11 UT；图片未标时区
+Pioneer 10,3/2/72,1972-03-02,https://ntrs.nasa.gov/api/citations/19730011461/downloads/19730011461.pdf#page=144,NASA/JPL 原始记录为 1972-03-03 01:49 GMT；图片日期可能为当地日但未标时区
