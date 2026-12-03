@@ -1,0 +1,4 @@
+marker_id,visual_role,x_px,y_px,rgb_hex,method
+P01,蓝色边框局部,0,0,#1A4589,Pillow RGB 单点；手选
+P02,浅桃色内页背景,200,300,#FBDEC8,Pillow RGB 单点；手选
+P03,上部蓝色圆点,230,330,#20438E,Pillow RGB 单点；手选
