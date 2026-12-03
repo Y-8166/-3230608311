@@ -1,0 +1,6 @@
+note_id,image_topic,visible_claim_summary,scope_and_limit,evidence
+N01,Endocytosis,图面描述细胞通过包入物质并形成囊泡来摄取物质,是局部过程说明，不代表整幅图为步骤图,用户图文字概述
+N02,Selective barrier,膜可作为选择性屏障，调节分子与离子进出,不等于所有物质都通过同一通道,用户图文字概述
+N03,Transport modes,图面同句列举 CO2、O2、被动扩散、协助扩散和主动运输,存在物质与方式的对应歧义；见独立教材核对,用户图文字概述
+N04,Carbohydrate recognition,图面称糖类在细胞识别中有作用,具体符号分子组成与病毒受体配对未逐项证实,用户图文字概述
+N05,Nutrients and metabolism,图面称营养物质进入、部分代谢产物离开细胞,未列每种分子及对应具体通道或能量条件,用户图文字概述

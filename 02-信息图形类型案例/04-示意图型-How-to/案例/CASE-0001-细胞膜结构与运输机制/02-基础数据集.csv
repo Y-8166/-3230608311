@@ -1,0 +1,6 @@
+item_id,visible_label_en,translation_zh,object_type,image_location,evidence
+CM01,Endocytosis,胞吞作用,过程,上部左侧红色圆形标记及其左侧说明,用户图文字转录
+CM02,Lipid bilayer,脂质双层,结构,中部膜片左侧引线,用户图文字转录
+CM03,Protein,蛋白质,结构,下部膜片左侧引线,用户图文字转录
+CM04,Carbohydrate,糖类／碳水化合物,结构相关成分,下部膜片右上绿色标记旁,用户图文字转录
+CM05,Transmembrane protein channels,跨膜蛋白通道,结构,下部左侧红色圆形标记,用户图文字转录；小字待高清复核
