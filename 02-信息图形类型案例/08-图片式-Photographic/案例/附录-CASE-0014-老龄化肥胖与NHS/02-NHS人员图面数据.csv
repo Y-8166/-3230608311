@@ -1,0 +1,9 @@
+year_image,category_label_image,headcount_image,comparison_note
+1998,Doctors,91837,议会1998表对应排除 GP retainers；还排除部分医院兼职医生
+1998,Nursing staff,323457,议会1998表 qualified nursing staff；部分诊所护士人数为估计
+1998,NHS infrastructure,168448,议会1998表 NHS infrastructure support
+1998,TOTAL,583742,图面三类之和；不代表全部NHS员工
+2008,Doctors,133662,议会2008表 all doctors；含507名GP retainers
+2008,Nursing staff,408160,议会2008表 qualified nursing staff
+2008,NHS infrastructure,219064,议会2008表 NHS infrastructure support
+2008,TOTAL,760886,图面三类之和；不代表全部NHS员工
