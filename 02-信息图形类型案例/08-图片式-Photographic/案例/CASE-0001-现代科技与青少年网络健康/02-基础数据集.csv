@@ -1,0 +1,4 @@
+record_id,location,display_label,value,unit,image_claim,evidence,source_link_status
+S01,上部饼图及左上正文,73.9%,73.9,percent,图面称菲律宾人上网使用社交媒体,L1_image_transcription,PSA_2019_possible_match
+S02,上部饼图小扇区,26.1%,26.1,percent,补余扇区标签；类别未明,L1_image_transcription,no_confirmed_source
+S03,右上大字及左上正文,20%,20,percent,图面称菲律宾儿童遭遇在线性侵害或剥削,L1_image_transcription,UNICEF_2022_independent_comparison
