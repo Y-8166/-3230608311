@@ -30,3 +30,8 @@
 | 阅读结构 | 阅读主线、组群、对照和必要注释可说明 | 叙事大纲、版面方案 |
 
 **实际项目记录字段**：`project_id / gate_id / stage_status / check_result / criterion / evidence_refs / checked_at / reviewer`；检查不通过时补记 `issue_id / failure_reason / corrective_action / return_stage / recheck_result / rechecked_at / residual_risk / next_action`。统一指向[99 项目总索引](../../99-信息图形设计项目/00-项目索引与建档规范.md)，本页仅列模板字段，真实记录只在 99 对应项目内保存；不生成虚构 PROJECT ID、假证据或“已通过”结果。
+
+
+## 参考库新规格接口
+
+在写具体项目时，调用[10 叙事策略与阅读路径](../../10-视觉叙事与隐喻架构/00-叙事策略与阅读路径.md)：直接表达、情境化表达和隐喻性表达按任务平等选用。隐喻不是必做步骤；如果图形自身承载数量或拓扑，必须先核定几何骨架，并在 99 项目保留证据与比例限制。

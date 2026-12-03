@@ -50,3 +50,8 @@
 | 可读与风格 | 配色、标注、VSCF、图符未改变数值含义或遮挡信息 | 对照稿及修正证据 |
 
 **实际项目记录字段**：`project_id / gate_id / stage_status / check_result / criterion / evidence_refs / checked_at / reviewer`；检查不通过时补记 `issue_id / failure_reason / corrective_action / return_stage / recheck_result / rechecked_at / residual_risk / next_action`。统一指向[99 项目总索引](../../99-信息图形设计项目/00-项目索引与建档规范.md)，本页仅列模板字段，真实记录只在 99 对应项目内保存；不生成虚构 PROJECT ID、假证据或“已通过”结果。
+
+
+## 参考库新规格接口
+
+[09 视觉编码与设计系统](../../09-视觉编码与设计系统/00-编码矩阵与决策规范.md)维护通道、字体色彩及网格方法；本文件仍是 08 模板的填写入口。具体字段、比例尺、色彩语义、图例、无障碍检查及证据存真实 99 项目。审美风格来自 06，不得覆盖数据和可读性。
