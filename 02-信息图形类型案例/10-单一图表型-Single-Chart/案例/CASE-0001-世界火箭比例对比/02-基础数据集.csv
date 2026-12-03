@@ -1,0 +1,18 @@
+dataset_id,record_id,visual_row,image_label,role_or_group,leo_payload_kg,status_2015,source_reference,evidence_status
+rockets_l1_sample,ROCKET-001,1,Apollo LM Ascent,non-LEO区,,,Worlds-Greatest-Rockets.webp,partial_manual_image_transcription
+rockets_l1_sample,ROCKET-002,1,Morpheus,non-LEO区,,,Worlds-Greatest-Rockets.webp,partial_manual_image_transcription
+rockets_l1_sample,ROCKET-003,1,V2 Rocket,non-LEO区,,,Worlds-Greatest-Rockets.webp,partial_manual_image_transcription
+rockets_l1_sample,ROCKET-004,1,DC-X,non-LEO区,,,Worlds-Greatest-Rockets.webp,partial_manual_image_transcription
+rockets_l1_sample,ROCKET-005,1,Mercury-Redstone,non-LEO区,,,Worlds-Greatest-Rockets.webp,partial_manual_image_transcription
+rockets_l1_sample,ROCKET-006,1,Falcon 1,对照对象,,,Worlds-Greatest-Rockets.webp,partial_manual_image_transcription
+rockets_l1_sample,ROCKET-007,3,Long March 2F,对照对象,,,Worlds-Greatest-Rockets.webp,partial_manual_image_transcription
+rockets_l1_sample,ROCKET-008,3,Proton-M,对照对象,,,Worlds-Greatest-Rockets.webp,partial_manual_image_transcription
+rockets_l1_sample,ROCKET-009,3,Space Shuttle,对照对象,,,Worlds-Greatest-Rockets.webp,partial_manual_image_transcription
+rockets_l1_sample,ROCKET-010,4,Angara A5,对照对象,,,Worlds-Greatest-Rockets.webp,partial_manual_image_transcription
+rockets_l1_sample,ROCKET-011,4,Ariane 5ME,对照对象,,,Worlds-Greatest-Rockets.webp,partial_manual_image_transcription
+rockets_l1_sample,ROCKET-012,4,Delta IV-H,对照对象,,,Worlds-Greatest-Rockets.webp,partial_manual_image_transcription
+rockets_l1_sample,ROCKET-013,4,Falcon Heavy,对照对象,,,Worlds-Greatest-Rockets.webp,partial_manual_image_transcription
+rockets_l1_sample,ROCKET-014,4,N1,对照对象,,,Worlds-Greatest-Rockets.webp,partial_manual_image_transcription
+rockets_l1_sample,ROCKET-015,4,Energia,对照对象,,,Worlds-Greatest-Rockets.webp,partial_manual_image_transcription
+rockets_l1_sample,ROCKET-016,4,Saturn V,对照对象,,,Worlds-Greatest-Rockets.webp,partial_manual_image_transcription
+rockets_l1_sample,ROCKET-017,4,Long March 9,对照对象,,,Worlds-Greatest-Rockets.webp,partial_manual_image_transcription

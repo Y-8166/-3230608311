@@ -1,0 +1,5 @@
+dataset_id,record_id,observation,value,unit,method,source_reference,evidence_status
+rocket_observations_l1,cutoff,图面时间截点,2015-02,年月,标题小字,Worlds-Greatest-Rockets.webp,image_observation
+rocket_observations_l1,visual_rows,图面模型排列行数,4,行,按用户图由上到下目视分行,Worlds-Greatest-Rockets.webp,image_observation
+rocket_observations_l1,scale_reference,图面尺度参照,You,人形,左上人形与文字；具体身高未知,Worlds-Greatest-Rockets.webp,image_observation
+rocket_observations_l1,non_leo,顶部区域文字,Non-LEO rockets,文本,是可见区域标题，不推导各对象实际性能,Worlds-Greatest-Rockets.webp,image_observation

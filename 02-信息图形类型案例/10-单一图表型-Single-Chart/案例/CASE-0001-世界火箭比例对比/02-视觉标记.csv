@@ -1,0 +1,6 @@
+dataset_id,record_id,element,x,y,r,g,b,hex,sampling_method,source_reference,evidence_status
+rocket_colors_l3,COLOR-001,background,10,10,255,255,255,#FFFFFF,single RGB pixel; origin top-left,Worlds-Greatest-Rockets.webp,measured_on_user_webp
+rocket_colors_l3,COLOR-002,title,500,100,47,47,47,#2F2F2F,single RGB pixel; origin top-left,Worlds-Greatest-Rockets.webp,measured_on_user_webp
+rocket_colors_l3,COLOR-003,rocket_gray,250,550,64,64,64,#404040,single RGB pixel; origin top-left,Worlds-Greatest-Rockets.webp,measured_on_user_webp
+rocket_colors_l3,COLOR-004,flag_blue,850,360,135,152,190,#8798BE,single RGB pixel; origin top-left,Worlds-Greatest-Rockets.webp,measured_on_user_webp
+rocket_colors_l3,COLOR-005,flag_red,134,1572,188,129,140,#BC818C,single RGB pixel; origin top-left,Worlds-Greatest-Rockets.webp,measured_on_user_webp

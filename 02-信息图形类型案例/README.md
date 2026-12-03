@@ -13,7 +13,7 @@
 | 07 | [地标型（Location Infographics）](07-地标型-Location/00-标签说明.md) | [查看案例](07-地标型-Location/案例/README.md) | 3 条课件观察，4 条用户参考案例 |
 | 08 | [图片式信息图形（Photo-graphic Infographics）](08-图片式-Photographic/00-标签说明.md) | [查看案例](08-图片式-Photographic/案例/README.md) | 1 条课件观察 |
 | 09 | [层级表现型信息图形（Hierarchical Infographics）](09-层级表现型-Hierarchical/00-标签说明.md) | [查看案例](09-层级表现型-Hierarchical/案例/README.md) | 1 条课件观察，1 条用户参考主案例 |
-| 10 | [单一图表型信息图形（Single Chart Infographics）](10-单一图表型-Single-Chart/00-标签说明.md) | [查看案例](10-单一图表型-Single-Chart/案例/README.md) | 0 |
+| 10 | [单一图表型信息图形（Single Chart Infographics）](10-单一图表型-Single-Chart/00-标签说明.md) | [查看案例](10-单一图表型-Single-Chart/案例/README.md) | 1 条用户参考主案例 |
 | 11 | [文字可视化（Visualized Text；词云专项的上位类型）](11-文字可视化/00-标签说明.md) | [查看案例](11-文字可视化/案例/README.md) | 0 |
 | 12 | [解剖／剖析型信息图形（Anatomical Infographics）](12-解剖剖析型-Anatomical/00-标签说明.md) | [查看案例](12-解剖剖析型-Anatomical/案例/README.md) | 0 |
 | 13 | [可视化简历型信息图形（Visual Resume Infographics）](13-可视化简历型-Visual-Resume/00-标签说明.md) | [查看案例](13-可视化简历型-Visual-Resume/案例/README.md) | 0 |
