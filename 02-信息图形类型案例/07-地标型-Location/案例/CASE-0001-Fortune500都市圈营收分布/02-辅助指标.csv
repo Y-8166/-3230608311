@@ -1,0 +1,6 @@
+record_id,subject,metric,value,unit,evidence,source_url
+A01,New York metro area,fortune500_headquarters_count,65,companies,网页文章正文；非所上传图面,https://fortune.com/longform/fortune-500-companies-revenue-us-cities-business-revenue/
+A02,New York metro area,share_of_fortune500_total_revenue,12.5,percent,网页文章正文；分母为榜单总营收,https://fortune.com/longform/fortune-500-companies-revenue-us-cities-business-revenue/
+A03,McKesson,fortune500_company_rank,8,rank,网页文章正文；公司名次非都市圈名次,https://fortune.com/longform/fortune-500-companies-revenue-us-cities-business-revenue/
+A04,McKesson,annual_revenue,214,USD_billion,网页文章正文；四舍五入值,https://fortune.com/longform/fortune-500-companies-revenue-us-cities-business-revenue/
+A05,San Francisco + San Jose + Seattle,combined_revenue,2.04,USD_trillion,网页文章正文；约值；图面三城之和为2.0423万亿,https://fortune.com/longform/fortune-500-companies-revenue-us-cities-business-revenue/

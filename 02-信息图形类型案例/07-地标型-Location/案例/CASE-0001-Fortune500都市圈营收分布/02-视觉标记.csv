@@ -1,0 +1,5 @@
+id,role,x_px,y_px,rgb_hex,method
+C01,白色画布,0,0,#FFFFFF,用户WebP转RGB单点
+C02,普通都市圈圆,418,175,#789BA2,用户WebP转RGB单点
+C03,纽约强调圆,526,35,#000000,用户WebP转RGB单点
+C04,地图浅灰面,100,900,#E4E6E7,用户WebP转RGB单点
