@@ -1,0 +1,6 @@
+record_id,beaufort_text,knots_text,kmh_text,interpretation
+W01,1,3,5,示意值，非完整区间
+W02,2,6,11,示意值，非完整区间
+W03,3,9,16,示意值，非完整区间
+W04,4,12,22,示意值，非完整区间
+W05,>4,>15,>28,比较符按图保留；与 KNMI 分级边界不完全一致

@@ -1,0 +1,8 @@
+signal_id,flag_observation,label_nl,meaning_zh
+S01,白旗,uitstel voor onbepaalde tijd,无限期推迟
+S02,黄底黑圆旗,buitenomregel,图面外绕规则；具体适用条件待核
+S03,蓝白棋格旗,afgelasting,取消
+S04,白底蓝方旗,finish,终点／结束
+S05,黄旗,startprocedure/wedstrijd afgebroken,起航程序或比赛中止
+S06,白底蓝十字旗,individuele terugroep,个别召回
+S07,黄红斜纹旗,advies: zwemvest,图面建议穿救生衣
