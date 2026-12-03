@@ -5,7 +5,7 @@
 | 编号 | 标签说明 | 案例入口 | 已登记主案例 |
 | --- | --- | --- | --- |
 | 01 | [混合型信息图形（Mixed Charts）](01-混合型信息图形-Mixed-Charts/00-标签说明.md) | [查看案例](01-混合型信息图形-Mixed-Charts/案例/README.md) | 2 条课件观察 |
-| 02 | [文本型信息图形（Informational / List Infographics）](02-文本型信息图形/00-标签说明.md) | [查看案例](02-文本型信息图形/案例/README.md) | 2 条课件观察 |
+| 02 | [文本型信息图形（Informational / List Infographics）](02-文本型信息图形/00-标签说明.md) | [查看案例](02-文本型信息图形/案例/README.md) | 2 条课件观察，3 条用户参考案例 |
 | 03 | [时间轴型信息图形（Timeline Infographics）](03-时间轴型信息图形-Timeline/00-标签说明.md) | [查看案例](03-时间轴型信息图形-Timeline/案例/README.md) | 2 条课件观察 |
 | 04 | [示意图型（How-to Infographics）](04-示意图型-How-to/00-标签说明.md) | [查看案例](04-示意图型-How-to/案例/README.md) | 1 条课件观察 |
 | 05 | [流程图型（Process Infographics）](05-流程图型-Process/00-标签说明.md) | [查看案例](05-流程图型-Process/案例/README.md) | 1 条课件观察 |

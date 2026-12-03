@@ -1,0 +1,7 @@
+scene_id,names_image,theme_zh,annotation_position,image_claim_paraphrase,verification_limit
+S01,Badoo,外貌相似匹配,左上,图称通过面部识别寻找类似名人外貌的对象,历史功能有独立资料；不是当前产品说明
+S02,Heystax,视频表情分析,右上,图称视频约会时分析面部微表情以辅助匹配,开发参与者介绍支持曾有该设计；不能由面部直接确定内心感受
+S03,Bernie AI,候选筛选,左中上,图称自动筛选约会候选人,历史产品条目支持其宣称；实际效果与现状未核
+S04,Replika; Woebot,聊天与情绪,右中,图把两款聊天机器人与心理感受联系起来,Woebot有短期初步研究；不能推论Replika或所有人具有相同效果
+S05,Alexa; Google Home; Siri,生活助理,左中下,图称数字助理利用个人信息响应或预判需求,图面概括；具体数据权限和实际能力依设备版本不同
+S06,Kirobo,机器人陪伴,右下,图称Kirobo赴太空与宇航员交流,官方证实对话实验及多方合作；不证明机器人的真实情感
