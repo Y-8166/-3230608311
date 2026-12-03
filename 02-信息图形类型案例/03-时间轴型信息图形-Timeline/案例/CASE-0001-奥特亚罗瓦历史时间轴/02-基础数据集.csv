@@ -1,0 +1,10 @@
+event_id,display_order,date_label,date_precision,event_name,evidence_kind,evidence
+E01,1,26500 BC,image_labeled_BCE,Oruanui Eruption,geology_claim_conflicted,L1_image_transcription
+E02,2,26500 BC,image_labeled_unverified,Battle of the Mountains,Māori_oral_tradition,L1_image_transcription
+E03,3,1250–1300,year_range,Pacific Voyages to Aotearoa,settlement_history,L1_image_transcription
+E04,4,1642,year,Abel Tasman,historical_voyage,L1_image_transcription
+E05,5,1769,year,James Cook,historical_voyage,L1_image_transcription
+E06,6,1810s–30s,decades_range,Musket Wars,conflict_history,L1_image_transcription
+E07,7,1835,year,He Whakaputanga Declaration of Independence,political_history,L1_image_transcription
+E08,8,1840,year,Treaty of Waitangi,treaty_history,L1_image_transcription
+E09,9,1845–46,year_range,Northern War Kororāreka,conflict_history,L1_image_transcription

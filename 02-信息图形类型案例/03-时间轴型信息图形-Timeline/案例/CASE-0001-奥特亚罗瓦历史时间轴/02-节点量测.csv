@@ -1,0 +1,10 @@
+event_id,scan_y_px,x_start_px,x_end_px,midpoint_x_px,method,evidence
+E01,974,141,146,143.5,dark_rgb_scanline,L3_image_measurement
+E02,974,243,246,244.5,dark_rgb_scanline,L3_image_measurement
+E03,974,344,349,346.5,dark_rgb_scanline,L3_image_measurement
+E04,974,448,453,450.5,dark_rgb_scanline,L3_image_measurement
+E05,974,551,556,553.5,dark_rgb_scanline,L3_image_measurement
+E06,974,654,659,656.5,dark_rgb_scanline,L3_image_measurement
+E07,974,757,761,759,dark_rgb_scanline,L3_image_measurement
+E08,974,863,869,866,dark_rgb_scanline,L3_image_measurement
+E09,974,1012,1018,1015,dark_rgb_scanline,L3_image_measurement

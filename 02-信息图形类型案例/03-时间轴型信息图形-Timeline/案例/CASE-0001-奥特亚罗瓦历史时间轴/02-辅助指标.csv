@@ -1,0 +1,5 @@
+annotation_id,image_text,role,verification
+A01,Pre War – 26500BC – 1840,image_period_label,图面分期；不是所有战争的前史
+A02,Post War – 1845 – 1872,image_period_label,图面分期；1845–1872 涵盖新西兰战争，命名语义待核
+A03,127 Years Between Encounters,image_interval_annotation,1769减1642等于127；不证明期间无其他接触
+A04,around 1800 years ago,E01_body_claim,GNS区分Ōruanui与约1790年前的Taupō喷发
