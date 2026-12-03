@@ -1,0 +1,7 @@
+id,visual_role,x_px,y_px,rgb_hex,method
+C01,白色画布,0,0,#FFFFFF,用户 WebP 转 RGB 单点
+C02,上部地图灰色,200,200,#C0C0C0,用户 WebP 转 RGB 单点
+C03,上部箭头深红,451,290,#5E2027,用户 WebP 转 RGB 单点
+C04,中部分解平面红色,589,795,#8D1E24,用户 WebP 转 RGB 单点
+C05,中部地图深红区域,275,757,#912328,用户 WebP 转 RGB 单点
+C06,下部照片灰色,437,989,#8D8D8D,用户 WebP 转 RGB 单点
