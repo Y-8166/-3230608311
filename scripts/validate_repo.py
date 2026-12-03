@@ -144,8 +144,38 @@ for f in case_docs:
         continue
     front = parts[1]
     case_id = fm_scalar(front, 'case_id')
+    # A moved case keeps its public ID and old entrypoint. A redirect is not a
+    # second case: verify its target and identity, then exclude it from counts.
+    if fm_scalar(front, 'kind') == 'case-redirect':
+        target_name = fm_scalar(front, 'redirect_to')
+        target = (f.parent / target_name).resolve() if target_name else None
+        if not target or not target.is_relative_to(CASE.resolve()) or not target.is_file():
+            issues.append(f'CASE redirect target missing or outside 02/: {f.relative_to(ROOT)}')
+            continue
+        target_parts = target.read_text(encoding='utf-8').split('---', 2)
+        if (target.name != '00-案例概览与原图来源.md' or len(target_parts) < 3
+                or target_parts[0].strip() or fm_scalar(target_parts[1], 'kind') == 'case-redirect'
+                or not case_id or fm_scalar(target_parts[1], 'case_id') != case_id):
+            issues.append(f'CASE redirect identity mismatch: {f.relative_to(ROOT)}')
+        continue
     filename_id = re.search(r'CASE-\d{4}', f.name if f.parent == CASE_RECORD_DIR else f.parent.name)
-    expected_id = (filename_id.group() if f.parent == CASE_RECORD_DIR else f.parent.parent.parent.name[:2] + '-' + filename_id.group()) if filename_id else None
+    origin_type = fm_scalar(front, 'id_origin_type')
+    if origin_type:
+        origin_dir = CASE / origin_type
+        if (f.parent == CASE_RECORD_DIR or not re.fullmatch(r'\d{2}-[^/\\\\]+', origin_type)
+                or not origin_dir.is_dir() or origin_type == f.parent.parent.parent.name):
+            issues.append(f'CASE invalid original type for migrated ID: {f.relative_to(ROOT)}')
+            continue
+        old_entry = origin_dir / '案例' / f.parent.name / '00-案例概览与原图来源.md'
+        old_parts = old_entry.read_text(encoding='utf-8').split('---', 2) if old_entry.is_file() else []
+        old_target = fm_scalar(old_parts[1], 'redirect_to') if len(old_parts) >= 3 and not old_parts[0].strip() else None
+        if (not old_target or fm_scalar(old_parts[1], 'kind') != 'case-redirect'
+                or fm_scalar(old_parts[1], 'case_id') != case_id
+                or (old_entry.parent / old_target).resolve() != f.resolve()):
+            issues.append(f'CASE migrated ID lacks matching origin redirect: {f.relative_to(ROOT)}')
+            continue
+    id_prefix = origin_type[:2] if origin_type else f.parent.parent.parent.name[:2]
+    expected_id = (filename_id.group() if f.parent == CASE_RECORD_DIR else id_prefix + '-' + filename_id.group()) if filename_id else None
     if not expected_id or case_id != expected_id:
         issues.append(f'CASE ID disagrees with filename: {f.relative_to(ROOT)}')
         continue

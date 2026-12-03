@@ -1,0 +1,3 @@
+parameter_id,phase,parameter,min_value,max_value,unit,image_claim,evidence
+P01,Phase 3,校准期,10,15,day,画面提出的个人日常基线校准期；未验证,L1_image_transcription
+P02,Phase 4,高压趋势时间,3,3,day,画面提出的提醒条件；下方内容截断；未验证,L1_image_transcription
