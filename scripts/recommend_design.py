@@ -304,7 +304,7 @@ def recommend(query: dict) -> dict:
     if not cases:
         gaps.append("仓库当前没有已观察且主逻辑/主类型相符的 CASE，禁止虚构参考案例")
     if task == "text" and typ.startswith("17-"):
-        gaps.append("CASE-0017 仅是待补图的研究框架，不属于已验证词云案例")
+        gaps.append("CASE-0017 已补艺术排版用户参考图，源语料和统计词频映射未核，不属于已验证统计词云案例")
     if gaps and any(("需要" in x or "缺少足够" in x) for x in gaps if
                     "没有已观察" not in x and "未确认" not in x and "ISOTYPE" not in x):
         status = "needs_input"

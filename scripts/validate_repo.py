@@ -253,9 +253,13 @@ for f in logic_files:
 word_cloud = CASE / '11-文字可视化' / '00-标签说明.md'
 cloud_text = word_cloud.read_text(encoding='utf-8') if word_cloud.is_file() else ''
 for needed in ('case_id=CASE-0017', 'type_primary=17-词云信息图-Word-Cloud-Infographic',
-               'type_parent=11-文字可视化', 'classification_status=provisional-no-image'):
+               'type_parent=11-文字可视化', 'classification_status=review-needed',
+               'image_status=user-provided-reference'):
     if needed not in cloud_text:
         issues.append(f'CASE-0017 inline metadata missing: {needed}')
+cloud_image = re.search(r'`image_path=([^`]+)`', cloud_text)
+if not cloud_image or not (word_cloud.parent / cloud_image.group(1)).is_file():
+    issues.append('CASE-0017 inline image_path must resolve to the user reference image')
 if list(CASE_RECORD_DIR.glob('CASE-0017*.md')):
     issues.append('CASE-0017 must remain inline in the existing type document')
 

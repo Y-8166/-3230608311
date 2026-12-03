@@ -20,9 +20,9 @@
 | 14 | [手稿型信息图形（Sketch / Hand-drawn Infographics）](14-手稿型-Sketch/00-标签说明.md) | [查看案例](14-手稿型-Sketch/案例/README.md) | 1 条用户参考主案例 |
 | 15 | [编年＋编目混合型信息图形（Chronological × Catalog Hybrid）](15-编年编目混合图-Chronological-Catalog/00-标签说明.md) | [查看案例](15-编年编目混合图-Chronological-Catalog/案例/README.md) | 1 条课件观察 |
 | 16 | [三维信息图形（3D Infographics）](16-三维信息图形-3D/00-标签说明.md) | [查看案例](16-三维信息图形-3D/案例/README.md) | 1 条课件观察，1 条用户参考案例 |
-| 17 | [词云信息图（Word Cloud Infographic；11 的专项子类）](17-词云信息图-Word-Cloud-Infographic/00-标签说明.md) | [查看案例](17-词云信息图-Word-Cloud-Infographic/案例/README.md) | 1 条待补原图及数据 |
+| 17 | [词云信息图（Word Cloud Infographic；11 的专项子类）](17-词云信息图-Word-Cloud-Infographic/00-标签说明.md) | [查看案例](17-词云信息图-Word-Cloud-Infographic/案例/README.md) | 1 条用户参考图案例；语料与词频待核 |
 
-案例入口按唯一主表现标签索引，指向现有 CASE 正文。**11 是较广泛的文字可视化类别，17 是词云专项；CASE-0017 仅在 17 下算一条待补图案例，11 只作上位关联，不重复计数。**课件图例和页码核验见[课件来源与分类核验](课件来源与分类核验.md)。
+案例入口按唯一主表现标签索引，指向现有 CASE 正文。**11 是较广泛的文字可视化类别，17 是词云专项；CASE-0017 仅在 17 下计一条词云式艺术排版参考案例，11 只作上位关联，不重复计数。**课件图例和页码核验见[课件来源与分类核验](课件来源与分类核验.md)。
 
 - [案例总索引](案例索引.md) · [案例分析模板](案例分析模板.md) · [案例记录维护说明](案例记录/README.md)
 - [03 ISOTYPE 专项](../03-ISOTYPE信息图/README.md) · [返回仓库首页](../README.md)
@@ -33,7 +33,7 @@
 
 **主库对象**：完整信息图作品，而非纯插画风格、单个图符或孤立的知觉刺激。已有[CASE 总索引](案例索引.md)是正式案例的唯一权威入口；[17 种表现标签](README.md)按主表现形式分组。每个 CASE 先核对原图证据、主数据逻辑（五选一）、主表现标签及可选辅助标签，再分析 A–E：数据组织、统计与计算、视觉编码、信息架构、视觉叙事。
 
-**已有证据**：CASE-0001–0016 为 73 页课件里的缩图初步观察；CASE-0017 是尚未取得原图、词频和正式数据的词云研究条目。不能把已建档数等同于可复原原始数据的案例数。
+**已有证据**：CASE-0001–0016 为 73 页课件里的缩图初步观察；CASE-0017 已补用户提供的牵手文字造型参考图，但尚未取得源语料、词频和字号映射。不能把已建档数等同于可复原原始数据的案例数。
 
 **检索字段**：`case_id / primary_logic / secondary_logics / primary_type / secondary_types / source_ref / image_status / data_status / evidence_level / analysis_link`。这些字段是整理方向，尚未形成完整结构化数据表；不为了填满模板而发明作者、数值或风格。
 
