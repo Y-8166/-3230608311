@@ -1,0 +1,12 @@
+label_image,biomass_gt_c_image,theoretical_cubes_from_label,share_of_displayed_sum_pct,formula_note
+Arthropods Marine,1.0,1000,38.6,按图面标值推算；非像素点数或更高精度的实测量
+Fish,0.7,700,27.0,按图面标值推算；非像素点数或更高精度的实测量
+Annelids,0.2,200,7.7,按图面标值推算；非像素点数或更高精度的实测量
+Arthropods Terrestrial,0.2,200,7.7,按图面标值推算；非像素点数或更高精度的实测量
+Mollusks,0.2,200,7.7,按图面标值推算；非像素点数或更高精度的实测量
+Cnidarians,0.1,100,3.9,按图面标值推算；非像素点数或更高精度的实测量
+Livestock,0.1,100,3.9,按图面标值推算；非像素点数或更高精度的实测量
+Humans,0.06,60,2.3,按图面标值推算；非像素点数或更高精度的实测量
+Nematodes,0.02,20,0.8,按图面标值推算；非像素点数或更高精度的实测量
+Wild Mammals,0.007,7,0.3,按图面标值推算；非像素点数或更高精度的实测量
+Wild Birds,0.002,2,0.1,按图面标值推算；非像素点数或更高精度的实测量

@@ -19,7 +19,7 @@
 | 13 | [可视化简历型信息图形（Visual Resume Infographics）](13-可视化简历型-Visual-Resume/00-标签说明.md) | [查看案例](13-可视化简历型-Visual-Resume/案例/README.md) | 0 |
 | 14 | [手稿型信息图形（Sketch / Hand-drawn Infographics）](14-手稿型-Sketch/00-标签说明.md) | [查看案例](14-手稿型-Sketch/案例/README.md) | 0 |
 | 15 | [编年＋编目混合型信息图形（Chronological × Catalog Hybrid）](15-编年编目混合图-Chronological-Catalog/00-标签说明.md) | [查看案例](15-编年编目混合图-Chronological-Catalog/案例/README.md) | 1 条课件观察 |
-| 16 | [三维信息图形（3D Infographics）](16-三维信息图形-3D/00-标签说明.md) | [查看案例](16-三维信息图形-3D/案例/README.md) | 1 条课件观察 |
+| 16 | [三维信息图形（3D Infographics）](16-三维信息图形-3D/00-标签说明.md) | [查看案例](16-三维信息图形-3D/案例/README.md) | 1 条课件观察，1 条用户参考案例 |
 | 17 | [词云信息图（Word Cloud Infographic；11 的专项子类）](17-词云信息图-Word-Cloud-Infographic/00-标签说明.md) | [查看案例](17-词云信息图-Word-Cloud-Infographic/案例/README.md) | 1 条待补原图及数据 |
 
 案例入口按唯一主表现标签索引，指向现有 CASE 正文。**11 是较广泛的文字可视化类别，17 是词云专项；CASE-0017 仅在 17 下算一条待补图案例，11 只作上位关联，不重复计数。**课件图例和页码核验见[课件来源与分类核验](课件来源与分类核验.md)。
