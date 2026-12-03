@@ -1,0 +1,26 @@
+event_id,direction,leader_image,start_date_image,end_date_image,source_text,scope_note
+U01,US_TO_CHINA,Richard Nixon,1972-02-21,1972-02-28,"Feb 21–28, 1972",图面日期；独立核查一致
+U02,US_TO_CHINA,Gerald Ford,1975-12-01,1975-12-05,"Dec 1–5, 1975",图面日期；未逐项核对
+U03,US_TO_CHINA,Ronald Reagan,1984-04-26,1984-05-01,"Apr 26–May 1, 1984",图面日期；未逐项核对
+U04,US_TO_CHINA,George H. W. Bush,1989-02-25,1989-02-27,"Feb 25–27, 1989",图面日期；未逐项核对
+U05,US_TO_CHINA,Bill Clinton,1998-06-25,1998-07-03,"Jun 25–Jul 3, 1998",国务院行程起始 06-24；抵西安讲话为 06-25，口径不同
+U06,US_TO_CHINA,George W. Bush,2001-10-18,2001-10-21,"Oct 18–21, 2001",图面日期；未逐项核对
+U07,US_TO_CHINA,George W. Bush,2002-02-21,2002-02-22,"Feb 21–22, 2002",图面日期；未逐项核对
+U08,US_TO_CHINA,George W. Bush,2005-11-19,2005-11-21,"Nov 19–21, 2005",中国领馆记 11-19 抵达；美方行程表 11-20–21
+U09,US_TO_CHINA,George W. Bush,2008-08-07,2008-08-11,"Aug 7–11, 2008",图面日期；未逐项核对
+U10,US_TO_CHINA,Barack Obama,2009-11-15,2009-11-18,"Nov 15–18, 2009",图面日期；未逐项核对
+U11,US_TO_CHINA,Barack Obama,2014-11-10,2014-11-12,"Nov 10–12, 2014",图面日期；未逐项核对
+U12,US_TO_CHINA,Barack Obama,2016-09-03,2016-09-05,"Sep 3–5, 2016",图面日期；未逐项核对
+U13,US_TO_CHINA,Donald Trump,2017-11-08,2017-11-10,"Nov 8–10, 2017",图面日期；未逐项核对
+U14,US_TO_CHINA,Donald Trump,2026-05-13,2026-05-15,"May 13–15, 2026",中国政府资料记相同访问区间
+C01,CHINA_TO_US,Deng Xiaoping,1979-01-28,1979-02-05,"Jan 28–Feb 5, 1979",当年白宫公告抵达 01-28、正式访问 01-29 起
+C02,CHINA_TO_US,Li Xiannian,1985-07-22,1985-07-31,"Jul 22–31, 1985",美方列表区分在美 07-21–31 与国事访问 07-22–25
+C03,CHINA_TO_US,Jiang Zemin,1993-11-19,1993-11-20,"Nov 19–20, 1993",图面所选日期；美方列表的 APEC 访问区间 11-18–21
+C04,CHINA_TO_US,Jiang Zemin,1997-10-26,1997-11-03,"Oct 26–Nov 3, 1997",图面在美区间；美方列表另列国事访问 10-28–30
+C05,CHINA_TO_US,Jiang Zemin,2002-10-22,2002-10-25,"Oct 22–25, 2002",图面日期；未逐项核对
+C06,CHINA_TO_US,Hu Jintao,2006-04-18,2006-04-21,"Apr 18–21, 2006",图面日期；未逐项核对
+C07,CHINA_TO_US,Hu Jintao,2011-01-18,2011-01-21,"Jan 18–21, 2011",图面日期；美方另区分国事访问和赴芝加哥
+C08,CHINA_TO_US,Xi Jinping,2013-06-07,2013-06-08,"Jun 7–8, 2013",图面日期；未逐项核对
+C09,CHINA_TO_US,Xi Jinping,2015-09-22,2015-09-28,"Sep 22–28, 2015",图面访问范围；美方另列国事访问 09-24–25
+C10,CHINA_TO_US,Xi Jinping,2017-04-06,2017-04-07,"Apr 6–7, 2017",图面日期；未逐项核对
+C11,CHINA_TO_US,Xi Jinping,2023-11-15,,"Nov 15, 2023",图面单日标记，不推断完整停留区间

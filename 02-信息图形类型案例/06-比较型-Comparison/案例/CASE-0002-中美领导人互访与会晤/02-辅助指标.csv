@@ -1,0 +1,5 @@
+note_id,person,image_claim,temporal_scope,limit
+N01,Jimmy Carter,Did not visit China during his presidency,总统任期内,是图面特定任期说明，不等于没有与中国领导人会晤
+N02,Joe Biden,Did not visit China during his presidency,图面对应 2021–2025 总统任期,图面以该任期为范围，不推断其他身份或其他时间
+N03,Mao Zedong,Never travelled to the United States,图面陈述,按图记录；与“在特定任期内未访问”不是同一口径
+N04,Yang Shangkun,Did not visit the US as president; previously visited in 1987 as vice-chairman,国家主席任期／1987 年其他身份,不能简化为从未访问美国

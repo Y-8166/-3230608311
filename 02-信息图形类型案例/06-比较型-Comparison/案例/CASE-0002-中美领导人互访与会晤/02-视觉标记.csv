@@ -1,0 +1,5 @@
+marker_id,visual_role,x_px,y_px,rgb_hex,method
+P01,页面白底,10,10,#FFFFFF,Pillow RGB 单点；手选
+P02,左侧蓝色轨道,293,700,#4C72B9,Pillow RGB 单点；手选
+P03,右侧红色轨道,914,950,#F3676F,Pillow RGB 单点；手选
+P04,中央深色文字,500,950,#0D0D0D,Pillow RGB 单点；手选
