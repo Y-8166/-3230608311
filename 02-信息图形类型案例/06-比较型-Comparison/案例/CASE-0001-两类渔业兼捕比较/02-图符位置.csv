@@ -1,0 +1,13 @@
+marker_id,target_id,x_min_px,y_min_px,x_max_exclusive,y_max_exclusive,red_pixel_count,shape_status,method
+H01,G01,138,366,153,391,167,near_full,RGB 阈值＋四邻域；边界右下不含
+H02,G01,111,384,124,408,161,near_full,RGB 阈值＋四邻域；边界右下不含
+H03,G01,153,396,167,420,164,near_full,RGB 阈值＋四邻域；边界右下不含
+H04,G01,93,414,107,439,167,near_full,RGB 阈值＋四邻域；边界右下不含
+H05,G01,127,423,141,448,167,near_full,RGB 阈值＋四邻域；边界右下不含
+H06,G01,174,436,188,452,132,shortened,RGB 阈值＋四邻域；边界右下不含
+H07,G01,150,441,164,465,165,near_full,RGB 阈值＋四邻域；边界右下不含
+H08,G01,91,451,105,476,167,near_full,RGB 阈值＋四邻域；边界右下不含
+H09,G01,117,466,132,492,164,near_full,RGB 阈值＋四邻域；边界右下不含
+H10,G01,160,475,174,499,161,near_full,RGB 阈值＋四邻域；边界右下不含
+H11,G01,136,492,150,517,167,near_full,RGB 阈值＋四邻域；边界右下不含
+J01,G02,282,372,296,397,162,near_full,RGB 阈值＋四邻域；边界右下不含

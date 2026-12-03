@@ -1,0 +1,5 @@
+marker_id,visual_role,x_px,y_px,rgb_hex,method
+P01,上部浅色页面,200,100,#E0DDD5,Pillow RGB 单点；手选
+P02,水下浅蓝灰背景,220,300,#BFCBC9,Pillow RGB 单点；手选
+P03,左侧渔船,145,230,#151716,Pillow RGB 单点；手选
+P04,左网红色图符,145,377,#A7312E,Pillow RGB 单点；手选
