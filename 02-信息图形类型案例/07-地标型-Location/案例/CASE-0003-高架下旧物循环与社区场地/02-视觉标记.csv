@@ -1,0 +1,7 @@
+id,role,x_px,y_px,rgb_hex,method
+C01,白色背景,0,0,#FFFFFF,用户 WebP 转 RGB 单点
+C02,住宅图例色块,485,589,#E2D0B1,用户 WebP 转 RGB 单点
+C03,学校图例色块,485,598,#B5C1DA,用户 WebP 转 RGB 单点
+C04,市政建筑图例色块,485,610,#6F8297,用户 WebP 转 RGB 单点
+C05,商业建筑图例色块,485,619,#B8747F,用户 WebP 转 RGB 单点
+C06,下部灰度照片,200,700,#7E7E7E,用户 WebP 转 RGB 单点

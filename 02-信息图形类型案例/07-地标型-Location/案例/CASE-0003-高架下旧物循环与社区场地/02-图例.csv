@@ -1,0 +1,5 @@
+id,original_label,translated_label,color_observed,sample_id,evidence_limit
+L01,residence,住宅,浅黄,C02,图例颜色；截图内采样会受压缩影响
+L02,school,学校,浅蓝,C03,图例颜色；截图内采样会受压缩影响
+L03,municipal buildings,市政建筑,深蓝,C04,不自行扩展至所有公共设施
+L04,commercial buildings,商业建筑,暗粉红,C05,不将红色虚线圈当成商业用地图例
