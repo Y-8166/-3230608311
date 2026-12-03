@@ -1,0 +1,5 @@
+marker_id,visual_role,x_px,y_px,rgb_hex,method
+P01,煮豆锅局部,380,285,#645E5B,Pillow RGB 单点；手选
+P02,曲块局部,300,405,#C8843E,Pillow RGB 单点；手选
+P03,流程绿色箭头,310,370,#3F6347,Pillow RGB 单点；手选
+P04,顶部深绿标题文字,375,36,#364530,Pillow RGB 单点；手选

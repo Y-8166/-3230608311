@@ -1,0 +1,9 @@
+relation_id,source_stage_id,target_stage_id,relation_type,evidence
+R01,S01,S02,主流程,可见绿色箭头
+R02,S02,S03,主流程,可见绿色箭头
+R03,S03,S04,主流程,可见绿色箭头
+R04,S04,S05,主流程,可见绿色箭头
+R05,S05,S06,分支,可见左侧绿色箭头
+R06,S05,S07,分支,可见右侧绿色箭头
+R07,S06,S08,主流程,可见绿色箭头
+R08,S07,S09,主流程,可见绿色箭头
