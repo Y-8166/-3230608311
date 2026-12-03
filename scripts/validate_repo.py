@@ -13,9 +13,12 @@ CASE = ROOT / '02-信息图形类型案例'
 issues = []
 
 files = sorted(ROOT.rglob('*.md'))
-logic_files = sorted(LOGIC.glob('*.md'))
-if len(logic_files) != 5:
-    issues.append(f'01/ expected exactly 5 .md files, got {len(logic_files)}')
+logic_files = sorted(LOGIC.glob('0[1-5]-*.md'))
+if len(logic_files) != 5 or {p.name[:2] for p in logic_files} != {'01', '02', '03', '04', '05'}:
+    issues.append(f'01/ expected one definition each for 01–05, got {[p.name for p in logic_files]}')
+for filename in ('00-五类数据逻辑判型决策树.md', '06-数据挖掘与逆向视觉转换法.md'):
+    if not (LOGIC / filename).is_file():
+        issues.append(f'missing data-logic method file: {filename}')
 for path in LOGIC.rglob('*'):
     if path.is_file() and path.suffix.lower() in ('.png', '.jpg', '.jpeg', '.gif', '.svg', '.webp'):
         issues.append(f'image not allowed in logic directory: {path.relative_to(ROOT)}')
