@@ -1,0 +1,11 @@
+record_id,group_position,label,value,unit,metric_status,evidence
+R01,右上圆形-由上至下-1,25%,25,percent,unknown_template_label,image_transcription
+R02,右上圆形-由上至下-2,43%,43,percent,unknown_template_label,image_transcription
+R03,右上圆形-由上至下-3,50%,50,percent,unknown_template_label,image_transcription
+R04,右上圆形-由上至下-4,63%,63,percent,unknown_template_label,image_transcription
+R05,右上圆形-由上至下-5,12%,12,percent,unknown_template_label,image_transcription
+R06,中部油滴-由左至右-1,100%,100,percent,unknown_template_label,image_transcription
+R07,中部油滴-由左至右-2,12%,12,percent,unknown_template_label,image_transcription
+R08,中部油滴-由左至右-3,50%,50,percent,unknown_template_label,image_transcription
+R09,中部油滴-由左至右-4,87%,87,percent,unknown_template_label,image_transcription
+R10,中部油滴-由左至右-5,43%,43,percent,unknown_template_label,image_transcription
