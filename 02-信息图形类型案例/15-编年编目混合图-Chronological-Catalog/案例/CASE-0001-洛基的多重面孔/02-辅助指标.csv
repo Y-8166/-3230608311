@@ -1,0 +1,9 @@
+event_id,track,order_in_track,story_time_label,story_year,precision,event_summary,source_work,work_release_year,evidence
+M01,main,1,Approximately 965 AD,965,approx_year,出生、被奥丁收养,Thor,2011,L1_image_and_publisher_pdf
+M02,main,2,2011,2011,year,与劳菲结盟后反叛；坠入深空,Thor,2011,L1_image_and_publisher_pdf
+M03,main,3,2012,2012,year,纽约事件后被复仇者制服并带回阿斯加德,The Avengers,2012,L1_image_and_publisher_pdf
+M04,main,4,2013,2013,year,黑暗精灵入侵；假死并伪装成奥丁,Thor: The Dark World,2013,L1_image_and_publisher_pdf
+M05,main,5,2017,2017,year,与索尔共同面对海拉及阿斯加德毁灭,Thor: Ragnarok,2017,L1_image_and_publisher_pdf
+M06,main,6,2018,2018,year,遭灭霸袭击并死亡,Avengers: Infinity War,2018,L1_image_and_publisher_pdf
+A01,alternate,1,2012,2012,year,复仇者回到纽约；洛基携宇宙魔方逃离,Avengers: Endgame,2019,L1_image_and_publisher_pdf
+A02,alternate,2,IMMEDIATELY AFTER,,relative_order,被 TVA 带走并要求协助处理时间线问题,Loki,2021,L1_image_and_publisher_pdf

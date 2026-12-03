@@ -1,0 +1,8 @@
+edge_id,from_event,to_event,relation,evidence
+E01,M01,M02,sequence,L1_graphic_observation
+E02,M02,M03,sequence,L1_graphic_observation
+E03,M03,M04,sequence,L1_graphic_observation
+E04,M04,M05,sequence,L1_graphic_observation
+E05,M05,M06,sequence,L1_graphic_observation
+E06,A01,A02,sequence,L1_graphic_observation
+E07,M03,A01,branch_connection,L1_graphic_observation
