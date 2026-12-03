@@ -1,0 +1,6 @@
+item,value_image,interpretation,evidence_status
+time_text,Approximately before & after the year 2010,2010年前后为图面模糊时段，不是精确观测年,L1 图面文字
+national_total_text,about 1600,图面所称约1600只；文字对Ahvenanmaa有排除说明,L1 图面文字，原始估算来源未核
+legend_unit,individual bears per 1000 km²,每1000平方公里的熊密度,L1 图面文字
+source_author,A.A. Mäkijärvi,图面署名；展览和学校公告记 Annukka Mäkijärvi,图面与外部出处对照
+region_geometry,,未取得地理边界或每区数据,缺失，空值不等于零
