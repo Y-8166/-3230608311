@@ -1,0 +1,9 @@
+id,image_label,image_value_observed,interpreted_number,unit_interpretation,qualifier,period,caveat
+M01,annual revenue,$2.6B,2.6,$ billion,图面无 +,按年；财年未知,美元符号与 B 可见；币种及收入具体核算范围未标明
+M02,Gaming Locations,884,884,locations,无 +,未知,图面值；与其他地点类别是否重叠未核
+M03,EGM’s,14.000+,14000,EGM,+,未知,点按千位分隔作暂定解读；带 +，非精确值；术语和统计口径待核
+M04,VLTs,5.800,5800,VLT,无 +,未知,点按千位分隔作暂定解读；与 EGM 关系及统计口径待核
+M05,Liquor Products,20.000+,20000,products,+,未知,点按千位分隔作暂定解读；+ 不能丢；不是销量
+M06,Staffs,1.100+,1100,staff,+,未知,点按千位分隔作暂定解读；员工类型、时点和计数口径不明
+M07,Racing Ent. Centers,4,4,centers,无 +,未知,图面缩写为 Racing Ent.；与其他场所是否重叠未核
+M08,Casinos,24,24,casinos,无 +,未知,图面值；与 gaming locations 关系未给出

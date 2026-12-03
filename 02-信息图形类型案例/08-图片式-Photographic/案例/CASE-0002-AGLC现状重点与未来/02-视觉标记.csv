@@ -1,0 +1,7 @@
+id,role,x_px,y_px,rgb_hex,method
+C01,图像外白色区域,0,0,#FFFFFF,用户 WebP 转 RGB 单点
+C02,上部城市照片,400,60,#A5A396,用户 WebP 转 RGB 单点
+C03,上部深色室内照片,400,350,#494A45,用户 WebP 转 RGB 单点
+C04,中部桌面影像,220,600,#8C8D7A,用户 WebP 转 RGB 单点
+C05,下部楼体影像,475,1050,#785D4B,用户 WebP 转 RGB 单点
+C06,下部浅色影像,600,1300,#DDD6C8,用户 WebP 转 RGB 单点
