@@ -1,0 +1,7 @@
+﻿record_id,industry_on_image,value_on_image,unit,scope,evidence
+I01,GOVERNMENT,13,count_as_labeled,定义待核,底部行业柱图局部转录
+I02,DEFENSE,11,count_as_labeled,定义待核,底部行业柱图局部转录
+I03,TELECOMMUNICATIONS,8,count_as_labeled,定义待核,底部行业柱图局部转录
+I04,NGO,7,count_as_labeled,定义待核,底部行业柱图局部转录
+I05,TECHNOLOGY,6,count_as_labeled,定义待核,底部行业柱图局部转录
+I06,AEROSPACE,6,count_as_labeled,定义待核,底部行业柱图局部转录

@@ -1,0 +1,5 @@
+﻿record_id,country_on_image,value_on_image,unit,definition,evidence
+G01,UNITED STATES,24,count_as_labeled,计数对象待核,世界地图局部标注
+G02,CHINA,7,count_as_labeled,计数对象待核,世界地图局部标注
+G03,RUSSIA,5,count_as_labeled,计数对象待核,世界地图局部标注
+G04,GERMANY,5,count_as_labeled,计数对象待核,世界地图局部标注

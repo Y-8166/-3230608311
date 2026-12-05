@@ -1,0 +1,12 @@
+﻿record_id,panel_id,label_on_image,value_on_image,unit,evidence
+C01,cryptonym,PANDA,31,actors_as_labeled,用户图底部代号柱图
+C02,cryptonym,JACKAL,4,actors_as_labeled,用户图底部代号柱图
+C03,cryptonym,SPIDER,2,actors_as_labeled,用户图底部代号柱图
+C04,cryptonym,KITTEN,1,actors_as_labeled,用户图底部代号柱图
+C05,cryptonym,TIGER,1,actors_as_labeled,用户图底部代号柱图
+C06,cryptonym,BEAR,1,actors_as_labeled,用户图底部代号柱图
+C07,cryptonym,BAT,1,actors_as_labeled,用户图底部代号柱图
+M01,motive,NATION STATE,34,actors_as_labeled,用户图底部动机柱图
+M02,motive,HACKTIVIST / ACTIVIST,4,actors_as_labeled,用户图底部动机柱图
+M03,motive,CRIMINAL,2,actors_as_labeled,用户图底部动机柱图
+M04,motive,UNKNOWN,1,actors_as_labeled,用户图底部动机柱图
