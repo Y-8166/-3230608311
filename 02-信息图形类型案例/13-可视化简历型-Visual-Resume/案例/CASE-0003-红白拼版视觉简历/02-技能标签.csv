@@ -1,0 +1,7 @@
+﻿skill_id,label_or_symbol_on_image,bar_like_mark_visible,numeric_value,scale_basis,evidence_note
+S01,Ps,yes,,,图面标识；短条无数值尺度
+S02,Ai,yes,,,图面标识；短条无数值尺度
+S03,Id,yes,,,图面标识；短条无数值尺度
+S04,Pr,yes,,,图面标识；短条无数值尺度
+S05,An,yes,,,图面标识；短条无数值尺度
+S06,Figma-like symbol,yes,,,依据图形推认，需核对原作；短条无数值尺度

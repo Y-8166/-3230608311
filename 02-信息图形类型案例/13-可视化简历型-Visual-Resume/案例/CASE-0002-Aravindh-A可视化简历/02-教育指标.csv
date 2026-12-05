@@ -1,0 +1,3 @@
+﻿metric_id,education_record_id,metric_on_image,value,unit,scale_max,evidence_note
+M01,E01,CGPA,8.57,CGPA,,满分与评分制度未在图中说明
+M02,E02,Pct,75,%,,另一教育项目的百分比；与 CGPA 不直接比较

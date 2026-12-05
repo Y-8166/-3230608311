@@ -1,0 +1,6 @@
+﻿record_id,record_type,organization_on_image,role_or_program_on_image,employment_type_on_image,start_year,start_month,end_year,end_month,end_status,duration_on_image,evidence_note
+W01,work,Insnap Technologies Pvt Ltd,Motion Graphic & Ui Designer,Full-time,2022,09,,,present-on-image,1 yr,开放结束状态仅为图片版本自述
+W02,work,RDS Digital,Motion Graphic & Ui Designer,Full-time,2022,06,2022,08,dated,3 mos,图面自述；具体日期未给出
+W03,work,Everything Design,Motion Graphic & Ui Designer,Internship,2022,01,2022,05,dated,5 mos,图面标注 Internship；具体日期未给出
+E01,education,Vellore Institute of Technology,Bsc Multimedia & animation,,2019,,2022,,dated,,图面年份；成绩另表；未独立认证
+E02,education,Sri Shanmuka Hr. Sec. School,Sr.Secondary School of Education,,2017,,2018,,dated,,图面年份；成绩另表；未独立认证
