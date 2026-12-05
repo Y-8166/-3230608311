@@ -1,0 +1,9 @@
+﻿record_id,record_type,label_on_image,organization_on_image,start_year,end_year,evidence_note
+R01,education,Primary (CBSE),B.B.P.S.,2006,2011,起止年按图面；非学历认证
+R02,education,Secondary (CBSE),B.V. Eng Med.,2012,2013,起止年按图面；非学历认证
+R03,education,H.S.E.,D.Y Patil,2014,2016,起止年按图面；非学历认证
+R04,education,Undergraduate College,S.I.D. (B.Des),2016,2020,起止年按图面；不推断毕业状态
+R05,internship,Internship,Branding Tales,2018,,图面单年；结束年和月份未知
+R06,internship,Internship,Ungrammary,2019,,图面单年；结束年和月份未知
+R07,internship,Internship,Strey,2020,,图面单年；结束年和月份未知
+R08,internship,Internship,Extentia,2020,,图面单年；结束年和月份未知

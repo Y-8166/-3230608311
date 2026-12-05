@@ -16,7 +16,7 @@
 | 10 | [单一图表型信息图形（Single Chart Infographics）](10-单一图表型-Single-Chart/00-标签说明.md) | [查看案例](10-单一图表型-Single-Chart/案例/README.md) | 2 条用户参考主案例 |
 | 11 | [文字可视化（Visualized Text；词云专项的上位类型）](11-文字可视化/00-标签说明.md) | [查看案例](11-文字可视化/案例/README.md) | 1 条用户参考主案例 |
 | 12 | [解剖／剖析型信息图形（Anatomical Infographics）](12-解剖剖析型-Anatomical/00-标签说明.md) | [查看案例](12-解剖剖析型-Anatomical/案例/README.md) | 1 条用户参考主案例，亦为课件第 33 页右图 |
-| 13 | [可视化简历型信息图形（Visual Resume Infographics）](13-可视化简历型-Visual-Resume/00-标签说明.md) | [查看案例](13-可视化简历型-Visual-Resume/案例/README.md) | 0 |
+| 13 | [可视化简历型信息图形（Visual Resume Infographics）](13-可视化简历型-Visual-Resume/00-标签说明.md) | [查看案例](13-可视化简历型-Visual-Resume/案例/README.md) | 1 条用户参考主案例，亦为课件第 34 页左图 |
 | 14 | [手稿型信息图形（Sketch / Hand-drawn Infographics）](14-手稿型-Sketch/00-标签说明.md) | [查看案例](14-手稿型-Sketch/案例/README.md) | 1 条用户参考主案例 |
 | 15 | [编年＋编目混合型信息图形（Chronological × Catalog Hybrid）](15-编年编目混合图-Chronological-Catalog/00-标签说明.md) | [查看案例](15-编年编目混合图-Chronological-Catalog/案例/README.md) | 1 条课件观察 |
 | 16 | [三维信息图形（3D Infographics）](16-三维信息图形-3D/00-标签说明.md) | [查看案例](16-三维信息图形-3D/案例/README.md) | 1 条课件观察，1 条用户参考案例 |

@@ -1,0 +1,6 @@
+﻿step_id,left_to_right_order,step_on_image,evidence_note
+P01,1,DISCOVER,按图面位置记录；节点高度不表示数值
+P02,2,DEFINE,按图面位置记录；节点高度不表示数值
+P03,3,DESIGN,按图面位置记录；节点高度不表示数值
+P04,4,DEVELOP,按图面位置记录；节点高度不表示数值
+P05,5,DELIVER,按图面位置记录；节点高度不表示数值
