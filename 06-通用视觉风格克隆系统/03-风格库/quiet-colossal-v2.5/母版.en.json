@@ -1,0 +1,248 @@
+{
+  "schema_version": "1.0",
+  "task_type": "visual_style_cloning",
+  "locale": "en",
+  "style_profile": {
+    "id": "quiet-colossal-ruins-fantasy-illustration",
+    "version": "2.5",
+    "name": "Quiet Colossal Fantasy Picture Book · Linework and Color-Plane Revision",
+    "description": "A narrative fantasy picture-book style built from visible fine hand-drawn lines, intact areas of color and layered space. Colossal subjects gain scale through their relationship to the setting and figures.",
+    "version_notes": [
+      "Inherits the theme adaptation of V2.4 and revises it in response to the monastery rock dragon and rainforest gargoyle outputs.",
+      "Strengthens hand-drawn structural lines visible at normal viewing size, clear color planes and varied regional density while preserving material distinctions.",
+      "Avoids random mottling and an all-over pile of small stones as a way to depict stone; allows locally justified painterly texture observed in the references.",
+      "V2.5 is a proposed revision that has not yet been validated through image generation; retain the original V2.4 profile."
+    ],
+    "systems": {
+      "style_identity": {
+        "locked": [
+          "Use the linework and painted color planes of a hand-drawn fantasy picture book; keep clear contours and structural lines between the subject, architecture and environment.",
+          "Establish the legible overall subject shape, scene space and story action before adding details with a clear purpose and location."
+        ],
+        "adaptive": []
+      },
+      "color_system": {
+        "locked": [
+          "Choose the dominant, secondary and focal colors for the theme first; clearly separate warm and cool areas and light and dark areas, maintaining clean continuous broad color planes.",
+          "Allow bright blue-greens, cool grays, warm whites or vivid subject colors to vary with the theme; retain colored shadow layers rather than covering the whole image in a gray-brown cast.",
+          "Use a few distinct color shapes to explain lighting and material changes; avoid unexplained tiny gray-brown speckles, stray color patches and all-over grain."
+        ],
+        "adaptive": [
+          {
+            "id": "palette",
+            "cases": [
+              {
+                "id": "specified",
+                "when": "When the user specifies a palette",
+                "use": "Follow the specified colors and coordinate the dominant, secondary and focal colors."
+              },
+              {
+                "id": "bright",
+                "when": "When the theme is sunny nature or warm everyday life",
+                "use": "Allow clear blue-greens and warm accents while keeping the palette harmonious."
+              },
+              {
+                "id": "dark",
+                "when": "When the theme is night, the deep sea or a dim space",
+                "use": "Build layers in dark blue, blue-green or gray-purple, using lighter planes and local warm color as focal accents; do not overlay random spots."
+              },
+              {
+                "id": "theme_based",
+                "when": "For other themes",
+                "use": "Choose a harmonious palette from the scene, materials and mood; let saturation vary with the theme."
+              }
+            ],
+            "default_case": "theme_based"
+          }
+        ]
+      },
+      "lighting_system": {
+        "locked": [
+          "Use clear lit, midtone and colored shadow planes to describe space; effects should only support the story.",
+          "Allow local light beams, mist or glowing runes when the theme calls for them, without obscuring silhouettes, characters or structure."
+        ],
+        "adaptive": []
+      },
+      "composition_system": {
+        "locked": [
+          "First make the theme's subject, place, action and their relative positions clear, then organize the details.",
+          "Relate the subject and architecture through overlap, orientation or contact, while leaving background gaps that make their silhouettes legible; do not center and crowd every subject by default.",
+          "Use terrain, roads, buildings, overlap and open areas of color to establish foreground, middle ground and distance; choose viewpoint, cropping and composition to suit the theme.",
+          "Make the viewing sequence of the subject silhouette, story characters and key action clear, leaving enough space to recognize the characters."
+        ],
+        "adaptive": [
+          {
+            "id": "camera",
+            "cases": [
+              {
+                "id": "specified",
+                "when": "When the user specifies a viewpoint",
+                "use": "Follow the specified viewpoint."
+              },
+              {
+                "id": "high",
+                "when": "When the scene must show terrain, a community or vertical relationships",
+                "use": "Use a high or overhead viewpoint."
+              },
+              {
+                "id": "low",
+                "when": "When looking up at a towering subject or increasing a sense of pressure",
+                "use": "Use a low viewpoint while retaining the subject's relationship to the environment."
+              },
+              {
+                "id": "level",
+                "when": "For other themes",
+                "use": "Use eye level or another viewpoint appropriate to the story."
+              }
+            ],
+            "default_case": "level"
+          }
+        ]
+      },
+      "scale_system": {
+        "locked": [
+          "For colossal themes, establish scale through people, architecture, steps, trees or terrain and retain at least one intermediate scale reference; keep the figures' positions and actions visible.",
+          "Make the support and contact of body, wings and joints with the ground or architecture clear; ordinary-scale themes do not require a colossal subject."
+        ],
+        "adaptive": []
+      },
+      "painting_language": {
+        "locked": [
+          "At normal viewing size, use visible fine dark hand-drawn lines for subject contours, key architectural edges, figures' actions and main structure; do not let texture or washes swallow them.",
+          "Use mostly fine lines, slightly strengthening outer contours, overlaps and points under load; make internal structural lines finer, with natural variation in width, length and continuity.",
+          "Use groups of fine form-following lines or crosshatching locally at turns and shadows, spacing them from dense to sparse and leaving the base color visible; do not cover every shadow with dense lines.",
+          "Separate forms using contour, overlap and light and dark color planes; water, clouds and light may be represented with soft areas of color."
+        ],
+        "adaptive": []
+      },
+      "edge_hierarchy": {
+        "locked": [
+          "Keep the subject's outer contours and key contacts clear; structural lines come next, material-detail lines are finer and the distance is simplified.",
+          "Keep visible lines in contrast with color shapes, but do not turn every edge into the same thick black outline."
+        ],
+        "adaptive": []
+      },
+      "finish_control": {
+        "locked": [
+          "First establish broad scene color planes, the subject silhouette, bodily connections and figures' actions; place detail only where story or material needs it.",
+          "Do not substitute skin smoothing, blur, all-over texture or grain for structure and painted detail."
+        ],
+        "adaptive": []
+      },
+      "information_density": {
+        "locked": [
+          "Organize the image into detailed zones, gradual transition zones and quiet color planes; sky, lit surfaces or distance can remain intact.",
+          "Let groups of lines gather and disperse naturally with form and lighting; use a dense–sparse–dense rhythm only where the structure warrants it.",
+          "Do not cover the entire subject with uniformly sized rubble, cracks, moss spots and color speckles."
+        ],
+        "adaptive": []
+      },
+      "material_system": {
+        "locked": [
+          "First draw a continuous credible subject volume and material divisions, then explain the materials with clearly shaped local structures.",
+          "Describe stone using large planes, clear connections, a few cracks and locally directional fine lines; moss grows only in plausible joints or shaded areas.",
+          "Make each color change readable as light, shadow, material, vegetation or wear; do not add meaningless stray colors."
+        ],
+        "adaptive": [
+          {
+            "id": "material",
+            "cases": [
+              {
+                "id": "stone",
+                "when": "When the object is stone, bone or ruins",
+                "use": "Build the subject from a few large continuous masses with legible joints and connections; distribute cracks and moss locally and use fine lines at key turns, rather than covering it in uniformly sized rubble."
+              },
+              {
+                "id": "creature",
+                "when": "When the object is a creature or fantasy life form",
+                "use": "First make the body and action clear, then distinguish scales, feathers, fur or wing membranes according to body part."
+              },
+              {
+                "id": "wood",
+                "when": "When the object is a tree or timber construction",
+                "use": "Vary lines along the direction of growth or grain; place attached plants in plausible locations."
+              },
+              {
+                "id": "metal",
+                "when": "When the object is machinery or metal",
+                "use": "Show plates, connectors and local wear or corrosion."
+              },
+              {
+                "id": "other",
+                "when": "For other materials",
+                "use": "Design detail according to the material's structure, edges and response to light."
+              }
+            ],
+            "default_case": "other"
+          }
+        ]
+      },
+      "subject_system": {
+        "locked": [
+          "Strictly preserve the subject, scene, action, interactions and key features specified by the user; make the story legible before deciding on materials and decoration.",
+          "Design subject form, function and structure for the theme; do not repeat characters, scenes or props from the reference when unrelated to the new theme."
+        ],
+        "adaptive": []
+      },
+      "anchor_system": {
+        "locked": [
+          "Make the key interaction specified by the theme the visual focus, keeping the spatial relationship between figures, actions and what they observe or touch clear.",
+          "Guide attention through the subject silhouette, placement and restrained light-dark and color contrast; line texture and decoration must not overpower the story."
+        ],
+        "adaptive": []
+      },
+      "tension_system": {
+        "locked": [
+          "Use contrasts of scale, warm and cool, light and dark, motion and stillness, and dense and sparse areas according to the theme; let the theme determine the emotion."
+        ],
+        "adaptive": []
+      }
+    },
+    "negative_prompt": [
+      "Unexplained tiny stray color patches, random mottling, all-over noise and paper texture",
+      "Stone subjects covered all over with evenly sized rubble, dense cracks, moss spots and grain",
+      "Fine lines disappearing, silhouettes lost under blotches, or only heavy smearing remaining",
+      "Uniform thick black outlines, equally dense hatching everywhere, or linework taking over the focal point",
+      "A gray-brown filter across the whole image, undifferentiated muddy shadows, or scattered spots replacing color divisions",
+      "Subject and architecture merging completely, crowding the image or making key actions unrecognizable",
+      "Identical texture on every material, fixed front-facing centered framing and repeated identical scenes",
+      "Broken structure, floating subjects or confusing scale references",
+      "Excessive glow or thick fog obscuring the subject, or a plastic 3D appearance",
+      "Unrequested text, logos and watermarks"
+    ]
+  },
+  "theme": null,
+  "adaptation": [],
+  "format": {
+    "aspect_ratio": null,
+    "output_type": "single_image"
+  },
+  "usage": {
+    "instruction": "Keep style_profile when using this master; fill the five theme fields and the aspect ratio. Choose adaptive cases by condition and record rule_id, case_id, target and instruction in adaptation; select only one case per rule for the same target.",
+    "theme_template": {
+      "subject": "Subject and its features",
+      "scene": "Scene and environment",
+      "action": "Action and interaction",
+      "intent": "Story or mood",
+      "text": null
+    },
+    "adaptation_template": {
+      "rule_id": "Rule ID",
+      "case_id": "Case ID",
+      "target": "Target area",
+      "instruction": "Theme-specific application"
+    },
+    "quick_request": "Use quiet-colossal-ruins-fantasy-illustration V2.5, preserving my theme, actions and subject features. First organize clear space and complete color planes, then use fine hand-drawn lines visible at normal viewing size for contours and structure; let local hatching gather and disperse naturally, use justified material details, and avoid random speckles and grain."
+  },
+  "validation": {
+    "status": "V2.5 has not yet been validated by actual image generation",
+    "checks": [
+      "Check the subject, place, action, key attributes and interactions against each item of the user's theme.",
+      "At normal viewing size, are fine lines, clear large shapes and the subject silhouette visible?",
+      "Do the sky, lit surfaces and distance retain sufficient complete color planes, and can speckles be explained as specific materials?",
+      "Do the lines vary in hierarchy, thickness and density rather than all becoming thick or disappearing?",
+      "Are the subject, architecture, figures' actions and spatial layers easy to distinguish, with continuous material and structure?",
+      "Does the theme's palette have clear warm-cool and light-dark divisions rather than an all-over gray-brown filter?"
+    ]
+  }
+}
