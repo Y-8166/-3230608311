@@ -45,7 +45,7 @@ tower+=seq(C,128,135);
 const topicFigures={1:A[9].replace('translate(69 1904)','translate(0 0)'),2:A[10].replace('translate(1049 1904)','translate(0 0)'),4:seq(B,98,131),5:seq(B,132,172),6:B[82],9:seq(C,273,285)+seq(C,289,292),10:C[269]+seq(C,286,288)};
 const assets={dial:dial+sectors,wind,tower,topicFigures};
 async function build(){
- let shell=read('框架.html').replace('/*STYLE*/',()=>read('样式.css')).replace('<!--SYMBOLS-->',()=>'<defs>'+defs.join('')+portraits+'</defs>').replace('/*DATA*/',()=> 'const DATA='+JSON.stringify({...data,db})+';\nconst ART='+JSON.stringify(assets)+';').replace('/*APP*/',()=>read('交互.js'));
+ let shell=read('框架.html').replace('/*STYLE*/',()=>read('样式.css')+'\n').replace('<!--SYMBOLS-->',()=>'<defs>'+defs.join('')+portraits+'</defs>').replace('/*DATA*/',()=> 'const DATA='+JSON.stringify({...data,db})+';\nconst ART='+JSON.stringify(assets)+';').replace('/*APP*/',()=>read('交互.js')+'\n');
  for(let [key,bytes] of sheets){
   if(!shell.includes(key))continue;
   let img=await sharp(bytes).webp({quality:86,alphaQuality:96,effort:4}).toBuffer();
@@ -55,4 +55,3 @@ async function build(){
  assert(!shell.includes('@@im'));write('西游妖魔二十录.html',shell);console.log('HTML',Buffer.byteLength(shell))
 }
 build().catch(e=>{console.error(e);process.exitCode=1});
-

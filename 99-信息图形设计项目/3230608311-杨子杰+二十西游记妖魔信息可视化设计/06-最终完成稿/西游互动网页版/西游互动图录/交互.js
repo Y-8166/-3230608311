@@ -200,4 +200,3 @@ document.addEventListener('keydown',e=>{
  else if(Math.abs(step)===1&&['star','fan'].includes(state.v)){e.preventDefault();if(state.v==='star')all('.arrows a')[step===1?1:0].click();else go('#fan/'+Math.max(1,Math.min(5,state.n+step)))}
 });
 window.addEventListener('hashchange',render);render();
-

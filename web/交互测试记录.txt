@@ -1,5 +1,0 @@
-comparison & 77 deep links pass
-tower & fan pass
-star and search pass
-action return pass
-symbols [ 81, 81 ] errors []
