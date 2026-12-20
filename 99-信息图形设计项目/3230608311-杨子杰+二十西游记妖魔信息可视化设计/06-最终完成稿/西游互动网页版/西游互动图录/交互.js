@@ -46,7 +46,20 @@ function render(){
  if(dialog.open)dialog.close();
  document.body.dataset.scene=v;stage.className=v;document.title=titles[views.indexOf(v)]+' · 西游妖魔二十录';
  const target={star:starPage,fan:fanPage,tower:towerPage,study:studyPage}[v];
- stage.innerHTML=target(n,q);
+ const keep=switched?null:stage.querySelector({star:'.disc',fan:'.windScene',tower:'.pagoda',study:'.noMatch'}[v]);
+ const html=target(n,q,!!keep);
+ if(keep){
+  // Keep the interactive surface attached so that pointer capture and sliders survive a change of scene data.
+  const tmp=document.createElement('template');tmp.innerHTML=html;
+  if(v==='star'){
+   stage.querySelector('.filters').replaceWith(tmp.content.querySelector('.filters'));
+   $('profile').replaceWith(tmp.content.querySelector('#profile'))
+  }else{
+   tmp.content.querySelector('[data-keep]').remove()
+   while(keep.nextElementSibling)keep.nextElementSibling.remove()
+   stage.append(tmp.content)
+  }
+ }else stage.innerHTML=html;
  if(v==='star')all('[data-pick]').forEach(el=>{
   let r=role(el.dataset.pick),selected=r.i===n||r.key===q.get('with'),dim=+q.get('cat')&&cats[+q.get('cat')]!==r.cat;
   el.classList.toggle('dim',!!dim&&!selected);el.classList.toggle('selected',selected);el.setAttribute('aria-pressed',selected)
@@ -56,7 +69,8 @@ function render(){
   all('[data-stop]').forEach(e=>e.classList.toggle('holding',+e.dataset.stop===n))
  }
  if(v==='tower'){
-  let f=Math.floor((n-1)/10);all('.floor')[f].classList.add('activeFloor');
+  let f=Math.floor((n-1)/10);all('.floor').forEach(el=>el.classList.remove('activeFloor')); all('.chosenLamp').forEach(el=>el.classList.remove('chosenLamp'));
+  all('.floor')[f].classList.add('activeFloor');
   const mark=stage.querySelector('.ev.current')?.dataset.ev;
   if(mark)stage.querySelector('[data-event="'+mark+'"]')?.classList.add('chosenLamp')
  }
@@ -69,18 +83,18 @@ function render(){
   if(v==='tower'&&(focus?.hasAttribute('data-cell')||action==='toward'))$('readout').scrollIntoView({block:'start'});
   if(v==='study'&&n!==prev.n)scrollTo(0,0);
  }
- if(v==='star'&&action==='roster'&&innerWidth<=820)$('profile').scrollIntoView({block:'start'});oldView=v;
+ if(v==='star'&&action==='roster'&&innerWidth<=820)$('profile').scrollIntoView({block:'start'});oldView=v; motion.enter(switched,prev,action);
 }
 function eventRows(es,from=''){
  return es.map(e=>'<a class="row" href="'+chapter(e.ch,e.key)+(from?'&from='+from:'')+'">'+code(e.ch)+'<b>'+e.title+'</b>'+ic('arrow')+'</a>').join('')
 }
 function actionRows(as){return as.map(a=>'<a class="row" href="'+actionLink(a)+'">'+code(a.ch)+'<b>'+a.title+'</b>'+ic('arrow')+'</a>').join('')}
-function starPage(n,q){
+function starPage(n,q,keep){
  const r=role(n),cat=+q.get('cat')||0,chosen=cats[cat]===r.cat?cat:0,partner=role(q.get('with')),other=partner?.i!==n?partner:null;
  const options=roles.filter(x=>!chosen||x.cat===cats[chosen]),idx=options.indexOf(r),url=x=>rolelink(x)+(chosen?'?cat='+chosen:'');
  const evs=events.filter(e=>e.people.includes(n)),actions=acts.filter(a=>a.n===n).sort((a,b)=>a.ch-b.ch);
  const list='<div class="filters">'+cats.map((c,i)=>{const rs=roles.filter(x=>!i||x.cat===c);return aLink(rolelink(rs.includes(r)?r:rs[0])+(i?'?cat='+i:''),(i?'<i style="--cat:'+rs[0].color+'"></i>':'')+c+' <small>'+rs.length+'</small>',chosen===i?'now':'')}).join('')+'</div>';
- let figure='<section class="atlas" aria-label="二十位妖魔的去向"><div class="disc">'+artSvg('324 361 1452 1452',ART.dial,'wheel','点击头像查看妖魔')+'</div>'+list+'</section>';
+ let figure='<section class="atlas" aria-label="二十位妖魔的去向">'+(keep?'<div data-keep></div>':'<div class="disc">'+artSvg('324 361 1452 1452',ART.dial,'wheel','拖动星盘或点击头像查看妖魔')+'<div class="sealFace"></div></div>')+'<div class="dialNote">'+ic('hand')+'拨动星盘</div><button class="auto solo" data-play><u></u><span>巡星</span></button>'+list+'</section>';
  let bar=badge('卷壹','妖魔星盘','<span class="position">'+num(n)+' <small>/ 20</small></span>'+navStep(url(options[(idx-1+options.length)%options.length]),url(options[(idx+1)%options.length])));
  if(other){
   let shared=events.filter(x=>x.people.includes(n)&&x.people.includes(other.i));
@@ -95,13 +109,13 @@ function starPage(n,q){
  let fanCTA=[18,19].includes(n)?aLink('#fan/'+(n===18?2:1),ic('fan')+' 追踪真芭蕉扇 '+ic('arrow'),'storyLink'):'';
  return figure+'<article id="profile">'+bar+intro+'<div class="sourcebar"><span>'+ic('study')+' 结局见第 '+r.end+' 回</span>'+src(book(r.end),'读原著')+'</div>'+detail+compare+fanCTA+'<div class="profileTools"><button data-do="find">'+ic('grid')+'人物名录</button><button data-do="compare">'+ic('compare')+'选择两人对照</button></div></article>'
 }
-function fanPage(n){
+function fanPage(n,q,keep){
  let f=fan[n-1],notes=['第 59 回借来的是假扇。悟空变作牛魔王，从铁扇公主手中取得真扇。','牛魔王变作猪八戒，骗悟空把扇子交给自己。接扇的人仍是牛魔王。','牛魔王把骗回的真扇交还铁扇公主。','牛魔王被制伏后，铁扇公主献出真扇，悟空第二次拿到真扇。','悟空扇灭火焰山的烈火，把真扇还给铁扇公主。'];
  const step=(x,i)=>aLink('#fan/'+(i+1),'<span class="stepIndex">'+num(i+1)+'</span><b>'+x[4]+'</b><small>第 '+x[1]+' 回</small>',i+1===n?'row current':'row');
- return '<section class="windScene">'+artSvg('0 120 1200 1050',ART.wind,'wind','火焰山与五次真扇交接')+'<div class="windlinks">'+aLink('#study/4','04　失物追踪 '+ic('arrow'))+aLink('#study/5','05　沿途众生 '+ic('arrow'))+aLink('#study/6','06　脱困路径 '+ic('arrow'))+'</div></section><article class="fanRead">'+badge('卷贰','百回妖踪','<span class="position">'+num(n)+' <small>/ 05</small></span>')+'<h1>一柄真扇，五次易手</h1><div class="pass"><b>'+actor(f[2])+'</b><span>第 '+f[1]+' 回'+ic('arrow')+'</span><b>'+actor(f[3])+'</b></div><p>'+notes[n-1]+'</p><div class="sourcebar">'+aLink(chapter(f[1]),'查第 '+f[1]+' 回 '+ic('right'),'soft')+src(book(f[1]),'读原著')+'</div><div class="steps">'+fan.map(step).join('')+'</div><div class="twoBtns">'+(n>1?aLink('#fan/'+(n-1),ic('left')+'上一步','linebtn'):aLink('#tower/59','假扇前情','linebtn'))+aLink(n<5?'#fan/'+(n+1):'#tower/61', (n<5?'下一步':'查第 61 回')+ic('arrow'),'solid')+'</div></article>'
+ return (keep?'<div data-keep></div>':'<section class="windScene">'+artSvg('0 120 1200 1050',ART.wind,'wind','火焰山与五次真扇交接')+motion.track('fan')+'<div class="windlinks">'+aLink('#study/4','04　失物追踪 '+ic('arrow'))+aLink('#study/5','05　沿途众生 '+ic('arrow'))+aLink('#study/6','06　脱困路径 '+ic('arrow'))+'</div></section>')+'<article class="fanRead">'+badge('卷贰','百回妖踪','<span class="position">'+num(n)+' <small>/ 05</small></span>')+'<h1>一柄真扇，五次易手</h1><div class="pass"><b>'+actor(f[2])+'</b><span>第 '+f[1]+' 回'+ic('arrow')+'</span><b>'+actor(f[3])+'</b></div><p>'+notes[n-1]+'</p><div class="sourcebar">'+aLink(chapter(f[1]),'查第 '+f[1]+' 回 '+ic('right'),'soft')+src(book(f[1]),'读原著')+'</div><div class="steps">'+fan.map(step).join('')+'</div><div class="twoBtns">'+(n>1?aLink('#fan/'+(n-1),ic('left')+'上一步','linebtn'):aLink('#tower/59','假扇前情','linebtn'))+aLink(n<5?'#fan/'+(n+1):'#tower/61', (n<5?'下一步':'查第 61 回')+ic('arrow'),'solid')+'</div></article>'
 }
 
-function towerPage(n,q){
+function towerPage(n,q,keep){
  const m=['all','e','a'].includes(q.get('m'))?q.get('m'):'e',layer=q.get('layer')==='1',index=Math.floor((n-1)/10),group=counts.slice(index*10,index*10+10),record=counts[n-1],{a,e,r,f}=record;
  const event=e.find(x=>x.key===q.get('event'))||e[0],from=role(q.get('from'));
  const href=(i=0)=>chapter(i||n)+'?m='+m,modeLink=k=>chapter(n)+(event?'?event='+event.key+'&':'?')+'m='+k+(layer?'&layer=1':'');
@@ -110,8 +124,8 @@ function towerPage(n,q){
  return '<a data-cell="'+z.ch+'" class="'+(lit?'lit':extra?'extra':'')+(m!=='a'&&z.e.length===2?' twice':'')+'" href="'+href(z.ch)+'" aria-current="'+(z.ch===n&&!layer)+'" tabindex="'+(z.ch===n?0:-1)+'" aria-label="第 '+z.ch+' 回，'+z.e.length+' 件事，'+z.a.length+' 条行动">'+z.ch+'</a>'
  }).join('');
  const title=(index*10+1)+'—'+(index*10+10)+' 回',ges=group.flatMap(z=>z.e);
- let tower='<section class="pagoda">'+artSvg('0 130 418 1080',ART.tower,'towerGraphic','浮屠 · 十回一层，一灯一件')+'<div class="caption">十回一层　·　一灯一件</div></section>';
- let indexBlock='<section class="chapterGrid">'+badge('卷叁','百回浮屠')+'<h1>十层浮屠，灯照哪几回？</h1><p class="subtitle">22 回选录　·　26 件事　·　27 条人物关联</p><div class="tabs">'+[['e','塔灯',22],['a','行动',32],['all','合看',37]].map(([key,l,c])=>aLink(modeLink(key),l+' <small>'+c+'</small>',key===m?'on':'')).join('')+'</div><div class="cellGrid">'+cells+'</div><p class="legend">'+(m==='a'?'青色标出行动的主证据回次。':'青色为入塔回，金线标出同回两件事。')+(m==='all'?'棕色为仅有其他记录的回次。':'')+'</p><div class="quick">'+[27,41,55,60,61,77].map(x=>aLink(href(x),x+' 回')).join('')+'</div></section>';
+ let tower=keep?'<div data-keep></div>':'<section class="pagoda">'+artSvg('0 130 418 1080',ART.tower,'towerGraphic','浮屠 · 十回一层，一灯一件')+'<div class="mobileLore"></div>'+motion.track('tower')+'</section>';
+ let indexBlock='<section class="chapterGrid">'+badge('卷叁','百回浮屠')+'<h1>十层浮屠，灯照哪几回？</h1><p class="subtitle">十回一层　·　一灯一件　·　22 回共 26 盏灯</p><div class="tabs">'+[['e','塔灯',22],['a','行动',32],['all','合看',37]].map(([key,l,c])=>aLink(modeLink(key),l+' <small>'+c+'</small>',key===m?'on':'')).join('')+'</div><div class="cellGrid">'+cells+'</div><p class="legend">'+(m==='a'?'青色标出行动的主证据回次。':'青色为入塔回，金线标出同回两件事。')+(m==='all'?'棕色为仅有其他记录的回次。':'')+'</p><div class="quick">'+[27,41,55,60,61,77].map(x=>aLink(href(x),x+' 回')).join('')+'</div></section>';
  let details='';
  if(layer){
   details='<h1>第 '+title+'</h1><p>'+group.filter(z=>z.e.length).length+' 回有选例，点亮 '+ges.length+' 盏灯。</p><div class="rows">'+group.map(z=>aLink(href(z.ch),code(z.ch)+'<b>'+z.e.length+' 件事 · '+z.a.length+' 条行动</b>'+ic('right'),'row')).join('')+'</div>'
@@ -171,7 +185,7 @@ function results(){
 function popup(kind){
  dialog.dataset.mode=kind;
  $('popupTitle').textContent={find:'人物与章回检索',compare:'与'+role(state.n)?.name+'对照',about:'关于《西游妖魔二十录》'}[kind];
- $('inside').innerHTML=kind==='about'?'<p>从二十位妖魔的去向出发，沿一柄真扇追溯交接，再从浮屠查回百回本《西游记》。</p><h3>怎样读这三卷</h3><p>星盘按去向排列，每一格为一人。点头像查阅去向，或选择第二人对照。风带上的数字为交接次序，带宽不表示数量。浮屠一层十回、一灯一件。点层查看回段，点灯查具体事件。</p><p>百回索引有 22 回入塔，32 回含行动线索。合并人物结局和真扇交接后覆盖 37 回。未选录不代表原著没有相关情节。</p><h3>资料与署名</h3><p>作品设计　杨子杰<br>资料　《西游记》百回本选读，维基文库<br>本作仅呈现策展选样，插画为艺术演绎。</p><p>本站可离线阅读。打开原著回目、固定版本和项目仓库需要联网。</p>'+src('https://github.com/Y-8166/-3230608311/tree/xy20-course/99-信息图形设计项目/3230608311-杨子杰+二十西游记妖魔信息可视化设计','查看课程资料'):'<div class="searchBar">'+ic('search')+'<input type="search" id="search" autocomplete="off" aria-label="查找" placeholder="'+(kind==='find'?'搜索妖魔、去向，或输入 1–100 查回':'输入名字或去向')+'"></div><div class="roster" id="matches"></div>';
+ $('inside').innerHTML=kind==='about'?'<button id="motionSwitch" class="linebtn" aria-pressed="'+!motion.lite()+'">'+(motion.lite()?'启用完整动效':'减少动效')+'</button><p>从二十位妖魔的去向出发，沿一柄真扇追溯交接，再从浮屠查回百回本《西游记》。</p><h3>怎样读这三卷</h3><p>拨动星盘或按左右键切换人物，点头像查阅去向。点「巡星」自动轮看。触摸风带或拖动进度条控制真扇。按住浮屠上下划动，松手选层。点「巡灯」逐件看选例。点「三卷连演」连看三卷，点画面或按 Esc 退出。扬声器开关可开启音效。风带上的数字为交接次序，带宽不表示数量。浮屠一层十回、一灯一件。点层查看回段，点灯查具体事件。</p><p>百回索引有 22 回入塔，32 回含行动线索。合并人物结局和真扇交接后覆盖 37 回。未选录不代表原著没有相关情节。</p><h3>资料与署名</h3><p>作品设计　杨子杰<br>资料　《西游记》百回本选读，维基文库<br>本作仅呈现策展选样，插画为艺术演绎。</p><p>本站可离线阅读。打开原著回目、固定版本和项目仓库需要联网。</p>'+src('https://github.com/Y-8166/-3230608311/tree/xy20-course/99-信息图形设计项目/3230608311-杨子杰+二十西游记妖魔信息可视化设计','查看课程资料'):'<div class="searchBar">'+ic('search')+'<input type="search" id="search" autocomplete="off" aria-label="查找" placeholder="'+(kind==='find'?'搜索妖魔、去向，或输入 1–100 查回':'输入名字或去向')+'"></div><div class="roster" id="matches"></div>';
  if(kind!=='about'){$('search').oninput=results;results()}
  dialog.showModal();$('inside').scrollTop=0;if($('search'))$('search').focus();
 }
@@ -193,10 +207,11 @@ document.addEventListener('keydown',e=>{
  if(e.ctrlKey||e.altKey||e.metaKey)return;
  if(dialog.open){if(e.key==='Enter'&&e.target.id==='search')$('matches').querySelector('a')?.click();return}
  if(e.key==='/'){e.preventDefault();popup('find');return}
- if(e.target.matches('select,input'))return;
+ if(e.target.matches('select,input,[data-play],#showtime'))return;
  if([' ','Enter'].includes(e.key)&&e.target.matches('svg [role="button"]')){e.preventDefault();activate(e.target);return}
  let step={ArrowUp:-10,ArrowDown:10,ArrowLeft:-1,ArrowRight:1}[e.key];
  if(step&&e.target.hasAttribute('data-cell')){e.preventDefault();const z=Math.max(1,Math.min(100,state.n+step));go(chapter(z)+'?m='+(state.q.get('m')||'e'))}
- else if(Math.abs(step)===1&&['star','fan'].includes(state.v)){e.preventDefault();if(state.v==='star')all('.arrows a')[step===1?1:0].click();else go('#fan/'+Math.max(1,Math.min(5,state.n+step)))}
+ else if(Math.abs(step)===1&&['star','fan'].includes(state.v)){e.preventDefault();if(state.v==='star'){const a=all('.arrows a')[step===1?1:0];if(a)a.click();else go(rolelink(role(1+(state.n+step+19)%20)))}else go('#fan/'+Math.max(1,Math.min(5,state.n+step)))}
 });
+/*MOTION*/
 window.addEventListener('hashchange',render);render();

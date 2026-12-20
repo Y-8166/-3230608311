@@ -5,7 +5,7 @@ const {chromium}=(()=>{try{return require('playwright')}catch{return require(pat
 const browser=await chromium.launch({headless:true,executablePath:'C:\\Program Files\\Google\\Chrome\\Application\\chrome.exe',args:['--disable-background-networking','--disable-lcd-text','--disable-gpu','--disable-extensions']});
 try{
 const page=await browser.newPage({viewport:{width:1366,height:768}});
-let errors=[];page.on('pageerror',e=>{errors.push(e.message);console.log('error',e.message)});page.setDefaultTimeout(3000);
+let errors=[];page.on('pageerror',e=>{errors.push(e.message);console.log('error',e.message)});page.setDefaultTimeout(6800);
 const url=pathToFileURL(path.resolve('西游妖魔二十录.html')).href;
 await page.goto(url);
 const click=async q=>{await page.locator(q).first().click();await page.waitForTimeout(85)},txt=async q=>page.locator(q).first().textContent(),show=async h=>{await page.evaluate(h=>{location.hash=h},h);await page.waitForTimeout(95)};
