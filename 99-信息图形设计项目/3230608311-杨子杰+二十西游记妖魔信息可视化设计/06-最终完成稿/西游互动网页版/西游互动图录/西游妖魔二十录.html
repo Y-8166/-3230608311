@@ -588,24 +588,121 @@ const motion = (()=>{
   animate(el,[{opacity:.08,transform:'translate('+side+'px,7px)'},{opacity:1,transform:'translate(0,0)'}],510,42*i)
  }
  // A small pentatonic plucked-string and bell synthesizer. Off until requested.
- let sound,master,ringAt=-1
- function ring(i=0,gain=.28,bell=false,delay=0){
-  if(!sound||!master.gain.value||document.hidden)return
-  let time=sound.currentTime+delay,base=[220,247,294,330,392,440,494,588,660,784][mod(i,10)]
-  if(time-ringAt<.045&&!delay)return
-  ringAt=time
-  for(let [j,mul] of (bell?[1,2.01,2.73,4.1,5.41]:[1,2,3,4.01]).entries()){
-   const o=sound.createOscillator(),g=sound.createGain(),d=(bell?3.1:1.22)/(1+j*.8)
-   o.frequency.setValueAtTime(mul*base,time);o.frequency.exponentialRampToValueAtTime(mul*base*.997,time+d)
-   g.gain.setValueAtTime(.0001,time);g.gain.exponentialRampToValueAtTime(gain/(j*2+1),time+.009);g.gain.exponentialRampToValueAtTime(.0001,time+d)
-   o.connect(g);g.connect(master);o.start(time);o.stop(time+d+.03)
+ // 三卷共用 D 羽五声。只在用户打开声音后创建音频图。
+ let sound,master,room,bus,air,onAir=false,ringAt=-2,windAt=-2
+ const scale=[146.832,174.614,195.998,220,261.626,293.665,349.228,391.995,440,523.251]
+ function initVoice(){
+  const AC=window.AudioContext||window.webkitAudioContext
+  if(!AC)return false
+  sound=new AC()
+  const s=sound,sr=s.sampleRate
+  master=s.createGain();master.gain.value=0;master.connect(s.destination)
+  bus=s.createGain();bus.connect(master)
+  // 早期反射与渐隐的双声道尾音，保留干声的方向。
+  let impulse=s.createBuffer(2,Math.ceil(sr*2.65),sr)
+  for(let c=0;c<2;c++){
+   let a=impulse.getChannelData(c),z=0
+   for(let i=0;i<a.length;i++){
+    let t=i/sr;z=.78*z+.22*(Math.random()*2-1)
+    a[i]=z*exp(-2.75*t)*clamp((t-.024)*38)
+   }
+  }
+  room=s.createConvolver();room.buffer=impulse
+  const wet=s.createGain();wet.gain.value=.32
+  bus.connect(room);room.connect(wet);wet.connect(master)
+  air=s.createBuffer(1,Math.ceil(sr*2.6),sr)
+  let buf=air.getChannelData(0)
+  for(let i=0;i<buf.length;i++)buf[i]=Math.random()*2-1
+  return true
+ }
+ function outlet(pan){
+  if(!sound.createStereoPanner)return bus
+  const p=sound.createStereoPanner();p.pan.value=pan;p.connect(bus);return p
+ }
+ function partial(out,t,f,v,attack,life,bend=0,hold=0){
+  const o=sound.createOscillator(),amp=sound.createGain(),g=amp.gain
+  o.frequency.setValueAtTime(f*(1+bend),t)
+  o.frequency.exponentialRampToValueAtTime(f,t+min(.13,life*.23))
+  if(hold){
+   for(let j=1;j<=24;j++){
+    let u=.14+j*.036
+    if(u<life)o.detune.linearRampToValueAtTime(4*sin(30*u)*clamp((u-.18)*3),t+u)
+   }
+  }
+  g.setValueAtTime(0,t);g.linearRampToValueAtTime(v,t+attack)
+  if(hold)g.linearRampToValueAtTime(v*.78,t+attack+hold)
+  g.exponentialRampToValueAtTime(.00001,t+life)
+  o.connect(amp);amp.connect(out);o.start(t);o.stop(t+life+.02)
+ }
+ function silk(t,f,v,pan=0){
+  const out=outlet(pan)
+  ;[1,.38,.105,.045,.014,.006].forEach((a,j)=>{
+   partial(out,t+j*.0006,f*(j+1)*(1+j*j*.00014),v*a,.052+j*.004,2.85/(1+j*.48),.003)
+  })
+  partial(out,t,f*2.003,v*.12,.085,1.92)
+
+ }
+ function temple(t,f,v){
+  const out=outlet(.08)
+  ;[1,1.003,2.002,2.68,3.94,5.36].forEach((m,j)=>{
+   partial(out,t,f*m,v*[.77,.14,.46,.046,.021,.008][j],.155, [4.6,3.1,2.7,1.9,1.1,.6][j])
+  })
+
+  partial(out,t,f*3.005,v*.13,.145,2.7)
+ }
+ function bamboo(t,f,v){
+  const out=outlet(-.16)
+  const breath=sound.createBufferSource(),filter=sound.createBiquadFilter(),amp=sound.createGain()
+  breath.buffer=air;filter.type='bandpass';filter.frequency.value=f*2.4;filter.Q.value=1.1
+  amp.gain.setValueAtTime(0,t);amp.gain.linearRampToValueAtTime(v*.29,t+.22);amp.gain.linearRampToValueAtTime(v*.18,t+.38);amp.gain.exponentialRampToValueAtTime(.0001,t+.95)
+  breath.connect(filter);filter.connect(amp);amp.connect(out);breath.start(t);breath.stop(t+1)
+  partial(out,t,f,v,.255,1.74,-.009,.19)
+  partial(out,t,f*2,v*.078,.205,1.28,-.008,.16)
+  partial(out,t,f*3,v*.012,.17,.92,-.004,.12)
+ }
+ function ring(i=0,gain=.28,bell=false,delay=0,light=false){
+  if(!onAir||document.hidden)return
+  const t=sound.currentTime+delay,small=gain<.12
+  if((small&&tour)||!delay&&t-ringAt<(small ? .28 : .36))return
+  if(!delay)ringAt=t
+  const v=min(.23,gain)*.52
+  if(small){
+   partial(bus,t,scale[mod(i,5)+2]*1.5,.044,.007,.32,.05)
+   partial(bus,t,492,.017,.003,.083,.12);return
+  }
+  if(scene==='fan'){
+   const k=mod(i-3,5)
+   if(!bell)bamboo(t,scale[[3,5,7,5,3][k]],v*.79)
+   else silk(t,scale[[3,2,0,2,3][k]],v*.56,.1)
+  }else if(scene==='tower'){
+   const n=mod(i,5)
+   // 点灯以星盘同款木音起声，钟声稍后淡入。
+   if(bell && light){
+    partial(bus,t,scale[n+2]*1.5,.036,.007,.32,.05)
+    partial(bus,t,492,.014,.003,.083,.12)
+   }
+   temple(t+.055,scale[[0,3,2,0,3][n]],v*.54)
+
+  }else{
+   const n=mod(i,5)
+   silk(t,scale[n],v,-.14)
+   if(tour&&n===0)silk(t+.31,scale[3],v*.27,.12)
   }
  }
+ function fadeVoice(){
+  if(!sound)return
+  const t=sound.currentTime,g=master.gain
+  g.cancelScheduledValues(t);g.setTargetAtTime((onAir && !document.hidden) ? .65 : 0,t,.018)
+ }
+ document.addEventListener('visibilitychange',fadeVoice)
  $('sound').onclick=()=>{
-  if(!sound){sound=new AudioContext();master=sound.createGain();master.gain.value=0;master.connect(sound.destination)}
-  sound.resume();let on=!master.gain.value;master.gain.value=on?.32:0
-  $('sound').setAttribute('aria-pressed',String(on));$('sound').setAttribute('aria-label',$('sound').title=on?'关闭音效':'开启音效')
-  if(on){ring(2,.22,true);ring(6,.15,false,.12)}
+  if(!sound&&!initVoice())return
+  onAir=!onAir
+  if(onAir)sound.resume()
+  fadeVoice()
+  $('sound').setAttribute('aria-pressed',String(onAir))
+  $('sound').setAttribute('aria-label',$('sound').title=onAir?'关闭音效':'开启音效')
+  if(onAir){ringAt=-2;ring(0,.16)}
  }
  function measure(){
   // Draw in viewport CSS pixels. The canvas can be narrower than innerWidth
@@ -1005,7 +1102,7 @@ const motion = (()=>{
   if(view.at<0)view.at=events.length-1
   seekPosition(view.at+1,chosen<0?'—':null)
   if(!initial){
-   ring((idx+1)%9,.22,true)
+   ring((idx+1)%9,.22,true,0,chosen>=0)
    if(ev)animate(view.lights[chosen].el,[{rotate:'-16deg'},{rotate:'12deg',offset:.29},{rotate:'-5deg',offset:.62},{rotate:'0deg'}],910,10,'ease-in-out')
   }
   all('#readout h1,#readout .ev,#readout .person,#readout .aside,#readout .row').slice(0,7).forEach((el,i)=>reveal(el,i,12))
@@ -1277,15 +1374,15 @@ const motion = (()=>{
 
 
  function breathe(n){
-  if(!sound||!master.gain.value||quiet)return
-  const sec=n===5?2.52:1.34,time=sound.currentTime
-  const buf=sound.createBuffer(1,Math.round(sound.sampleRate*sec),sound.sampleRate),samples=buf.getChannelData(0)
-  for(let i=0;i<samples.length;i++)samples[i]=Math.random()*2-1
-  let w=sound.createBufferSource(),f=sound.createBiquadFilter(),v=sound.createGain(),p=sound.createStereoPanner()
-  w.buffer=buf;f.type='lowpass';f.frequency.setValueAtTime(220,time);f.frequency.exponentialRampToValueAtTime(n===5?2300:1200,time+sec*.47);f.frequency.exponentialRampToValueAtTime(170,time+sec)
-  p.pan.setValueAtTime(ART.pos[n-1][0]/700-.8,time);p.pan.linearRampToValueAtTime(ART.pos[n][0]/700-.8,time+sec)
-  v.gain.setValueAtTime(.0001,time);v.gain.linearRampToValueAtTime(n===5?.61:.29,time+sec*.46);v.gain.exponentialRampToValueAtTime(.001,time+sec)
-  w.connect(f);f.connect(v);v.connect(p);p.connect(master);w.start()
+  if(!onAir||quiet||document.hidden||sound.currentTime-windAt<.4)return
+  const t=windAt=sound.currentTime,d=n===5?2.04:1.21
+  const src=sound.createBufferSource(),f=sound.createBiquadFilter(),a=sound.createGain()
+  src.buffer=air;f.type='bandpass';f.Q.value=1.28
+  f.frequency.setValueAtTime(210,t);f.frequency.exponentialRampToValueAtTime(n===5?550:420,t+d*.39);f.frequency.exponentialRampToValueAtTime(145,t+d)
+  a.gain.setValueAtTime(0,t);a.gain.linearRampToValueAtTime(.115,t+d*.38);a.gain.exponentialRampToValueAtTime(.0001,t+d)
+  const p=outlet(0)
+  if(p.pan){p.pan.setValueAtTime(clamp(ART.pos[n-1][0]/700-.8,-.6,.6),t);p.pan.linearRampToValueAtTime(clamp(ART.pos[n][0]/700-.8,-.6,.6),t+d)}
+  src.connect(f);f.connect(a);a.connect(p);src.start(t);src.stop(t+d+.01)
  }
  const playLabel={star:'巡星',fan:'五次连播',tower:'巡灯'}
  function track(v){
@@ -1339,7 +1436,7 @@ const motion = (()=>{
    drag=null;view={};birth=T;scene=state.v
    if(!tour)cut=null
    if(!cut)wipe.style.display='none'
-   if(!tour&&prev)ring(views.indexOf(scene)+1,.31,true)
+   if(!tour&&prev&&onAir&&!document.hidden&&sound.currentTime-ringAt>.5)temple(sound.currentTime,110,.043)
   }
   if(scene==='star')selectStar(switched,prev,action)
   else if(scene==='fan')onFan(switched,prev,action)
@@ -1423,7 +1520,7 @@ const motion = (()=>{
   $q('b',wipe).textContent=titles[num]
   animate($q('b',wipe),[{opacity:0,transform:'translateX(55px)',letterSpacing:'.3em'},{opacity:1,transform:'none',letterSpacing:'.14em'}],540)
   animate($('wSeal'),[{opacity:.14,transform:'scale(2.4) rotate(20deg)'},{opacity:1,transform:'scale(1) rotate(-4deg)'}],380,145)
-  ring(0,.44,true);ring(4,.14,true,.17)
+  if(onAir&&!document.hidden){const t=sound.currentTime;temple(t,110,.061)}
  }
  function conduct(){
   if(!tour)return
