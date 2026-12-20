@@ -30,7 +30,7 @@ const pos=[[657,452],[1060,551],[807,725],[348,826],[114,960],[563,1097]];
 const tracks=['M657 452C802 447 1039 314 1060 551','M1060 551Q1088 669 807 725','M807 725C675 742 448 793 348 826','M348 826Q81 873 114 960','M114 960Q140 1071 563 1097'];
 wind+=tracks.map((d,i)=>'<path data-wind="'+(i+1)+'" d="'+d+'" pathLength="1" class="spark"/>').join('');
 wind+=pos.map(([x,y],i)=>'<g class="windpick" data-step="'+(i||1)+'" data-stop="'+i+'" tabindex="0" role="button" aria-label="'+(i?('第 '+i+' 次交接，'+fan[i-1][4]):'起点 铁扇公主')+'"><circle cx="'+x+'" cy="'+y+'" r="65" fill="transparent"/><circle cx="'+x+'" cy="'+y+'" r="76" fill="transparent" stroke="none"/></g>').join('');
-const maps=[27,35,44,54,64,78,88,99,112,120];
+const maps=[27,35,44,54,64,78,88,99,111,119];
 let tower=C[2]+seq(C,13,20);
 maps.forEach((k,i)=>{
  let evs=events.filter(x=>Math.floor((x.ch-1)/10)===i),j=0;
@@ -41,8 +41,8 @@ maps.forEach((k,i)=>{
  let y=304+93*i;
  tower+='<g class="floor" data-index="'+i+'"><g data-layer="'+i+'" role="button" tabindex="0" aria-label="选第 '+(10*i+1)+' 至 '+(10*i+10)+' 回"><rect x="42" y="'+(y-44)+'" width="360" height="90" fill="transparent"/><path d="M294 '+y+'H376" stroke="#d8aa62"/><circle cx="376" cy="'+y+'" r="22" fill="#07151f" stroke="#d8aa62"/><text x="376" y="'+(y+9)+'" fill="#f3cd86" font-size="26" text-anchor="middle">'+evs.length+'</text></g>'+floor.replace('<g transform=','<g data-layer="'+i+'" transform=')+'</g>'
 });
-tower+=seq(C,128,135);
-const topicFigures={1:A[9].replace('translate(69 1904)','translate(0 0)'),2:A[10].replace('translate(1049 1904)','translate(0 0)'),4:seq(B,98,131),5:seq(B,132,172),6:B[82],9:seq(C,273,285)+seq(C,289,292),10:C[269]+seq(C,286,288)};
+tower+=seq(C,127,134);
+const topicFigures={1:A[9].replace('translate(69 1904)','translate(0 0)'),2:A[10].replace('translate(1049 1904)','translate(0 0)'),4:seq(B,98,131),5:seq(B,132,172),6:B[82],9:seq(C,272,284)+seq(C,288,291),10:C[268]+seq(C,285,287)};
 const assets={dial:dial+sectors,wind,tower,topicFigures,pos,tracks};
 async function build(){
  let shell=read('框架.html').replace('/*STYLE*/',()=>read('样式.css')+'\n'+read('动效.css')).replace('<!--SYMBOLS-->',()=>'<defs>'+defs.join('')+portraits+'</defs>').replace('/*DATA*/',()=> 'const DATA='+JSON.stringify({...data,db})+';\nconst ART='+JSON.stringify(assets)+';').replace('/*APP*/',()=>read('交互.js').replace('/*MOTION*/',()=>read('动效.js'))+'\n');
