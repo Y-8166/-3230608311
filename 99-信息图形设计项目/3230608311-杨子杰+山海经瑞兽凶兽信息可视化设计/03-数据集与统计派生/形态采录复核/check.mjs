@@ -4,7 +4,7 @@ import {render} from '../../../../11-信息图形自动化设计系统/07-SVG生
 
 const source=new URL('../山海异形谱-形态采录.csv',import.meta.url)
 const [header,...lines]=readFileSync(source,'utf8').replace(/^\uFEFF/,'').trim().split(/\r?\n/)
-assert(header.startsWith('特征ID,条目ID,展示名,山系,山水定位,展示列,'))
+assert(header==='特征ID,条目ID,展示名,山系,山水定位,展示列,部位,属性,词项,数值,单位,原文定位词,展示词,证据状态,来源ID,来源URL')
 const columns=['基本形体','头面','眼耳口','肢翼','尾部','纹色与体表']
 const entries=new Map(),ids=new Set()
 for(const line of lines){
@@ -13,6 +13,7 @@ for(const line of lines){
   const [feature,id,name,,,col]=cells
   assert(id&&name&&feature.startsWith(id+'-')&&!ids.has(feature))
   ids.add(feature)
+  assert([11,12,13,14,15].every(i=>cells[i].trim()),'缺少原文定位或证据 '+feature)
   const j=columns.indexOf(col)
   assert(j>=0,'未登记展示列 '+col)
   if(!entries.has(id))entries.set(id,[name,columns.map(()=>null)])

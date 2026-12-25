@@ -17,35 +17,44 @@ const rules=[
   [/依赖|关系网络/,['dependency','er']]
 ]
 export function select(term,fields=[]){
+  assert(typeof term==='string'&&term.trim(),'请输入检索词')
   term=term.trim().toLowerCase()
-  const names=fields.join(' ')
-  const amount=/数量|数值|件数|人数|流量|权重|金额|value|count|weight/i.test(names)
-  const input=term+' '+names
-  const order=[...new Set(rules.flatMap(([test,ids])=>test.test(input)?ids:[]))]
-  if(/来源|source/i.test(names)&&/去向|target/i.test(names))order.unshift(...(amount?['sankey']:['data-flow']))
-  if(/日期|年份|时间|date|year/i.test(names)&&amount)order.unshift('line')
-  if(/类别|分类|category/i.test(names)&&amount&&!order.length)order.push('bar','unit-grid')
-  if(/行名|行键/.test(names)&&/列名|列键/.test(names))order.unshift('heatmap')
-  assert(term.trim(),'请输入检索词')
+  // Match whole field names. "account" is not a count and "update" is not a date.
+  const names=fields.map(s=>s.normalize('NFKC').trim().toLowerCase())
+  const has=pattern=>names.some(n=>pattern.test(n))
+  const amount=has(/^(?:数量|数值|选录件数|件数|人数|流量|权重|金额|value|count|weight|amount|flow)$/)
+  const from=has(/^(?:来源|源|起点|源节点|source|from)(?:_?id)?$/)
+  const to=has(/^(?:去向|目标|终点|目标节点|target|to)(?:_?id)?$/)
+  const flow=from&&to
+  const negative=/无流量|无数量|没有数量|仅关系|没有流量|无权重|不含数量/.test(term)
+  const order=[...new Set(rules.flatMap(([test,ids])=>test.test(term)?ids:[]))]
+  if(flow)order.unshift(...(amount&&!negative?['sankey','data-flow']:['data-flow']))
+  if(!flow&&has(/^(?:日期|年份|时间|date|year|time)$/)&&amount)order.unshift('line')
+  if(!flow&&has(/^(?:类别|分类|category|去向|来源)$/)&&amount&&!order.includes('line'))order.unshift('bar')
+  if(has(/^(?:行名|行键|row)$/)&&has(/^(?:列名|列键|column)$/))order.unshift('heatmap')
+  if(!fields.length&&order.includes('sankey')&&!/流量|数量|权重/.test(term))order.unshift('data-flow')
   return read(new URL('../02-图形智能选型/映射.csv',import.meta.url)).split(/\r?\n/).slice(1)
      .map(row=>{
       const [id,name]=row.split(',')
       const pos=order.indexOf(id)
-      if(id==='data-flow'&&/去向|流向/.test(input)&&!fields.length&&!/流量|数量/.test(term))return {row,score:110}
       const score=id===term||name===term?200:pos>=0?100-pos:row.toLowerCase().includes(term)?10:0
-      if(id==='sankey'&&((fields.length&&!amount)||/无流量|没有数量|仅关系/.test(input)))return {score:0}
+      if(id==='sankey'&&(negative||(fields.length&&(!flow||!amount))))return {score:0}
+      if(id==='data-flow'&&fields.length&&!flow)return {score:0}
       return {row,score}
     }).filter(x=>x.score>0).sort((a,b)=>b.score-a.score).map(x=>x.row)
 }
 const escape=s=>s.replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;')
 const themes={ink:['#15191c','#faf1dc','#e7b66a','#3c4142','#fa846b'],paper:['#fffaf1','#2c2421','#8c4320','#ede4d6','#a62819']}
 export function render(input,designPath){
+  assert(input&&typeof input==='object'&&!Array.isArray(input),'输入应为对象')
+  const allowed=['title','note','unit','rows','theme','type','max','columns']
+  for(const k of Object.keys(input))assert(allowed.includes(k),'未识别字段 '+k)
   const {title,note,unit,rows,theme='paper',type='bar',max,columns}=input
   if(designPath!==undefined)assert(!Object.hasOwn(input,'theme'),'theme 与 DESIGN.md 不可同时指定')
   const style=designPath===undefined?null:readDesign(designPath)
-  const valid=(s,n)=>assert(typeof s==='string'&&s.trim()&&s.length<=n&&!/[\x00-\x1f]/.test(s),'文字为空、超长或含控制符')
+  const valid=(s,n)=>assert(typeof s==='string'&&s.trim()&&s.isWellFormed()&&s.length<=n&&!/[\x00-\x1f\u200b-\u200f\u202a-\u202e\u2060-\u2069\ufeff\ufffe\uffff]/u.test(s),'文字为空、超长或含控制符')
   valid(title,24);valid(note,48);valid(unit,4)
-  assert(['bar','matrix','heatmap','lollipop','line'].includes(type)&&Object.hasOwn(themes,theme))
+  assert(['bar','matrix','heatmap','lollipop','line'].includes(type)&&typeof theme==='string'&&Object.hasOwn(themes,theme))
   assert(Array.isArray(rows)&&rows.length>0&&rows.length<=30)
   const [bg,ink,gold,track,hot]=style?.palette??themes[theme]
   const labels=new Set()
@@ -56,6 +65,13 @@ export function render(input,designPath){
     for(const col of columns)valid(col,5)
     assert.equal(new Set(columns.map(key)).size,columns.length,'重复列名')
   }else assert(columns===undefined,'只有热力图可传 columns')
+  if(type==='line'){
+    const years=rows.map(r=>r?.[0])
+    if(years.every(y=>typeof y==='string'&&/^\d{4}$/.test(y))){
+      const step=years[1]-years[0]
+      assert(step>0&&years.slice(1).every((y,i)=>y-years[i]===step),'四位年份必须递增且等间隔，缺测请先核查')
+    }
+  }
   if(type==='line')assert(rows.length>=2&&rows.length<=10,'折线图要求2至10个等间隔点')
   const values=[]
   for(const row of rows){

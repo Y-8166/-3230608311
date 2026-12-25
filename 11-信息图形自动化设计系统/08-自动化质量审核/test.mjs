@@ -31,3 +31,15 @@ assert.throws(()=>render({...heat,rows:[['甲',[0,1,-1]]]}))
 console.log('OK: normalized labels, row arity, selection, scales, line, lollipop, heatmap')
 for(const input of [heat,...['bar','lollipop','line','matrix'].map(type=>({...data,type}))])
   assert(render(input).trim().endsWith('</svg>'))
+
+for(const [term,fields,first] of [
+  ['来源',[],'data-flow'],['比较',['source','target','account'],'data-flow'],
+  ['比较',['source_id','target_id','weight'],'sankey'],
+  ['人物去向',['角色','去向','数量'],'bar'],['年度变化',['年份','数量'],'line']
+])assert.equal(select(term,fields)[0].split(',')[0],first)
+assert(!select('比较',['update','count']).some(row=>row.startsWith('line,')))
+assert(!select('人物去向',['角色','去向','数量']).some(row=>row.startsWith('sankey,')))
+for(const input of [{maxx:8},{theme:['paper']},{rows:[['\u200b',1]]},{rows:[['\ud800',1]]},
+  {type:'line',rows:[['2020',1],['2021',2],['2024',3]]}])
+  assert.throws(()=>render({...data,...input}))
+console.log('OK: field names, incomplete flows, invisible text, malformed input, year intervals')

@@ -22,10 +22,17 @@ assert.equal(roles.size,20)
 for(const role of roles)assert(/^XY-\d+$/.test(role),'无效角色编号')
 const ids=new Set(),chapters=new Set(),counts=Array(10).fill(0)
 for(const [id,num] of events){
-  assert(/^EV\d+$/.test(id)&&!ids.has(id)&&Number.isInteger(+num)&&+num>=1&&+num<=100)
+  assert(/^EV\d+$/.test(id)&&!ids.has(id)&&/^(?:[1-9]\d?|100)$/.test(num))
   ids.add(id);chapters.add(+num);counts[Math.floor((+num-1)/10)]++
 }
-for(const [id,role] of links)assert(ids.has(id)&&roles.has(role),'事件或角色未登记 '+id+' '+role)
+for(const [id,role,action,field] of links){
+  assert(ids.has(id)&&roles.has(role),'事件或角色未登记 '+id+' '+role)
+  assert(action.trim()&&field.startsWith(role+'-'),'角色与字段项不匹配 '+id+' '+role+' '+field)
+}
+for(const [id,,summary,field,source,status] of events){
+  assert(summary.trim()&&source.trim()&&status.trim(),'缺少事件证据 '+id)
+  assert(links.some(([event,,,key])=>event===id&&key===field),'事件字段没有对应关联 '+id)
+}
 assert.equal(new Set(links.map(r=>r[0])).size,ids.size)
 assert.equal(new Set(links.map(r=>JSON.stringify(r.slice(0,2)))).size,links.length)
 assert.deepEqual([chapters.size,ids.size,links.length,bins.length],[22,26,27,10])
