@@ -45,9 +45,63 @@ assert.throws(()=>analyze(rows,{...sample,domain:['A','A']}))
 assert.throws(()=>analyze(data[0].rows,{...data[0],...propose(data[0].rows),mode:'unit'}))
 assert(!draw(analyze(rows,{...sample,title:'<script>'})).includes('<script>'))
 
+assert.throws(()=>parseTable('id,\u0001group\n1,A'))
+const wide=n=>Array.from({length:n},(_,i)=>({id:String(i),group:i%2?'A':'B',kind:'K'+i}))
+const cross={...sample,split:'kind'}
+assert.equal(analyze(wide(5),cross).layout,'matrix')
+assert.equal(analyze(wide(8),cross).cols.length,8)
+for(const n of [1,9])assert.throws(()=>analyze(wide(n),cross))
 const code=['logic.mjs','art.mjs'].map(k=>read(k).replaceAll('export function ','function ')).join('\n')+'\n;'
-const initial=analyze(data[0].rows,{...data[0],...propose(data[0].rows)})
-const files={'index.html':page(data,code),'overview.svg':draw(initial)}
+const files={'index.html':page(data,code)}
+for(const [i,item] of data.entries()){
+  const cfg={...item,...propose(item.rows),split:item.cross}
+  const p=analyze(item.rows,cfg)
+  assert.equal(p.layout,['barcell','barcell','dots'][i])
+  const svg=draw(p)
+  files[['overview.svg','chapters.svg','features.svg'][i]]=svg
+  assert.equal(marks(svg),marks(draw(p,false)))
+  assert.equal(p.cells.flat().reduce((n,a)=>n+a.records,0),item.rows.length)
+  assert.equal(p.cells.flat().flatMap(c=>c.ids).length,p.total)
+  assert.equal(new Set(p.cells.flat().flatMap(c=>c.ids)).size,p.total)
+  if(i===0)assert.deepEqual(p.cols.map(c=>c.count),[13,32])
+  if(i===1){
+    assert.deepEqual(p.cols.map(c=>c.count),[13,13])
+    assert.deepEqual(p.cells[6].map(c=>c.ids.length),[0,4])
+  }
+  if(i===2)assert.deepEqual(p.cols.map(c=>c.count),[15,8,10])
+  assert.equal(draw(p,false).includes('id="illustration"'),false)
+  p.groups.forEach((g,j)=>assert.deepEqual(p.cells[j].flatMap(c=>c.ids).sort(),[...g.ids].sort()))
+  p.cols.forEach((c,j)=>assert.equal(c.count,p.cells.reduce((a,row)=>a+row[j].ids.length,0)))
+  const refs=examples(p,data[0].rows)
+  assert.equal(refs.length,3)
+  assert.equal(refs[0].layout,p.layout)
+  for(const ref of refs){
+    if(!ref.eligible){
+      assert.throws(()=>analyze(item.rows,{...cfg,layout:ref.layout}))
+      continue
+    }
+    const chosen=analyze(item.rows,{...cfg,layout:ref.layout})
+    assert.deepEqual(chosen.cells,p.cells)
+    const out=draw(chosen)
+    const cells=[...out.matchAll(/<g data-index="(\d+)" data-col="(\d+)">(.*?)<\/g>/g)]
+    assert.equal(cells.length,p.cells.flat().length)
+    for(const [,row,col,body] of cells){
+      const n=p.cells[+row][+col].ids.length
+      assert(body.endsWith('>'+n+'</text>'))
+      if(ref.layout==='dots')assert.equal(body.split('<ellipse ').length-1,n)
+      if(ref.layout==='barcell'){
+        const len=Number(/width="([.\d]+)" height="20"/.exec(body)[1])
+        assert(Math.abs(len-(p.cols.length<=3?165:125)*n/p.peak)<.001)
+      }
+    }
+  }
+  const conflict=structuredClone(item.rows)
+  conflict.push({...conflict[0],[item.cross]:'冲突'})
+  assert.throws(()=>analyze(conflict,cfg))
+  assert.throws(()=>analyze(item.rows,{...cfg,split:cfg.group}))
+  assert.throws(()=>analyze([{...item.rows[0],[item.cross]:''},...item.rows.slice(1)],cfg))
+}
+console.log('PASS: cross-tab splits, method transfer, source rows and incompatible assignments')
 const args=process.argv.slice(2)
 if(args.length){
   assert(args.length===2&&args[0]==='--export'&&args[1].trim())

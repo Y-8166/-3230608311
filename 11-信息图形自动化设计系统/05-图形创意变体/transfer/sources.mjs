@@ -21,15 +21,17 @@ export function sources(){
     const n=+r.证据回次
     assert(Number.isInteger(n)&&n>0&&n<=100)
     const offset=Math.floor((n-1)/10)*10
-    return {事件ID:r.事件ID,事件摘要:r.事件摘要,回段:(offset+1)+'–'+(offset+10)+'回',状态:r.状态}
+    const kind=/^XY-\d+-(行动线索|结局编码)-\d+$/.exec(r.字段项ID)
+    assert(kind,'事件类型需要核对')
+    return {事件类型:kind[1],事件ID:r.事件ID,证据回次:r.证据回次,字段项ID:r.字段项ID,事件摘要:r.事件摘要,回段:(offset+1)+'–'+(offset+10)+'回',状态:r.状态}
   })
   const features=parseTable(read('99-信息图形设计项目/3230608311-杨子杰+山海经瑞兽凶兽信息可视化设计/03-数据集与统计派生/山海异形谱-形态采录.csv')).map(r=>({
     特征ID:r.特征ID,展示名:r.展示名,展示列:r.展示列,展示词:r.展示词,山系:r.山系
   }))
   return [
-    {title:'图形案例档案',unit:'案',scope:'十三案与第三批 32 图。按案例编号去重，含独立项目 Poppy Field。',rows:refs,domain:[]},
-    {title:'百回选例',unit:'件',scope:'按十回分段，汇总选录事件。均待复核，非全书事件总量。',rows:events,
+    {cross:'批次',title:'图形案例档案',unit:'案',scope:'十三案与第三批 32 图。按案例编号去重，含独立项目 Poppy Field。',rows:refs,domain:[]},
+    {cross:'事件类型',title:'百回选例',unit:'件',scope:'按十回分段，汇总选录事件。均待复核，非全书事件总量。',rows:events,
       domain:Array.from({length:10},(_,i)=>(i*10+1)+'–'+(i*10+10)+'回')},
-    {title:'形态采录',unit:'条',scope:'按特征编号计数，数字属于特征词。仅代表当前采录样本。',rows:features,domain:[]}
+    {cross:'山系',title:'形态采录',unit:'条',scope:'按特征编号计数，数字属于特征词。仅代表当前采录样本。',rows:features,domain:[]}
   ]
 }
