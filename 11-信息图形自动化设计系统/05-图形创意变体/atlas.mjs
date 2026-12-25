@@ -13,12 +13,13 @@ const rule=(x,y,u,b,c='#bfb69e',w=1)=>`<path d="M${x} ${y}L${u} ${b}" fill="none
 const rect=(x,y,w,h,c,r=0)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" fill="${c}" rx="${r}"/>`
 const g=(id,s)=>'<g id="'+id+'">'+s+'</g>'
 const count=(k,f)=>Array.from({length:k},(_,i)=>f(i)).join('')
+export {frame,txt,rule,g}
 function frame(spec,h,theme,ornament,data){
   const {title,series,question,caption,credit}=spec
   for(const [s,max] of [[title,11],[series,26],[question,30],[caption,51],[credit,48]])valid(s,max)
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 ${h}" width="1500" height="${h}" stroke-linejoin="round" stroke-linecap="round" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, SimSun, sans-serif"><title id="title">${esc(title)}</title><desc id="desc">${esc(question+' '+caption)}</desc>`+
     rect(0,0,1500,h,theme?light:'#fff')+
-    g('heading',rule(58,42,1442,42,jade,3)+txt(59,82,series,21,jade,'start')+txt(1440,82,theme?'主题试样  /  '+({plumes:'等角羽轮',slips:'简册矩阵',reeds:'竹节刻度'})[spec.type]:'基础查阅  /  L0',18,gray,'end')+
+    g('heading',rule(58,42,1442,42,jade,3)+txt(59,82,series,21,jade,'start')+txt(1440,82,theme?'主题试样  /  '+({plumes:'等角羽轮',slips:'简册矩阵',reeds:'竹节刻度',dots:'位置点图',feather:'羽签计数',scroll:'卷轴计数'})[spec.type]:'基础查阅  /  L0',18,gray,'end')+
     txt(56,159,title,57,ink,'start',true)+txt(1440,151,question,24,jade,'end')+rule(58,190,1442,190))+
     g('ornament',ornament)+g('marks',data)+g('source',rule(58,h-108,1442,h-108)+txt(58,h-66,caption,21,ink,'start')+txt(58,h-28,credit,18,gray,'start'))+'</svg>\n'
 }
