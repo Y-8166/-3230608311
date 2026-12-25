@@ -1,3 +1,4 @@
+import {structural} from './structural.mjs'
 import assert from 'node:assert/strict'
 import {frame,txt,rule,g} from './atlas.mjs'
 import {pair} from './pair.mjs'
@@ -107,6 +108,7 @@ export function verifyChoice(svg,rows,s,type){
 }
 
 export function derive(rows,s){
+  if(s.relation!=='分组计数')return structural(rows,s)
   const base=pair(rows,{...s,type:'reeds',motif:'none'})['base.svg']
   const plan=choose(rows,s)
   const images={A:base,B:draw(rows,s,'dots')}

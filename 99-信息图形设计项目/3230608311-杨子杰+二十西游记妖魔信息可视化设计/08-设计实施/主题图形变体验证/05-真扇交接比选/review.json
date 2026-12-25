@@ -1,0 +1,63 @@
+{
+  "revision": "3d81d93e294c76069f5539c67ccdf955121b5bb0b693e9bc65b3786f9d8d7f4a",
+  "answer": "",
+  "options": {
+    "B": {
+      "checks": {
+        "数量与分母": null,
+        "关系与次序": null,
+        "证据边界": null,
+        "缺失处理": null,
+        "图例反查": null
+      },
+      "observations": [],
+      "scores": {
+        "准确性": null,
+        "契合度": null,
+        "识别效率": null,
+        "创新性": null,
+        "构图适配": null,
+        "制作可行性": null
+      },
+      "reason": ""
+    },
+    "A": {
+      "checks": {
+        "数量与分母": null,
+        "关系与次序": null,
+        "证据边界": null,
+        "缺失处理": null,
+        "图例反查": null
+      },
+      "observations": [],
+      "scores": {
+        "准确性": null,
+        "契合度": null,
+        "识别效率": null,
+        "创新性": null,
+        "构图适配": null,
+        "制作可行性": null
+      },
+      "reason": ""
+    },
+    "C": {
+      "checks": {
+        "数量与分母": null,
+        "关系与次序": null,
+        "证据边界": null,
+        "缺失处理": null,
+        "图例反查": null
+      },
+      "observations": [],
+      "scores": {
+        "准确性": null,
+        "契合度": null,
+        "识别效率": null,
+        "创新性": null,
+        "构图适配": null,
+        "制作可行性": null
+      },
+      "reason": ""
+    }
+  }
+}

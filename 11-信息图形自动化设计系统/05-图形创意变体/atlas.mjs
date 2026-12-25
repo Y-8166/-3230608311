@@ -19,7 +19,7 @@ function frame(spec,h,theme,ornament,data){
   for(const [s,max] of [[title,11],[series,26],[question,30],[caption,51],[credit,48]])valid(s,max)
   return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1500 ${h}" width="1500" height="${h}" stroke-linejoin="round" stroke-linecap="round" role="img" aria-labelledby="title desc" font-family="Microsoft YaHei, SimSun, sans-serif"><title id="title">${esc(title)}</title><desc id="desc">${esc(question+' '+caption)}</desc>`+
     rect(0,0,1500,h,theme?light:'#fff')+
-    g('heading',rule(58,42,1442,42,jade,3)+txt(59,82,series,21,jade,'start')+txt(1440,82,theme?'主题试样  /  '+({plumes:'等角羽轮',slips:'简册矩阵',reeds:'竹节刻度',dots:'位置点图',feather:'羽签计数',scroll:'卷轴计数'})[spec.type]:'基础查阅  /  L0',18,gray,'end')+
+    g('heading',rule(58,42,1442,42,jade,3)+txt(59,82,series,21,jade,'start')+txt(1440,82,theme?'主题试样  /  '+({plumes:'等角羽轮',slips:'简册矩阵',reeds:'竹节刻度',dots:'位置点图',feather:'羽签计数',scroll:'卷轴计数',lanes:'持有人轨道',fan:'扇面交接',strips:'分段定位',lights:'百回灯谱',shelves:'分栏名册',tree:'分枝名签',ranges:'山系目录',peaks:'山水图录'})[spec.type]:'基础查阅  /  L0',18,gray,'end')+
     txt(56,159,title,57,ink,'start',true)+txt(1440,151,question,24,jade,'end')+rule(58,190,1442,190))+
     g('ornament',ornament)+g('marks',data)+g('source',rule(58,h-108,1442,h-108)+txt(58,h-66,caption,21,ink,'start')+txt(58,h-28,credit,18,gray,'start'))+'</svg>\n'
 }
