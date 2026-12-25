@@ -24,7 +24,7 @@ const rows=[...entries.values()]
 assert.deepEqual([rows.length,ids.size],[12,33])
 assert.equal(rows.flatMap(r=>r[1]).reduce((a,b)=>a+(b??0),0),33)
 const svg=render({type:'heatmap',columns,rows,unit:'条',title:'山海异形谱 · 形态采录分布',
-  note:'12 个条目，33 条特征记录。格内数字为采录条数，不代表器官数量。'})
+  note:'12 个条目，33 条特征记录。格内数字为采录条数，不代表器官数量。'},new URL('../../DESIGN.md',import.meta.url))
 const file=new URL('形态采录.svg',import.meta.url)
 if(process.argv.includes('--init'))writeFileSync(file,svg,{flag:'wx'})
 assert.equal(readFileSync(file,'utf8').replaceAll('\r\n','\n'),svg)

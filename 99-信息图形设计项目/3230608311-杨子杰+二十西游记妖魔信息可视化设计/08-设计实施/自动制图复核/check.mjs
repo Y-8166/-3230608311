@@ -34,8 +34,8 @@ const rows=counts.map((n,i)=>{
   assert.deepEqual(bins[i],[String(a),String(b),String(n)])
   return [a+'–'+b+' 回',n]
 })
-const svg=render({title:'百回浮屠 · 每十回选录事件数',unit:'件',theme:'ink',rows,
-  note:'样本覆盖 22 回，共 26 件事。27 条人物关联另计。原文待复核。'})
+const svg=render({title:'百回浮屠 · 每十回选录事件数',unit:'件',rows,
+  note:'样本覆盖 22 回，共 26 件事。27 条人物关联另计。原文待复核。'},new URL('../../DESIGN.md',import.meta.url))
 const file=new URL('十回选例.svg',import.meta.url)
 if(process.argv.includes('--init'))writeFileSync(file,svg,{flag:'wx'})
 assert.equal(readFileSync(file,'utf8').replaceAll('\r\n','\n'),svg)
