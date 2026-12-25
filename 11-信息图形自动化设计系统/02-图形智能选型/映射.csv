@@ -1,0 +1,55 @@
+类型,图名,输入,核验,RAWGraphs,关系
+architecture,系统架构,组件与连接,区分包含和调用,—,独立绘制
+architecture-delta,架构变化,前后节点与变更,两版同坐标,—,独立绘制
+it-state,系统现状,部门与系统,标明时间截面,—,独立绘制
+flowchart,流程判断,步骤与条件,分支条件互斥,—,独立绘制
+sequence,时序交互,角色与消息顺序,纵距不代指耗时,—,独立绘制
+state,状态转换,状态与触发事件,区分循环和终态,—,独立绘制
+er,实体关系,实体与基数,核对多对多,—,独立绘制
+steps,步骤图,动作与序号,禁止省略关键步骤,—,独立绘制
+timeline,时间轴,事件与回次,等距排版须注明序数,—,独立绘制
+git-graph,版本分支,提交与父节点,保留合并方向,—,独立绘制
+swimlane,泳道图,角色与交接,跨道标责任,—,独立绘制
+quadrant,四象限,双指标与阈值,说明分界依据,Bubble chart,条件替代
+radar,雷达图,同量纲多指标,固定轴序与范围,Radar Chart,基本对应
+polar,极坐标棒图,循环类别与值,径向长度归零,Bar chart,条件替代
+loop,循环图,反馈与方向,证实闭环,—,独立绘制
+nested,嵌套图,集合与包含,检查子集归属,Circle Packing,条件替代
+tree,树形图,父子层级,排查环路,Linear dendrogram,条件替代
+org-chart,组织图,部门与上级,区分兼任,Linear dendrogram,条件替代
+layers,分层图,层次与依赖,说明上下含义,—,独立绘制
+exploded,轴测爆炸图,部件与装配顺序,保持投影一致,—,独立绘制
+axonometric-plan,轴测平面图,空间与邻接,注明比例,—,独立绘制
+venn,韦恩图,集合与交集,无量化时声明面积无义,—,独立绘制
+pyramid,金字塔与漏斗,层级或阶段留存,留存需同一队列,Bar chart,条件替代
+bar,条形图,类别与数量,零基线等比例,Bar chart,基本对应
+waterfall,瀑布图,起点与增减,期初加变动等于期末,—,独立绘制
+treemap,矩形树图,层级与总量,叶面积与值成比例,Treemap,基本对应
+heatmap,热力图,行列与强度,缺失独立于零,Matrix Plot,条件替代
+line,折线图,有序时间与指标,缺测断线,Line chart,基本对应
+gantt,甘特图,任务与起止,统一时间尺度,Gantt chart,基本对应
+scatter,散点图,成对观测值,面积第三变量另标,Bubble chart,条件替代
+high-level,概览图,系统与边界,仅留关键接口,—,独立绘制
+process,过程图,阶段与产出,核对输入输出,—,独立绘制
+medallion,数据分层加工,原始与清洗及汇总,记录各层粒度,—,独立绘制
+data-flow,数据流图,来源与去向,无数量用等宽边,—,独立绘制
+dp-integration,数据平台集成,接口与交换方式,区分批处理与实时,—,独立绘制
+dp-security-matrix,数据安全矩阵,角色与权限,未知权限单列,Matrix Plot,条件替代
+sankey,桑基图,来源与去向及流量,带宽同尺且核对守恒,Sankey Diagram,基本对应
+fishbone,鱼骨图,问题与候选原因,假设不作因果,—,独立绘制
+wardley,沃德利地图,价值链与成熟度,注明判断依据,—,独立绘制
+kanban,看板,任务与状态,一任务一个当前状态,—,独立绘制
+journey,旅程图,阶段与触点,情绪需有证据,—,独立绘制
+service-blueprint,服务蓝图,前台与后台,标明可见边界,—,独立绘制
+deployment,部署图,节点与运行位置,区分实例和服务,—,独立绘制
+dependency,依赖弧图,节点与有向边,解释排序与方向,Arc Diagram,条件替代
+uml-class,类图,类型与继承,标基数,—,独立绘制
+story-map,故事地图,活动与版本,保留优先序,—,独立绘制
+db-schema,数据库结构,表与键,核对外键引用,—,独立绘制
+sbgn,生物过程符号图,实体与关系符号,按图例核对语义,—,独立绘制
+requirement-traceability,需求追踪,需求与测试,突出未覆盖项,Matrix Plot,条件替代
+event-modeling,事件建模,命令与事件,区分意图与结果,—,独立绘制
+unit-grid,单位网格,离散计数与分母,每格同单位并标余数,—,独立绘制
+schedule-network,进度网络,工期与前置任务,核对关键路径,—,独立绘制
+packet-structure,报文结构,字段与位宽,合计等于总长,—,独立绘制
+procedure-chart,程序步骤图,操作与判断,每个出口可追踪,—,独立绘制
