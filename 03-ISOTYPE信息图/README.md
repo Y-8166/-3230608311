@@ -99,3 +99,13 @@ ISOTYPE（International System of Typographic Picture Education）是一套用�
 **纯方法示例**：若数据是 125 件、每枚图符代表 10 件，则需表达 12.5 个单位；若采用半枚，写清“半枚＝5 件”并核对图例；若仅允许整枚，须明确舍入和原值，不能把 12 枚悄悄称为准确的 125 件。这个例子不是仓库现有案例数据。
 
 **来源线索**：[维也纳大学 ISOTYPE 项目](https://isotype.univie.ac.at/en/)；[雷丁大学 ISOTYPE 研究](https://isotyperevisited.org/2012/08/introduction.php)。来源链接是研究入口，不表示已采集新案例或取得图片转存授权。
+
+## 2026-12-25｜SCMP 五个作品的专项案例入口
+
+图符为定性语义/候选单位图，未证数量单位不作统计；非历史原作。
+
+- [14-CASE-0002 雀仔街香港鸟类鸣声图鉴](../02-信息图形类型案例/14-手稿型-Sketch/案例/CASE-0002-雀仔街香港鸟类鸣声图鉴/06-ISOTYPE分析.md)
+- [15-CASE-0002 主要农作物种植周期](../02-信息图形类型案例/15-编年编目混合图-Chronological-Catalog/案例/CASE-0002-主要农作物种植周期/06-ISOTYPE分析.md)
+- [01-CASE-0003 香港人口老龄化](../02-信息图形类型案例/01-混合型信息图形-Mixed-Charts/案例/CASE-0003-香港人口老龄化/06-ISOTYPE分析.md)
+- [15-CASE-0003 中国猫文化史](../02-信息图形类型案例/15-编年编目混合图-Chronological-Catalog/案例/CASE-0003-中国猫文化史/06-ISOTYPE分析.md)
+- [12-CASE-0002 舞狮结构解析](../02-信息图形类型案例/12-解剖剖析型-Anatomical/案例/CASE-0002-舞狮结构解析/06-ISOTYPE分析.md)
