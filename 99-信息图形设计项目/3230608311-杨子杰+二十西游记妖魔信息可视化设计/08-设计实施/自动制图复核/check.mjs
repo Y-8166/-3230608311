@@ -15,12 +15,17 @@ const base='04-基础数据集构建/20角-'
 const events=table(base+'事件明细表','事件ID,证据回次,事件摘要,字段项ID,版本,状态')
 const links=table(base+'角色事件关联表','事件ID,角色ID,参与方式,字段项ID')
 const bins=table('02-数据集与逻辑定稿/派生统计表','起始回,终止回,选录件数')
+const roster=table('02-数据集与逻辑定稿/基础数据集','样本序号,角色ID,名称_源表,样本范围')
+const roles=new Set(roster.map(r=>r[1]))
+assert.equal(roster.length,20)
+assert.equal(roles.size,20)
+for(const role of roles)assert(/^XY-\d+$/.test(role),'无效角色编号')
 const ids=new Set(),chapters=new Set(),counts=Array(10).fill(0)
 for(const [id,num] of events){
-  assert(id&&!ids.has(id)&&Number.isInteger(+num)&&+num>=1&&+num<=100)
+  assert(/^EV\d+$/.test(id)&&!ids.has(id)&&Number.isInteger(+num)&&+num>=1&&+num<=100)
   ids.add(id);chapters.add(+num);counts[Math.floor((+num-1)/10)]++
 }
-for(const [id,role] of links)assert(ids.has(id)&&role)
+for(const [id,role] of links)assert(ids.has(id)&&roles.has(role),'事件或角色未登记 '+id+' '+role)
 assert.equal(new Set(links.map(r=>r[0])).size,ids.size)
 assert.equal(new Set(links.map(r=>JSON.stringify(r.slice(0,2)))).size,links.length)
 assert.deepEqual([chapters.size,ids.size,links.length,bins.length],[22,26,27,10])
