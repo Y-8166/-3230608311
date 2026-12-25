@@ -438,7 +438,7 @@ function focusRefs(archive,basis){
 
 
 // Original vector plate. All coordinates are local to the 1200 × 480 illustration.
-function lushu(){
+function lushu(withScenery=true){
   const dark='#102f32',jade='#205654',pale='#e9d6a7',red='#b44025',ochre='#cd8740'
   const fill=(d,c=dark)=>path(d,c)
   const stroke=(d,c=pale,w=2)=>path(d,'none',c,w)
@@ -480,7 +480,7 @@ function lushu(){
     fill('M297 137Q308 120 333 124L317 128Q312 144 297 137M246 193Q245 182 256 181L260 189L255 195Z')+
     oval(308,133,2.6,2.6,cream)+stroke('M242 215Q263 218 271 204M291 153L269 173M329 149Q317 174 344 171',dark,2.7)+
     stroke('M385 112Q419 168 456 170M380 134L421 173','#dc9d4b',4)
-  return sky+tail+far+mane+body+stripes+head
+  return (withScenery?sky:'')+tail+far+mane+body+stripes+head
 }
 
 function drawFocus(p,art=true){
