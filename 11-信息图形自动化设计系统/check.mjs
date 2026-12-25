@@ -9,6 +9,7 @@ import {readDesign} from './04-视觉风格系统/design.mjs'
 const url=p=>new URL(p,import.meta.url)
 const read=p=>readFileSync(url(p),'utf8').replace(/^\uFEFF/,'').replaceAll('\r\n','\n')
 const suites=[
+  '../99-信息图形设计项目/3230608311-杨子杰+二十西游记妖魔信息可视化设计/08-设计实施/主题图形变体验证/check.mjs',
   '08-自动化质量审核/test.mjs',
   '08-自动化质量审核/design.test.mjs',
   '../99-信息图形设计项目/3230608311-杨子杰+二十西游记妖魔信息可视化设计/08-设计实施/自动制图复核/check.mjs',
