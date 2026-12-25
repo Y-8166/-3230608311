@@ -35,11 +35,25 @@ export function page(data,code){
       for(const [i,btn] of [...el('compact').children].entries())btn.setAttribute('aria-pressed',String(i===index))
       el('details').textContent=g.label+' · '+ids.size+' '+plan.unit+' / '+g.records+' 行'
       el('list').replaceChildren()
+      if(plan.focus){
+        const self=plan.focus
+        const other=plan.entries.filter(a=>ids.has(a.id)&&a.subject!==self)
+        for(const peer of other){
+          const jump=button(el('list'),'button','以'+peer.name+'为参照')
+          jump.onclick=()=>{
+            const key=row.key
+            el('focus').value=peer.subject
+            refresh()
+            if(plan)inspect(plan.groups.findIndex(g=>g.key===key))
+            el('chart').scrollIntoView({block:'start'})
+          }
+        }
+      }
       if(!ids.size)button(el('list'),'p',col>=0?'此组合在当前样本中没有匹配的编号。':'完整类别清单中包含此项，本次输入没有对应记录。')
       for(const a of plan.entries){
         if(!ids.has(a.id))continue
         const item=button(el('list'),'details','')
-        button(item,'summary',a.id+(a.name===a.id?'':'　'+a.name)+'　· '+a.lines.length+' 行')
+        button(item,'summary',(plan.focus?a.evidence+'　'+a.place+'　':'')+a.id+(a.name===a.id?'':'　'+a.name)+'　· '+a.lines.length+' 行')
         item.ontoggle=()=>{
           if(!item.open||item.children.length>1)return
           for(const n of a.lines){
@@ -51,21 +65,27 @@ export function page(data,code){
     }
     function refresh(){
       if(!rows.length)return
-      el('mode').disabled=!!el('split').value
-      el('layout').disabled=!el('split').value
+      const focus=el('focus').value
+      for(const k of ['id','group','name','split','motif','domain','title','unit','scope'])el(k).disabled=!!focus
+      document.querySelector('aside').classList.toggle('reading',!!focus)
+      el('guide').textContent=rows===samples[2].rows?'查看鹿蜀四征':'试读山海 · 鹿蜀四征'
+      el('guide').hidden=!!focus||el('sample').value==='-1'
+      el('art').disabled=!!focus&&focus!=='S01-05'
+      el('mode').disabled=!!focus||!!el('split').value
+      el('layout').disabled=!!focus||!el('split').value
       try{
         const cfg=Object.fromEntries(['id','name','group','title','scope','unit','motif','mode','split','layout'].map(k=>[k,el(k).value]))
         cfg.domain=el('domain').value.split(/\r?\n/).map(a=>a.trim()).filter(Boolean)
-        const keep=plan&&plan.fields.group===cfg.group&&plan.fields.id===cfg.id&&
-          (plan.split||'')===cfg.split&&el('domain').value===lastDomain
+        const keep=plan&&(focus?focus===plan.focus:!plan.focus&&plan.fields.group===cfg.group&&plan.fields.id===cfg.id&&
+          (plan.split||'')===cfg.split&&el('domain').value===lastDomain)
         lastDomain=el('domain').value
-        plan=analyze(rows,cfg)
+        plan=focus?focusPlan(rows,focus):analyze(rows,cfg)
         const art=el('art').checked
-        svg=draw(plan,art)
+        svg=focus?drawFocus(plan,art):draw(plan,art)
         el('status').textContent=''
         el('chart').innerHTML=svg
         el('chart').classList.toggle('wide',!!plan.cols&&plan.cols.length>5)
-        el('info').textContent=plan.records+' 行 → '+plan.total+' 个唯一编号。'+plan.decisions[0].reason+plan.secondary+(art?plan.theme:'插画已隐藏。')
+        el('info').textContent=(focus?'本图涉及 '+plan.total+' 条特征记录。':plan.records+' 行 → '+plan.total+' 个唯一编号。')+plan.decisions[0].reason+plan.secondary+(art||focus&&!plan.horse?plan.theme:'插画已隐藏。')
         el('svg').disabled=el('json').disabled=false
         for(const node of el('chart').querySelectorAll('[data-index]')){
           node.setAttribute('tabindex','0')
@@ -89,15 +109,16 @@ export function page(data,code){
         el('reference').replaceChildren()
         if(!plan)return
         const q=el('lookup').value.trim().toLowerCase()
-        const matches=q?samples[0].rows.filter(r=>[r.案例编号,r.案例名称,r.模块,r.职责].some(v=>v.toLowerCase().includes(q))):examples(plan,samples[0].rows)
+        const matches=q?samples[0].rows.filter(r=>[r.案例编号,r.案例名称,r.模块,r.职责].some(v=>v.toLowerCase().includes(q))):examples(plan,samples[0].rows,samples[2].basis)
         if(!matches.length)button(el('reference'),'p','没有匹配的模块，请换一个词。')
         for(const a of matches.slice(0,12)){
           const box=button(el('reference'),'article','')
           button(box,'small',a.案例编号+'  /  '+a.案例名称)
           button(box,'strong',a.模块)
           button(box,'p',a.边界)
+          if(a.evidence)button(box,'p','原图读法 · '+a.evidence.阅读机制)
+          if(a.idea)button(box,'p','本图借用 · '+a.idea)
           if(a.layout){
-            button(box,'p',a.idea)
             const label={matrix:'色阶矩阵',dots:'单位点阵',barcell:'格内条形'}[a.layout]
             const apply=button(box,'button',a.eligible?(a.layout===plan.layout?'当前画法 · ':'试用 · ')+label:'点阵超出容量')
             apply.disabled=!a.eligible||a.layout===plan.layout
@@ -114,6 +135,15 @@ export function page(data,code){
     function setRows(a){
       selected=null
       rows=a.rows
+      const focus=el('focus')
+      focus.replaceChildren()
+      button(focus,'option','全表分组').value=''
+      focus.parentNode.hidden=a!==samples[2]
+      if(a===samples[2]){
+        const names=new Map(rows.map(r=>[r.条目ID,r.展示名]))
+        for(const [key,name] of [...names].sort(([a],[b])=>Number(b==='S01-05')-Number(a==='S01-05')))
+          button(focus,'option',key==='S01-05'?'鹿蜀 · 图解':name).value=key
+      }
       const initial=propose(rows)
       for(const k of ['id','group','name','split']){
         const select=el(k)
@@ -133,6 +163,13 @@ export function page(data,code){
       el('sample').value=String(samples.indexOf(a))
       refresh()
     }
+    el('guide').onclick=()=>{
+      fromFile++
+      if(rows!==samples[2].rows)setRows(samples[2])
+      el('focus').value='S01-05'
+      el('art').checked=true
+      refresh()
+    }
     samples.forEach((a,i)=>button(el('sample'),'option',a.title).value=i)
     button(el('sample'),'option','本地导入').value='-1'
     el('sample').lastChild.disabled=true
@@ -150,12 +187,16 @@ export function page(data,code){
         setRows({title:'分类名录',scope:'导入样本，范围及来源待核。',unit:'条',rows:source,domain:[]})
       }catch(e){
         if(version!==fromFile)return
+        el('guide').hidden=true
+        document.querySelector('aside').classList.remove('reading')
         rows=[]
+        el('focus').value=''
+        el('focus').parentNode.hidden=true
         el('sample').value='-1'
         fail(e.message)
       }
     }
-    for(const k of ['id','name','group','motif','mode','art','split','layout'])el(k).onchange=refresh
+    for(const k of ['id','name','group','motif','mode','art','split','layout','focus'])el(k).onchange=refresh
     for(const k of ['title','unit','scope','domain'])el(k).oninput=refresh
     function save(ext,content){
       const link=document.createElement('a')
@@ -165,7 +206,7 @@ export function page(data,code){
       setTimeout(()=>URL.revokeObjectURL(link.href),3000)
     }
     el('svg').onclick=()=>{if(plan)save('svg',svg)}
-    el('json').onclick=()=>{if(plan)save('json',JSON.stringify({...plan,showArt:el('art').checked&&(plan.motif!=='plain'||!!plan.symbols),references:examples(plan,samples[0].rows)},null,2))}
+    el('json').onclick=()=>{if(plan)save('json',JSON.stringify({...plan,showArt:el('art').checked&&(plan.motif!=='plain'||!!plan.symbols),references:examples(plan,samples[0].rows,samples[2].basis)},null,2))}
     el('zoom').onclick=()=>{const big=el('chart').classList.toggle('large');el('zoom').textContent=big?'适应宽度':'放大读图'}
     setRows(samples[0])
   }
@@ -188,12 +229,15 @@ aside>label,.pair{display:block;margin:10px 0}.pair{display:grid;grid-template-c
 article{border-top:2px solid #976442;padding:12px 0}article strong{display:block;margin-top:6px}small{color:#6a5033}article p{margin:6px 0}
 #list{max-height:310px;overflow:auto}details{border-top:1px solid #d3cdbb;padding:9px 0;overflow-wrap:anywhere}summary{cursor:pointer}
 details p{padding-left:20px}#info{color:#35504a}#cellnav{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0}#cellnav button{color:#154d43;background:#fffdf6}#cellnav button[aria-pressed=true]{color:white;background:#154d43}#compact{display:none}#lookup{margin:8px 0 16px}button:focus-visible,select:focus-visible,.file:focus-within{outline:3px solid #bd4b29}
-.touch{display:none}@media(max-width:850px){.touch{display:block;margin-bottom:8px}#compact{display:flex;gap:6px;overflow:auto;padding:6px 0}#compact button{white-space:nowrap;background:#fffdf6;color:#163e39}#compact [aria-pressed=true]{color:white;background:#154d43}.workspace{display:flex;flex-direction:column;gap:8px}aside{display:grid;grid-template-columns:1fr 1fr;gap:8px}aside>*{min-width:0}aside>label,.pair{margin:0}
+[hidden],.touch{display:none}#list>button{margin:0 6px 8px 0}#focus{border-color:#b44025;color:#88341f}aside.reading>label:has(#id,#group,#name,#split,#layout),aside.reading>.pair,aside.reading>details,aside.reading>small{display:none}#guide{margin-top:5px;color:#8d391d;border-color:#b89b75}
+@media(max-width:850px){.touch{display:block;margin-bottom:8px}#compact{display:flex;gap:6px;overflow:auto;padding:6px 0}#compact button{white-space:nowrap;background:#fffdf6;color:#163e39}#compact [aria-pressed=true]{color:white;background:#154d43}.workspace{display:flex;flex-direction:column;gap:8px}aside{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:8px}aside>*{min-width:0}aside>label,.pair{margin:0}
 aside>details,aside>small,.pair{grid-column:1/-1}main{padding:14px}h1{font-size:27px}.buttons{gap:6px}button{font-size:14px}}
 </style>
 <main><header><h1>图形试绘台</h1><label class="file" tabindex="0">导入 CSV / TSV<input type="file" id="file" accept=".csv,.tsv"></label></header>
 <div class="workspace"><aside>
 <label>样本<select id="sample"></select></label>
+<button id="guide">试读山海 · 鹿蜀四征</button>
+<label hidden>同征对照 · 选择参照条目<select id="focus"></select><small>选鹿蜀可点图查证，选全表分组返回。</small></label>
 <label>唯一编号<select id="id"></select></label>
 <label>行分组<select id="group"></select></label>
 <label>列分组<select id="split"></select></label>
@@ -211,7 +255,7 @@ aside>details,aside>small,.pair{grid-column:1/-1}main{padding:14px}h1{font-size:
 <section><div id="status" role="alert"></div><small class="touch">可放大读图，也可在图下横滑选行，再点列名查看编号。</small><div id="chart"></div>
 <div class="buttons"><button id="svg">导出 SVG</button><button id="json">导出方案 JSON</button><button id="zoom">放大读图</button></div>
 <p id="info"></p><div id="compact" aria-label="横向滑动选择类别"></div><div id="cellnav"></div><h2 id="details"></h2><div id="list"></div>
-<h2>从案例找画法</h2><small>清空搜索框可看推荐案例。在交叉模式中，可以按下方案例的方法重画。也可在 293 条模块记录中搜索，按索引顺序展示前 12 条。</small>
+<h2>从案例找画法</h2><small>清空搜索框可看推荐案例。交叉图可试用下方画法，同征对照只显示构图依据。也可在 293 条模块记录中搜索，按索引顺序展示前 12 条。</small>
 <input id="lookup" type="search" placeholder="输入案例名、模块名或职责，例如 鸟、矩阵、主图" aria-label="搜索参考案例"><div id="reference"></div>
 </section></div></main><script type="application/json" id="data">${JSON.stringify(data).replaceAll('<','\\u003c')}</script>
 <script>${code}

@@ -97,7 +97,8 @@ export function analyze(rows,config){
   return split?crossTab(plan,rows,split,config.layout||'auto'):plan
 }
 
-export function examples(plan,archive){
+export function examples(plan,archive,basis){
+  if(plan.focus)return focusRefs(archive,basis)
   if(plan.split)return references(plan,archive)
   const pattern=plan.mode==='unit'?/单位图|单位点|单位格|点阵|单位符号/:/条形|柱状|条图|柱图|排名条|横条|横向条|柱形|排行条|对比柱/
   const seen=new Set()

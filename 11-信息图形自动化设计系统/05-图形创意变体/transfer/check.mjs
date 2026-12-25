@@ -4,6 +4,8 @@ import assert from 'node:assert/strict'
 import {parseTable,analyze,propose,examples} from './logic.mjs'
 import {draw} from './art.mjs'
 import {sources} from './sources.mjs'
+import {focusPlan,focusRefs} from './focus.mjs'
+import {drawFocus} from './portrait.mjs'
 import {page} from './page.mjs'
 
 const read=name=>readFileSync(new URL(name,import.meta.url),'utf8').replaceAll('\r\n','\n')
@@ -51,7 +53,7 @@ const cross={...sample,split:'kind'}
 assert.equal(analyze(wide(5),cross).layout,'matrix')
 assert.equal(analyze(wide(8),cross).cols.length,8)
 for(const n of [1,9])assert.throws(()=>analyze(wide(n),cross))
-const code=['logic.mjs','art.mjs'].map(k=>read(k).replaceAll('export function ','function ')).join('\n')+'\n;'
+const code=['logic.mjs','art.mjs','focus.mjs','portrait.mjs'].map(k=>read(k).replace(/^(?:import |export \{).*$/gm,'').replaceAll('export function ','function ')).join('\n')+'\n;'
 const files={'index.html':page(data,code)}
 for(const [i,item] of data.entries()){
   const cfg={...item,...propose(item.rows),split:item.cross}
@@ -102,6 +104,56 @@ for(const [i,item] of data.entries()){
   assert.throws(()=>analyze([{...item.rows[0],[item.cross]:''},...item.rows.slice(1)],cfg))
 }
 console.log('PASS: cross-tab splits, method transfer, source rows and incompatible assignments')
+const traits=data[2].rows
+const subjects=new Set(traits.map(a=>a.条目ID))
+assert.equal(subjects.size,12)
+assert.equal(focusRefs(data[0].rows,data[2].basis).length,2)
+assert.throws(()=>focusRefs(data[0].rows,[]))
+const coverage=new Set()
+for(const id of subjects){
+  const p=focusPlan(traits,id),plate=drawFocus(p)
+  const matrix=svg=>svg.split('<g id="marks" transform="')[1].split('">').slice(1).join('">').split('</g><text x="54"')[0]
+  assert.equal(matrix(plate),matrix(drawFocus(p,false)))
+  assert.equal(plate.includes('id="illustration"'),id==='S01-05')
+  assert.equal(p.groups.length,traits.filter(a=>a.条目ID===id).length)
+  assert.equal(p.entries.length,new Set(p.entries.map(a=>a.id)).size)
+  assert.equal(p.cells.flat().reduce((a,c)=>a+c.ids.length,0),p.total)
+  assert.equal(p.cols.reduce((a,c)=>a+c.count,0),p.total)
+  for(const [i,g] of p.groups.entries()){
+    coverage.add(g.source)
+    assert(g.ids.includes(g.source))
+    for(const key of g.ids){
+      const e=p.entries.find(a=>a.id===key)
+      assert.equal(traits[e.lines[0]-1].特征ID,key)
+      const back=focusPlan(traits,e.subject).groups.find(a=>a.source===key)
+      assert.deepEqual(back.ids,g.ids)
+    }
+    for(const [j,c] of p.cells[i].entries()){
+      const expected=traits.filter(a=>a.山系===p.cols[j].label&&g.ids.includes(a.特征ID))
+      assert.deepEqual(c.ids,expected.map(a=>a.特征ID))
+      const mark=plate.split('data-index="'+i+'" data-col="'+j+'">')[1].split('</g>')[0]
+      assert(mark.endsWith('>'+(expected.map(a=>a.展示名).join('、')||'—')+'</text>'))
+    }
+  }
+}
+assert.equal(coverage.size,33)
+const deer=focusPlan(traits,'S01-05')
+assert.deepEqual(deer.groups.map(a=>a.ids.length),[1,2,1,1])
+assert.deepEqual(deer.groups[1].ids,['S01-05-F02','S01-10-F02'])
+assert.equal(focusPlan(traits,'S01-10').groups[2].ids.length,3)
+assert.equal(focusPlan(traits,'S01-07').groups[0].ids.length,1)
+assert.deepEqual(focusPlan(traits,'S01-02').groups.map(g=>g.records),[2,2,2,1])
+assert.equal(focusPlan(traits,'S01-04').groups[1].label,'无口')
+assert.deepEqual([...drawFocus(deer).matchAll(/data-source="([^"]+)"/g)].map(m=>m[1]),deer.groups.map(g=>g.source))
+for(const patch of [{词项:'黑'},{证据状态:'待核'},{原文定位词:'黑首'},{展示词:'黑首'},{部位:'足'},{来源ID:'S02'}]){
+  assert.throws(()=>focusPlan(traits.map(a=>a.特征ID==='S01-05-F02'?{...a,...patch}:a),'S01-05'))
+}
+assert.throws(()=>focusPlan(traits.filter(a=>a.特征ID!=='S01-05-F02'),'S01-05'))
+assert.throws(()=>focusPlan([...traits,traits[0]],'S01-05'))
+assert.throws(()=>focusPlan([...traits,{...traits[0],特征ID:traits[0].条目ID+'-repeat'}],'S01-05'))
+console.log('PASS: 12 focus entries, 33 feature IDs, reciprocal links, evidence and SVG cells')
+files['lushu.svg']=drawFocus(focusPlan(data[2].rows,'S01-05'))
+files['quru.svg']=drawFocus(focusPlan(data[2].rows,'S01-10'))
 const args=process.argv.slice(2)
 if(args.length){
   assert(args.length===2&&args[0]==='--export'&&args[1].trim())

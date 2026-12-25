@@ -147,3 +147,5 @@ function drawCross(p,art){
     '<title id="title">'+xml(p.title)+'</title><desc id="summary">'+xml(p.fields.group+' × '+p.split+'。'+p.comparison+p.cols.map(a=>a.label+' '+a.count).join('，'))+'</desc>'+
     '<rect width="100%" height="100%" fill="#fbf4e5"/>'+(ill?'<g id="illustration">'+ill+'</g>':'')+border+'<g id="marks">'+s+'</g></svg>\n'
 }
+
+export {ink,cream,rust,green,oval,text,xml,path,many}
