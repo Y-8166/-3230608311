@@ -218,6 +218,8 @@ const ink='#123e3c',green='#1e6c61',rust='#ba472d',gold='#e1ab56',cream='#fff0cc
 const path=(d,c='none',s='none',w=1)=>'<path d="'+d+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>'
 const oval=(x,y,a,b,c,s='none',w=1)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>'
 const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+// SVG 1.1-friendly invisible hit area; fill-opacity leaves the hover/focus stroke visible.
+const hitPaint='fill="#000000" fill-opacity="0" pointer-events="visiblePainted"'
 function books(){
   function volume(x,y,c,edge){
     return '<g transform="translate('+x+' '+y+')">'+
@@ -272,7 +274,7 @@ function draw(p,art=true){
   marks+=path('M'+x+' 238h922','none','#968364',1.4)
   p.groups.forEach((g,i)=>{
     const y=y0+i*56,n=g.ids.length,c=n===p.max?rust:green
-    marks+='<g data-index="'+i+'"><rect x="'+(x-9)+'" y="'+(y-26)+'" width="940" height="52" fill="transparent"/>'+
+    marks+='<g data-index="'+i+'"><rect x="'+(x-9)+'" y="'+(y-26)+'" width="940" height="52" '+hitPaint+'/>'+
       text(x,y+8,g.label,22,c)+path('M'+x+' '+(y+27)+'h922','none','#d7cbb2',1)
     if(unit)marks+=many(n,j=>'<rect x="'+(x+320+j*cell)+'" y="'+(y-12)+'" width="'+(cell-4)+'" height="24" rx="3" fill="'+c+'"/>')
     else marks+='<rect x="'+(x+320)+'" y="'+(y-12)+'" width="'+(524*n/p.max)+'" height="24" fill="'+c+'"/>'
@@ -319,7 +321,7 @@ function drawCross(p,art){
   const x=345,width=500+step*p.cols.length
   const top=334,h=top+72*p.groups.length+182
   const descriptions={matrix:'色阶矩阵',barcell:'格内条形',dots:'单位点阵'}
-  const outline=(x,y,w)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="66" fill="transparent" rx="4"/>'
+  const outline=(x,y,w)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="66" '+hitPaint+' rx="4"/>'
   const border=path('M48 155H'+(width-48)+'M48 273H'+(width-48)+'M48 '+(h-120)+'H'+(width-48),'none',ink,2)
   const short=s=>Array.from(s).length<=6?s:Array.from(s).slice(0,5).join('')+'…'
   let ill=art?headerInk(p,width):''
@@ -485,7 +487,7 @@ function drawFocus(p,art=true){
   const show=art&&p.horse,top=690,height=(show?top:223)+76*p.groups.length+133
   const axis=[536,777,1018],rule=y=>path('M52 '+y+'H1148','none','#b8b598',1.2)
   const num=i=>String(i+1).padStart(2,'0')
-  const hit=(i,x,y,w,h,col)=>'<g data-index="'+i+'"'+(col===undefined?'':' data-col="'+col+'"')+'><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="transparent"/>'
+  const hit=(i,x,y,w,h,col)=>'<g data-index="'+i+'"'+(col===undefined?'':' data-col="'+col+'"')+'><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" '+hitPaint+'/>'
   const tag=(i,x,y)=>oval(x,y,18,18,ink)+text(x,y+6,num(i),16,cream,'middle')
   const bindings=[[57,346,191,346,316,346,459,230],[57,164,191,164,227,164,331,150],
     [1041,132,1020,132,971,132,860,182],[1041,343,1020,343,906,343,602,205]]

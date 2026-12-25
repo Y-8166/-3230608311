@@ -1,4 +1,4 @@
-import {ink,cream,rust,green,oval,text,xml,path,many} from './art.mjs'
+import {ink,cream,rust,green,oval,text,xml,path,many,hitPaint} from './art.mjs'
 // Original vector plate. All coordinates are local to the 1200 × 480 illustration.
 function lushu(){
   const dark='#102f32',jade='#205654',pale='#e9d6a7',red='#b44025',ochre='#cd8740'
@@ -49,7 +49,7 @@ export function drawFocus(p,art=true){
   const show=art&&p.horse,top=690,height=(show?top:223)+76*p.groups.length+133
   const axis=[536,777,1018],rule=y=>path('M52 '+y+'H1148','none','#b8b598',1.2)
   const num=i=>String(i+1).padStart(2,'0')
-  const hit=(i,x,y,w,h,col)=>'<g data-index="'+i+'"'+(col===undefined?'':' data-col="'+col+'"')+'><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" fill="transparent"/>'
+  const hit=(i,x,y,w,h,col)=>'<g data-index="'+i+'"'+(col===undefined?'':' data-col="'+col+'"')+'><rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" rx="4" '+hitPaint+'/>'
   const tag=(i,x,y)=>oval(x,y,18,18,ink)+text(x,y+6,num(i),16,cream,'middle')
   const bindings=[[57,346,191,346,316,346,459,230],[57,164,191,164,227,164,331,150],
     [1041,132,1020,132,971,132,860,182],[1041,343,1020,343,906,343,602,205]]

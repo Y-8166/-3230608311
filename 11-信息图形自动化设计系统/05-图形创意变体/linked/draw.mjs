@@ -3,7 +3,9 @@ const esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll
 const t=(x,y,s,z,c,align='middle',bold=false)=>'<text x="'+x+'" y="'+y+'" font-size="'+z+'" fill="'+c+'" text-anchor="'+align+'"'+(bold?' font-weight="bold" font-family="STSong,SimSun,serif"':'')+'>'+esc(s)+'</text>'
 const path=(d,c='none',stroke='none',w=1)=>'<path d="'+d+'" fill="'+c+'" stroke="'+stroke+'" stroke-width="'+w+'"/>'
 const circle=(x,y,r,c)=>'<circle cx="'+x+'" cy="'+y+'" r="'+r+'" fill="'+c+'"/>'
-const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" fill="'+c+'" rx="'+r+'"/>'
+// A zero-opacity fill keeps the interior clickable and the selection stroke visible in both SVG and HTML.
+const paint=c=>c==='transparent'?'fill="#000000" fill-opacity="0" pointer-events="visiblePainted"':'fill="'+c+'"'
+const rect=(x,y,w,h,c,r=0)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="'+h+'" '+paint(c)+' rx="'+r+'"/>'
 const group=(key,body)=>'<g data-pick="'+key+'">'+body+'</g>'
 const rule=(x,y,w,c)=>path('M'+x+' '+y+'h'+w,'none',c,1)
 const repeat=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')

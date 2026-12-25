@@ -11,10 +11,17 @@ import {page} from './page.mjs'
 const read=name=>readFileSync(new URL(name,import.meta.url),'utf8').replaceAll('\r\n','\n')
 const data=sources()
 function marks(svg){return svg.split('<g id="marks">')[1].split('</g><text x="60"')[0]}
+function checkHitAreas(svg,count){
+  assert(!svg.includes('fill="transparent"'),'透明命中区须兼容 SVG 1.1 导出')
+  const hits=[...svg.matchAll(/<rect\b[^>]* fill-opacity="0"[^>]*\/>/g)].map(m=>m[0])
+  assert.equal(hits.length,count)
+  assert(hits.every(s=>s.includes('fill="#000000"')&&s.includes('pointer-events="visiblePainted"')&&!s.includes(' opacity=')))
+}
 for(const [i,item] of data.entries()){
   const config={...item,...propose(item.rows)}
   const plan=analyze(item.rows,config)
   const svg=draw(plan)
+  checkHitAreas(svg,plan.groups.length)
   assert.equal(marks(svg),marks(draw(plan,false)))
   assert.equal(plan.total,[45,26,33][i])
   assert.equal(plan.records,[293,26,33][i])
@@ -60,6 +67,7 @@ for(const [i,item] of data.entries()){
   const p=analyze(item.rows,cfg)
   assert.equal(p.layout,['barcell','barcell','dots'][i])
   const svg=draw(p)
+  checkHitAreas(svg,p.groups.length*(1+p.cols.length))
   files[['overview.svg','chapters.svg','features.svg'][i]]=svg
   assert.equal(marks(svg),marks(draw(p,false)))
   assert.equal(p.cells.flat().reduce((n,a)=>n+a.records,0),item.rows.length)
@@ -85,6 +93,7 @@ for(const [i,item] of data.entries()){
     const chosen=analyze(item.rows,{...cfg,layout:ref.layout})
     assert.deepEqual(chosen.cells,p.cells)
     const out=draw(chosen)
+    checkHitAreas(out,chosen.groups.length*(1+chosen.cols.length))
     const cells=[...out.matchAll(/<g data-index="(\d+)" data-col="(\d+)">(.*?)<\/g>/g)]
     assert.equal(cells.length,p.cells.flat().length)
     for(const [,row,col,body] of cells){
@@ -112,6 +121,9 @@ assert.throws(()=>focusRefs(data[0].rows,[]))
 const coverage=new Set()
 for(const id of subjects){
   const p=focusPlan(traits,id),plate=drawFocus(p)
+  const hitCount=p.groups.length*(1+p.cols.length)
+  checkHitAreas(plate,hitCount+(id==='S01-05'?2*p.groups.length:0))
+  checkHitAreas(drawFocus(p,false),hitCount)
   const matrix=svg=>svg.split('<g id="marks" transform="')[1].split('">').slice(1).join('">').split('</g><text x="54"')[0]
   assert.equal(matrix(plate),matrix(drawFocus(p,false)))
   assert.equal(plate.includes('id="illustration"'),id==='S01-05')

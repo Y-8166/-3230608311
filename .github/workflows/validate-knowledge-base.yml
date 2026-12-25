@@ -14,3 +14,12 @@ jobs:
         run: python scripts/validate_repo.py
       - name: Self-test cross-system candidate router
         run: python scripts/recommend_design.py --self-test
+  check-automation:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate complete infographic automation suite
+        run: node '11-信息图形自动化设计系统/check.mjs'

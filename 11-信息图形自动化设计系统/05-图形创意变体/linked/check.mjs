@@ -13,6 +13,12 @@ for(const [i,rows] of readEvidence().entries()){
   const svg=graphic(rows,plan)
   const page=html(rows,plan)
   assert(!/\b(NaN|undefined)\b|<script|<image/.test(svg))
+  for(const output of [svg,page]){
+    assert(!output.includes('fill="transparent"'),'透明命中区须兼容 SVG 1.1 导出')
+    const hits=[...output.matchAll(/<rect\b[^>]* fill-opacity="0"[^>]*\/>/g)].map(m=>m[0])
+    assert.equal(hits.length,i?rows.length-2:plan.bins.length)
+    assert(hits.every(s=>s.includes('fill="#000000"')&&s.includes('pointer-events="visiblePainted"')&&!s.includes(' opacity=')))
+  }
   function reject(f){
     const clone=structuredClone(rows)
     f(clone)

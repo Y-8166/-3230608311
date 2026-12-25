@@ -1,12 +1,14 @@
 #!/usr/bin/env python3
 """P3 cross-system infographic candidate router.
 
-Uses only repository CASE frontmatter and verified module entrypoints.
+Uses repository CASE frontmatter and verified module entrypoints.
+Opt-in visual research also searches existing module evidence indexes.
 Its output is a design-review proposal, never proof of statistical validity.
 """
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 import re
 import sys
@@ -17,6 +19,15 @@ CASE_DIR = ROOT / "02-信息图形类型案例" / "案例记录"
 TYPE_ROOT = ROOT / "02-信息图形类型案例"
 CHART_DOC = "04-统计图形分析/图表与视觉编码.md"
 STYLE_DOC = "06-通用视觉风格克隆系统/01-风格克隆系统.md"
+SPATIAL_DOC = "00-信息图形设计链路/05-判型与数据血缘速查.md"
+SPATIAL_BASES = {"verified-geography", "relative-position", "unverified-or-decorative"}
+MODULE_DIR = ROOT / "04-统计图形分析" / "专题研究" / "SCMP-复杂图表与插画关联"
+MODULE_INDEX = MODULE_DIR / "第三批32图_225模块索引.csv"
+VISUAL_INDEX = MODULE_DIR / "第三批32图_225条视觉关联证据索引.csv"
+MODULE_FIELDS = ("模块", "职责", "编码", "连接", "边界风险")
+VISUAL_FIELDS = ("实际位置", "可见视觉线索", "阅读机制", "数据连接键", "删改风险", "判断边界")
+# These summary fields repeat at the CASE level, not at individual module level.
+CONTEXT_FIELDS = ("本质", "插画", "关系", "版式", "反事实", "迁移")
 ROLES = {"time", "category", "measure", "region", "hierarchy", "source",
          "target", "term", "weight", "start", "end", "step", "x", "y"}
 TASKS = {"trend", "compare", "spatial", "hierarchy", "flow",
@@ -127,9 +138,47 @@ def _candidates(logic: str, type_name: str) -> list[dict]:
     return ranked[:5]
 
 
+def _module_rows(path: Path) -> dict:
+    """Index unique CASE/module pairs and keep the original CSV line references."""
+    if not path.is_file():
+        return {}
+    rows, duplicate = {}, set()
+    with path.open(encoding="utf-8-sig", newline="") as handle:
+        reader = csv.DictReader(handle)
+        _ = reader.fieldnames  # Consume the header before tracking physical line numbers.
+        previous = reader.line_num
+        for row in reader:
+            reference = {"path": path.relative_to(ROOT).as_posix(),
+                         "line_start": previous + 1, "line_end": reader.line_num}
+            previous = reader.line_num
+            key = (row.get("case_id"), row.get("模块"))
+            if not all(key):
+                continue
+            if key in rows:
+                duplicate.add(key)
+            rows[key] = (row, reference)
+    return {k: v for k, v in rows.items() if k not in duplicate}
+
+
+def _module_evidence_by_case() -> dict:
+    """Join the two existing indexes without multiplying their module counts."""
+    evidence = _module_rows(VISUAL_INDEX)
+    by_case = {}
+    for key, (row, ref) in _module_rows(MODULE_INDEX).items():
+        if key not in evidence:
+            continue
+        visual, visual_ref = evidence[key]
+        if not row.get("主档相对路径") or row.get("用户原图") != visual.get("原图"):
+            continue
+        by_case.setdefault(key[0], []).append((row, visual, ref, visual_ref))
+    return by_case
+
+
 def _research_references(logic: str, type_name: str, keyword: str = "") -> list[dict]:
     """A separate, opt-in visual study shelf; never promotes the strict CASE gate."""
     result = []
+    modules = _module_evidence_by_case() if keyword else {}
+    word = keyword.casefold()
     files = TYPE_ROOT.glob("[0-9][0-9]-*/案例/CASE-*/00-案例概览与原图来源.md")
     for file in sorted(files):
         meta = _frontmatter(file.read_text(encoding="utf-8"))
@@ -147,7 +196,46 @@ def _research_references(logic: str, type_name: str, keyword: str = "") -> list[
         title = " ".join([meta.get("case_id", ""), meta.get("case_title", ""),
                           meta.get("source_title", ""), meta.get("type_primary", ""),
                           meta.get("type_secondary", "")])
-        if keyword and keyword.casefold() not in title.casefold():
+        title_hit = bool(word and word in title.casefold())
+        module_hits, case_context, all_modules = [], {}, []
+        module_rank = 0
+        for row, observation, ref, observation_ref in modules.get(meta.get("case_id"), []):
+            # Require the indexed CASE path and image to match the qualifying main record.
+            if ((MODULE_DIR / row["主档相对路径"]).resolve() != file.resolve()
+                    or row.get("用户原图") != image.name):
+                continue
+            fields = {k: row.get(k) or "" for k in MODULE_FIELDS}
+            observed = {k: observation.get(k) or "" for k in VISUAL_FIELDS}
+            # Some analysis describes the complete CASE and repeats on every module row.
+            # Keep such matches separate so a keyword cannot inflate module hit counts.
+            for key in CONTEXT_FIELDS:
+                value = row.get(key) or ""
+                if word in value.casefold():
+                    case_context.setdefault((key, value), {"field": key, "value": value, "source": ref})
+            matched_fields = [key for key, value in fields.items() if word in value.casefold()]
+            matched_fields += [key for key, value in observed.items() if word in value.casefold()]
+            item = {
+                "module": row["模块"],
+                "module_number": observation.get("模块序号"),
+                "role": fields["职责"],
+                "encoding": fields["编码"],
+                "connection_key": observation.get("数据连接键") or fields["连接"],
+                "index_connection": fields["连接"],
+                "boundary": observation.get("判断边界") or fields["边界风险"],
+                "index_boundary": fields["边界风险"],
+                "location": observation.get("实际位置"),
+                "visual_cue": observation.get("可见视觉线索"),
+                "reading_mechanism": observation.get("阅读机制"),
+                "risk_if_changed": observation.get("删改风险"),
+                "matched_fields": matched_fields,
+                "sources": [ref, observation_ref],
+            }
+            all_modules.append(item)
+            if matched_fields:
+                module_hits.append(item)
+                module_rank = max(module_rank, 3 if row["模块"].casefold() == word
+                                  else 2 if "模块" in matched_fields else 1)
+        if word and not (title_hit or module_hits or case_context):
             continue
         matched = []
         rank = 0
@@ -165,17 +253,24 @@ def _research_references(logic: str, type_name: str, keyword: str = "") -> list[
             if isinstance(secondary, list) and type_name in secondary:
                 matched.append("辅助表现类型相同")
                 rank += 1
-        if keyword:
-            matched.append("研究检索词命中")
-            rank += 3
+        if title_hit:
+            matched.append("题名／CASE ID／类型检索命中")
+        if module_hits:
+            matched.append("模块证据检索命中")
+        if case_context:
+            matched.append("案例整体关联／迁移分析检索命中")
         if not matched:
             continue
         result.append({
             "case_id": meta["case_id"],
             "case_title": meta.get("case_title"),
             "path": file.relative_to(ROOT).as_posix(),
+            "image_path": image.relative_to(ROOT).as_posix(),
             "visual_analysis": visual.relative_to(ROOT).as_posix(),
             "matched_on": matched,
+            "module_evidence": module_hits or (all_modules if title_hit or case_context else []),
+            "module_match_count": len(module_hits),
+            "case_context_matches": list(case_context.values()),
             "classification_status": meta["classification_status"],
             "image_status": meta["image_status"],
             "source_verification_status": meta.get("source_verification_status", "unverified"),
@@ -183,13 +278,15 @@ def _research_references(logic: str, type_name: str, keyword: str = "") -> list[
             "rights_status": meta.get("rights_status", "unverified"),
             "reference_status": "visual-study-only",
             "case_gate": "not-strictly-qualified",
-            "caution": "仅供视觉逻辑与版面参考；非已验证源数据、可商用许可或项目验收证据；不进入 case_candidates。",
-            "_rank": rank,
+            "caution": "仅供视觉逻辑与版面参考；非已验证源数据、可商用许可或项目验收证据；不进入 case_candidates。模块命中数不是案例数，整体分析命中不计作模块命中。",
+            "_rank": (max(module_rank, 2 if title_hit else 0), rank),
         })
-    result.sort(key=lambda x: (-x["_rank"], x["case_id"]))
-    for r in result:
-        r.pop("_rank")
-    return result[:10]
+    result.sort(key=lambda x: (-x["_rank"][0], -x["_rank"][1], x["case_id"]))
+    unique = {}
+    for item in result:
+        item.pop("_rank")
+        unique.setdefault(item["case_id"], item)
+    return list(unique.values())[:10]
 
 
 def _chart(name: str, why: str, caution: str, *, external: bool = False) -> dict:
@@ -202,7 +299,8 @@ def _chart(name: str, why: str, caution: str, *, external: bool = False) -> dict
     }
 
 
-def _choose_charts(task: str, count: dict[str, int]) -> tuple[list[dict], list[str]]:
+def _choose_charts(task: str, count: dict[str, int],
+                   spatial_basis: str = "unverified-or-decorative") -> tuple[list[dict], list[str]]:
     has = lambda role: count.get(role, 0) > 0
     charts, gaps = [], []
     if task == "trend":
@@ -251,12 +349,18 @@ def _choose_charts(task: str, count: dict[str, int]) -> tuple[list[dict], list[s
         if not charts:
             gaps.append("Sankey 需要 source + target；Alluvial 需要至少两个 step")
     elif task == "spatial":
-        if has("region"):
-            charts.append(_chart("地理设色图／地理点图", "有地区字段时可考虑真实地理编码",
-                                 "RAWGraphs 本库所审32个内置图表不含专用设色地图；底图、投影、区域版本须另查",
+        if not has("region"):
+            gaps.append("空间可视化需要 region 字段及明确的空间参照依据")
+        elif spatial_basis == "verified-geography":
+            charts.append(_chart("地理设色图／地理点图", "已声明真实坐标或对应行政区界，并提供证据位置",
+                                 "RAWGraphs 本库所审32个内置图表不含专用设色地图；仍须核验地理编码、底图、投影和区域版本",
+                                 external=True))
+        elif spatial_basis == "relative-position":
+            charts.append(_chart("非测绘方位示意／拓扑关系图", "仅依据来源中可回指的相对方位、地点连接或篇章路径",
+                                 "必须标明示意非测绘；不得虚构经纬度、绝对距离或现代区界；不能凭篇章次序补造位置关系，不自动满足真实地图要求",
                                  external=True))
         else:
-            gaps.append("空间可视化需 region 及真实地理编码依据")
+            gaps.append("空间选型需要确认空间参照：真实地理依据或原文相对方位；未知或装饰底图不得直接生成地图候选")
     elif task == "text":
         if has("term") and has("weight"):
             charts.append(_chart("Bar chart", "以词项为 Bars，weight 为 Size 核对排序",
@@ -291,6 +395,14 @@ def recommend(query: dict) -> dict:
         return {"status": "invalid_input", "errors": ["include_research_references 必须为布尔值；reference_query 必须为字符串"]}
     if reference_keyword.strip() and not include_research:
         return {"status": "invalid_input", "errors": ["reference_query 需同时显式开启 include_research_references"]}
+    # Old callers remain valid, but a region field alone no longer asserts real geography.
+    spatial_basis = query.get("spatial_basis", "unverified-or-decorative")
+    spatial_ref = query.get("spatial_evidence_ref", "")
+    if not isinstance(spatial_basis, str) or spatial_basis not in SPATIAL_BASES:
+        return {"status": "invalid_input", "errors": ["spatial_basis 必须是: " + ", ".join(sorted(SPATIAL_BASES))]}
+    if not isinstance(spatial_ref, str):
+        return {"status": "invalid_input", "errors": ["spatial_evidence_ref 必须为字符串来源位置"]}
+    spatial_ref = spatial_ref.strip()
     supplied = query.get("fields", [])
     if not isinstance(supplied, list):
         return {"status": "invalid_input", "errors": ["fields 必须是数组"]}
@@ -312,8 +424,13 @@ def recommend(query: dict) -> dict:
         return {"status": "invalid_input", "errors": errors}
     count = {r: sum(f["role"] == r for f in fields) for r in ROLES}
     has = lambda role: count.get(role, 0) > 0
+    has_data = query.get("has_data") is True
+    has_source = query.get("has_source") is True
+    spatial_ready = (task == "spatial" and has("region") and has_data and has_source
+                     and spatial_basis != "unverified-or-decorative" and bool(spatial_ref))
+    effective_spatial_basis = spatial_basis if spatial_ready else "unverified-or-decorative"
     logic = "待判"
-    if task == "spatial" and has("region"):
+    if spatial_ready:
         logic = "地理"
     elif task == "trend" and (has("time") or (has("start") and has("end"))):
         logic = "编年"
@@ -327,17 +444,19 @@ def recommend(query: dict) -> dict:
         logic = "编目"  # Provisional, depends on the actual corpus and source.
     # Source-target flow is a network relation, not automatically one of the five.
     typ = TYPE_BY_TASK[task]
+    if task == "spatial" and not spatial_ready:
+        typ = ""  # A decorative/unknown reference does not establish a primary location type.
     if task == "text" and has("term") and has("weight"):
         typ = "17-词云信息图-Word-Cloud-Infographic"
     elif task == "lookup" and query.get("alphabetical_index_verified") is True:
         typ = "02-文本型信息图形"
-    charts, gaps = _choose_charts(task, count)
+    charts, gaps = _choose_charts(task, count, effective_spatial_basis)
+    if task == "spatial" and spatial_basis != "unverified-or-decorative" and not spatial_ref:
+        gaps.append("已声明空间关系，但需要 spatial_evidence_ref 指向坐标、区界或原文方位依据")
     if logic == "待判":
         gaps.insert(0, "缺少足够关系依据，五类主数据逻辑待人工判定")
     if query.get("alphabetical_index_verified") is True and task != "lookup":
         gaps.append("只有真正的字母/音序查找任务才能将 alphabetic 索引判为主逻辑")
-    has_data = query.get("has_data") is True
-    has_source = query.get("has_source") is True
     if not has_data:
         gaps.append("未确认实际数据：这里只给选型候选，不可声称已复原原作/完成统计")
     if not has_source:
@@ -377,7 +496,9 @@ def recommend(query: dict) -> dict:
         gaps.append("仓库当前没有已观察且主逻辑/主类型相符的 CASE，禁止虚构参考案例")
     if task == "text" and typ.startswith("17-"):
         gaps.append("CASE-0017 已补艺术排版用户参考图，源语料和统计词频映射未核，不属于已验证统计词云案例")
-    if gaps and any(("需要" in x or "缺少足够" in x) for x in gaps if
+    if task == "spatial" and not spatial_ready:
+        status = "needs_input"
+    elif gaps and any(("需要" in x or "缺少足够" in x) for x in gaps if
                     "没有已观察" not in x and "未确认" not in x and "ISOTYPE" not in x):
         status = "needs_input"
     elif not has_data or not has_source:
@@ -393,6 +514,11 @@ def recommend(query: dict) -> dict:
         "fields": fields,
         "has_data": has_data,
         "has_source": has_source,
+        "spatial_basis": ({"declared": spatial_basis, "evidence_ref": spatial_ref,
+                           "effective": effective_spatial_basis,
+                           "status": "candidate-basis-requires-review" if spatial_ready else "needs-evidence",
+                           "reference": SPATIAL_DOC}
+                          if task == "spatial" else None),
         "primary_logic": logic,
         "primary_type": typ,
         "type_parent": "11-文字可视化" if typ.startswith("17-") else None,
@@ -432,7 +558,11 @@ def self_test() -> None:
                                            {"name": "value", "role": "measure"}],
           "has_data": True, "has_source": True}, "层级", "Treemap"),
         ({"task": "spatial", "fields": [{"name": "county", "role": "region"}],
-          "has_data": True, "has_source": True}, "地理", "地理设色图／地理点图"),
+          "has_data": True, "has_source": True, "spatial_basis": "verified-geography",
+          "spatial_evidence_ref": "测试：已核县级行政区界与区域代码"}, "地理", "地理设色图／地理点图"),
+        ({"task": "spatial", "fields": [{"name": "经文山名", "role": "region"}],
+          "has_data": True, "has_source": True, "spatial_basis": "relative-position",
+          "spatial_evidence_ref": "测试：可回指古籍篇章方位原文"}, "地理", "非测绘方位示意／拓扑关系图"),
         ({"task": "text", "fields": [{"name": "token", "role": "term"},
                                       {"name": "frequency", "role": "weight"}],
           "has_data": False, "has_source": False}, "编目", "统计词云"),
@@ -460,6 +590,24 @@ def self_test() -> None:
     assert recommend({"task": "lookup", "fields": [{"name": "x", "role": "category"}],
                       "alphabetical_index_verified": True})["primary_logic"] == "字母表"
     assert recommend({"task": "compare", "fields": [{"name": "x", "role": "unknown"}]})["status"] == "invalid_input"
+    spatial_base = {"task": "spatial", "fields": [{"name": "经文山名", "role": "region"}],
+                    "has_data": True, "has_source": True}
+    for extra in ({}, {"spatial_basis": "unverified-or-decorative", "spatial_evidence_ref": "背景装饰"},
+                  {"spatial_basis": "verified-geography"},
+                  {"spatial_basis": "relative-position", "spatial_evidence_ref": "   "},
+                  {"spatial_basis": "verified-geography", "spatial_evidence_ref": "已声明区界",
+                   "has_source": False},
+                  {"spatial_basis": "relative-position", "spatial_evidence_ref": "已声明原文",
+                   "has_data": False},
+                  {"spatial_basis": "verified-geography", "spatial_evidence_ref": "已声明区界",
+                   "fields": []}):
+        unresolved = recommend({**spatial_base, **extra})
+        assert unresolved["status"] == "needs_input", unresolved
+        assert unresolved["primary_logic"] == "待判" and not unresolved["primary_type"], unresolved
+        assert not unresolved["chart_candidates"] and not unresolved["case_candidates"], unresolved
+        assert unresolved["spatial_basis"]["status"] == "needs-evidence"
+    assert recommend({**spatial_base, "spatial_basis": []})["status"] == "invalid_input"
+    assert recommend({**spatial_base, "spatial_evidence_ref": True})["status"] == "invalid_input"
     base = {"task": "compare", "fields": [{"name": "对象", "role": "category"}]}
     strict = recommend(base)
     assert not strict["research_reference_candidates"]
@@ -472,11 +620,38 @@ def self_test() -> None:
     named = recommend({**base, "include_research_references": True, "reference_query": "世界杯教练"})
     assert len(named["research_reference_candidates"]) == 1
     assert named["research_reference_candidates"][0]["case_id"] == "06-CASE-0004"
+    assert named["research_reference_candidates"][0]["module_evidence"], named
+    assert named["research_reference_candidates"][0]["module_match_count"] == 0
+    for keyword, expected_case, expected_module, match_field in [
+        ("局部放大", "10-CASE-0003", "白圆局部放大", "模块"),
+        ("矩阵", "01-CASE-0008", "蛇形12月带", "职责"),
+    ]:
+        hits = recommend({**base, "include_research_references": True, "reference_query": keyword})
+        assert hits["case_candidates"] == strict["case_candidates"], hits
+        candidates = hits["research_reference_candidates"]
+        assert len({item["case_id"] for item in candidates}) == len(candidates)
+        for item in candidates:
+            assert item["reference_status"] == "visual-study-only"
+            assert item["case_gate"] == "not-strictly-qualified"
+            assert item["case_id"] not in {x["case_id"] for x in strict["case_candidates"]}
+            assert len({m["module"] for m in item["module_evidence"]}) == len(item["module_evidence"])
+            assert item["module_match_count"] == sum(bool(m["matched_fields"]) for m in item["module_evidence"])
+        selected = next(item for item in candidates if item["case_id"] == expected_case)
+        module = next(m for m in selected["module_evidence"] if m["module"] == expected_module)
+        assert match_field in module["matched_fields"], module
+        assert module["connection_key"] and module["boundary"] and len(module["sources"]) == 2, module
+        for source in module["sources"]:
+            lines = (ROOT / source["path"]).read_text(encoding="utf-8-sig").splitlines()
+            original = "\n".join(lines[source["line_start"] - 1:source["line_end"]])
+            assert expected_case in original and expected_module in original, source
+        if keyword == "局部放大":
+            assert "不能重复累计" in module["boundary"], module
+
     absent = recommend({**base, "include_research_references": True, "reference_query": "不存在的测试关键词"})
     assert not absent["research_reference_candidates"]
     assert recommend({**base, "include_research_references": "true"})["status"] == "invalid_input"
     assert recommend({**base, "reference_query": "世界杯教练"})["status"] == "invalid_input"
-    print("OK: P3 router scenarios, strict/research evidence separated, graph names, CASE paths and Gestalt paths")
+    print("OK: P3 router scenarios, spatial evidence gates, strict/research separation and module citations, graph names, CASE and Gestalt paths")
 
 
 def main() -> int:

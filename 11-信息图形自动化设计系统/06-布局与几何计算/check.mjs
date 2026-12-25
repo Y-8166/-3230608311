@@ -8,6 +8,11 @@ const rows=sources()[2].rows
 const output={}
 for(const variant of ['A','B']){
   const {svg,blocks}=board(rows,variant)
+  // The reused portrait contains eight hit rectangles; they must never print as solid patches.
+  assert(!svg.includes('fill="transparent"'))
+  const hits=[...svg.matchAll(/<rect\b[^>]* fill-opacity="0"[^>]*\/>/g)].map(m=>m[0])
+  assert.equal(hits.length,8)
+  assert(hits.every(s=>s.includes('fill="#000000"')&&s.includes('pointer-events="visiblePainted"')&&!s.includes(' opacity=')))
   const cells=[...svg.matchAll(/data-features="([^"]*)">([^]*?)<\/g>/g)]
   assert.equal(cells.length,72)
   const ids=cells.flatMap(m=>m[1].split(' ').filter(Boolean))

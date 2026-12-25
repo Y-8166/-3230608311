@@ -3,6 +3,8 @@ const ink='#123e3c',green='#1e6c61',rust='#ba472d',gold='#e1ab56',cream='#fff0cc
 const path=(d,c='none',s='none',w=1)=>'<path d="'+d+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>'
 const oval=(x,y,a,b,c,s='none',w=1)=>'<ellipse cx="'+x+'" cy="'+y+'" rx="'+a+'" ry="'+b+'" fill="'+c+'" stroke="'+s+'" stroke-width="'+w+'"/>'
 const many=(n,f)=>Array.from({length:n},(_,i)=>f(i)).join('')
+// SVG 1.1-friendly invisible hit area; fill-opacity leaves the hover/focus stroke visible.
+const hitPaint='fill="#000000" fill-opacity="0" pointer-events="visiblePainted"'
 function books(){
   function volume(x,y,c,edge){
     return '<g transform="translate('+x+' '+y+')">'+
@@ -57,7 +59,7 @@ export function draw(p,art=true){
   marks+=path('M'+x+' 238h922','none','#968364',1.4)
   p.groups.forEach((g,i)=>{
     const y=y0+i*56,n=g.ids.length,c=n===p.max?rust:green
-    marks+='<g data-index="'+i+'"><rect x="'+(x-9)+'" y="'+(y-26)+'" width="940" height="52" fill="transparent"/>'+
+    marks+='<g data-index="'+i+'"><rect x="'+(x-9)+'" y="'+(y-26)+'" width="940" height="52" '+hitPaint+'/>'+
       text(x,y+8,g.label,22,c)+path('M'+x+' '+(y+27)+'h922','none','#d7cbb2',1)
     if(unit)marks+=many(n,j=>'<rect x="'+(x+320+j*cell)+'" y="'+(y-12)+'" width="'+(cell-4)+'" height="24" rx="3" fill="'+c+'"/>')
     else marks+='<rect x="'+(x+320)+'" y="'+(y-12)+'" width="'+(524*n/p.max)+'" height="24" fill="'+c+'"/>'
@@ -104,7 +106,7 @@ function drawCross(p,art){
   const x=345,width=500+step*p.cols.length
   const top=334,h=top+72*p.groups.length+182
   const descriptions={matrix:'色阶矩阵',barcell:'格内条形',dots:'单位点阵'}
-  const outline=(x,y,w)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="66" fill="transparent" rx="4"/>'
+  const outline=(x,y,w)=>'<rect x="'+x+'" y="'+y+'" width="'+w+'" height="66" '+hitPaint+' rx="4"/>'
   const border=path('M48 155H'+(width-48)+'M48 273H'+(width-48)+'M48 '+(h-120)+'H'+(width-48),'none',ink,2)
   const short=s=>Array.from(s).length<=6?s:Array.from(s).slice(0,5).join('')+'…'
   let ill=art?headerInk(p,width):''
@@ -148,4 +150,4 @@ function drawCross(p,art){
     '<rect width="100%" height="100%" fill="#fbf4e5"/>'+(ill?'<g id="illustration">'+ill+'</g>':'')+border+'<g id="marks">'+s+'</g></svg>\n'
 }
 
-export {ink,cream,rust,green,oval,text,xml,path,many}
+export {ink,cream,rust,green,oval,text,xml,path,many,hitPaint}
