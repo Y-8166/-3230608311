@@ -14,6 +14,7 @@ const suites=[
   '05-图形创意变体/study.test.mjs',
   '05-图形创意变体/structural.test.mjs',
   '05-图形创意变体/linked/check.mjs',
+  '05-图形创意变体/transfer/check.mjs',
   '08-自动化质量审核/test.mjs',
   '08-自动化质量审核/design.test.mjs',
   '../99-信息图形设计项目/3230608311-杨子杰+二十西游记妖魔信息可视化设计/08-设计实施/自动制图复核/check.mjs',
