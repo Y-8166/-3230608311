@@ -1,0 +1,32 @@
+[
+  {
+    "id": "column-1",
+    "name": "基本形体",
+    "value": 12
+  },
+  {
+    "id": "column-2",
+    "name": "头面",
+    "value": 6
+  },
+  {
+    "id": "column-3",
+    "name": "眼耳口",
+    "value": 6
+  },
+  {
+    "id": "column-4",
+    "name": "肢翼",
+    "value": 2
+  },
+  {
+    "id": "column-5",
+    "name": "尾部",
+    "value": 6
+  },
+  {
+    "id": "column-6",
+    "name": "纹色与体表",
+    "value": 1
+  }
+]

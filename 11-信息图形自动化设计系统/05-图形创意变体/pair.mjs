@@ -1,3 +1,5 @@
+import {atlas} from './atlas.mjs'
+import {verifyAtlas} from './verify-atlas.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {resolve,join} from 'node:path'
@@ -25,9 +27,11 @@ export function pair(rows,spec){
     unique(rows.flatMap(c=>c.events))
   }
   const result={}
+  const portable=['plumes','slips','reeds'].includes(spec.type)
   for(const theme of [false,true]){
-    const svg=draw(rows,spec,theme)
-    verify(svg,rows,spec.type,theme)
+    const svg=(portable?atlas:draw)(rows,spec,theme)
+    if(portable)verifyAtlas(svg,rows,spec,theme)
+    else verify(svg,rows,spec.type,theme)
     result[theme?'variant.svg':'base.svg']=svg
   }
   return result

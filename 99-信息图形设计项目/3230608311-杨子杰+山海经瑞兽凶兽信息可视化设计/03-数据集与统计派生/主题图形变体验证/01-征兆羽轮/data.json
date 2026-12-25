@@ -1,0 +1,149 @@
+[
+  {
+    "id": "SHJ-001",
+    "name": "凤皇",
+    "chapter": "南山经",
+    "note": "出现则天下安宁",
+    "category": "祥瑞征兆"
+  },
+  {
+    "id": "SHJ-002",
+    "name": "九尾狐",
+    "chapter": "南山经",
+    "note": "食者不蛊",
+    "category": "其余记载"
+  },
+  {
+    "id": "SHJ-003",
+    "name": "九尾狐",
+    "chapter": "大荒东经",
+    "note": "未记载",
+    "category": "其余记载"
+  },
+  {
+    "id": "SHJ-004",
+    "name": "鹿蜀",
+    "chapter": "南山经",
+    "note": "佩之宜子孙",
+    "category": "其余记载"
+  },
+  {
+    "id": "SHJ-005",
+    "name": "旋龟",
+    "chapter": "南山经",
+    "note": "佩之不聋；可为底",
+    "category": "其余记载"
+  },
+  {
+    "id": "SHJ-006",
+    "name": "猼訑",
+    "chapter": "南山经",
+    "note": "佩之不畏",
+    "category": "其余记载"
+  },
+  {
+    "id": "SHJ-007",
+    "name": "灌灌",
+    "chapter": "南山经",
+    "note": "佩之不惑",
+    "category": "其余记载"
+  },
+  {
+    "id": "SHJ-008",
+    "name": "狸力",
+    "chapter": "南山经",
+    "note": "见则其县多土功",
+    "category": "社会事件征兆"
+  },
+  {
+    "id": "SHJ-009",
+    "name": "长右",
+    "chapter": "南山经",
+    "note": "见则郡县大水",
+    "category": "灾异征兆"
+  },
+  {
+    "id": "SHJ-010",
+    "name": "颙",
+    "chapter": "南山经",
+    "note": "见则天下大旱",
+    "category": "灾异征兆"
+  },
+  {
+    "id": "SHJ-011",
+    "name": "跂踵",
+    "chapter": "中山经",
+    "note": "见则其国大疫",
+    "category": "灾异征兆"
+  },
+  {
+    "id": "SHJ-012",
+    "name": "穷奇",
+    "chapter": "海内北经",
+    "note": "未记载",
+    "category": "其余记载"
+  },
+  {
+    "id": "SHJ-013",
+    "name": "驺吾",
+    "chapter": "海内北经",
+    "note": "乘之日行千里",
+    "category": "其余记载"
+  },
+  {
+    "id": "SHJ-014",
+    "name": "吉量",
+    "chapter": "海内北经",
+    "note": "乘之寿千岁",
+    "category": "其余记载"
+  },
+  {
+    "id": "SHJ-015",
+    "name": "毕方鸟",
+    "chapter": "海外南经",
+    "note": "未记载",
+    "category": "其余记载"
+  },
+  {
+    "id": "SHJ-016",
+    "name": "相柳",
+    "chapter": "海外北经",
+    "note": "血腥不可种五谷",
+    "category": "其余记载"
+  },
+  {
+    "id": "SHJ-017",
+    "name": "烛阴",
+    "chapter": "海外北经",
+    "note": "未记载",
+    "category": "其余记载"
+  },
+  {
+    "id": "SHJ-018",
+    "name": "夸父",
+    "chapter": "海外北经",
+    "note": "未记载",
+    "category": "其余记载"
+  },
+  {
+    "id": "SHJ-019",
+    "name": "刑天",
+    "chapter": "海外西经",
+    "note": "未记载",
+    "category": "其余记载"
+  },
+  {
+    "id": "SHJ-020",
+    "name": "夔",
+    "chapter": "大荒东经",
+    "note": "风雨关联",
+    "category": "其余记载"
+  },
+  {
+    "id": "SHJ-021",
+    "name": "应龙",
+    "chapter": "大荒东经",
+    "note": "旱而为应龙之状乃得大雨",
+    "category": "其余记载"
+  }
+]
