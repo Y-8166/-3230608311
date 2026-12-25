@@ -127,6 +127,71 @@ def _candidates(logic: str, type_name: str) -> list[dict]:
     return ranked[:5]
 
 
+def _research_references(logic: str, type_name: str, keyword: str = "") -> list[dict]:
+    """A separate, opt-in visual study shelf; never promotes the strict CASE gate."""
+    result = []
+    files = TYPE_ROOT.glob("[0-9][0-9]-*/案例/CASE-*/00-案例概览与原图来源.md")
+    for file in sorted(files):
+        meta = _frontmatter(file.read_text(encoding="utf-8"))
+        if (meta.get("classification_status"), meta.get("image_status")) != (
+            "verified", "user-provided-reference"
+        ):
+            continue
+        # Only case-local images and an actual visual analysis qualify.
+        image = (file.parent / meta.get("image_path", "")).resolve()
+        visual = file.parent / "07-Gestalt分析.md"
+        if not (image.is_file() and image.is_relative_to(file.parent.resolve()) and visual.is_file()):
+            continue
+        if meta.get("visual_evidence_status") != "module-specific-observation":
+            continue
+        title = " ".join([meta.get("case_id", ""), meta.get("case_title", ""),
+                          meta.get("source_title", ""), meta.get("type_primary", ""),
+                          meta.get("type_secondary", "")])
+        if keyword and keyword.casefold() not in title.casefold():
+            continue
+        matched = []
+        rank = 0
+        if logic != "待判" and meta.get("logic_primary") == logic:
+            matched.append("主数据逻辑相同")
+            rank += 2
+        if type_name and meta.get("type_primary") == type_name:
+            matched.append("主表现类型相同")
+            rank += 2
+        elif type_name:
+            try:
+                secondary = json.loads(meta.get("type_secondary", "[]"))
+            except (ValueError, TypeError):
+                secondary = []
+            if isinstance(secondary, list) and type_name in secondary:
+                matched.append("辅助表现类型相同")
+                rank += 1
+        if keyword:
+            matched.append("研究检索词命中")
+            rank += 3
+        if not matched:
+            continue
+        result.append({
+            "case_id": meta["case_id"],
+            "case_title": meta.get("case_title"),
+            "path": file.relative_to(ROOT).as_posix(),
+            "visual_analysis": visual.relative_to(ROOT).as_posix(),
+            "matched_on": matched,
+            "classification_status": meta["classification_status"],
+            "image_status": meta["image_status"],
+            "source_verification_status": meta.get("source_verification_status", "unverified"),
+            "data_status": meta.get("data_status", "unknown"),
+            "rights_status": meta.get("rights_status", "unverified"),
+            "reference_status": "visual-study-only",
+            "case_gate": "not-strictly-qualified",
+            "caution": "仅供视觉逻辑与版面参考；非已验证源数据、可商用许可或项目验收证据；不进入 case_candidates。",
+            "_rank": rank,
+        })
+    result.sort(key=lambda x: (-x["_rank"], x["case_id"]))
+    for r in result:
+        r.pop("_rank")
+    return result[:10]
+
+
 def _chart(name: str, why: str, caution: str, *, external: bool = False) -> dict:
     return {
         "name": name,
@@ -220,6 +285,12 @@ def recommend(query: dict) -> dict:
     task = query.get("task")
     if task not in TASKS:
         return {"status": "invalid_input", "errors": ["task 必须是: " + ", ".join(sorted(TASKS))]}
+    include_research = query.get("include_research_references", False)
+    reference_keyword = query.get("reference_query", "")
+    if not isinstance(include_research, bool) or not isinstance(reference_keyword, str):
+        return {"status": "invalid_input", "errors": ["include_research_references 必须为布尔值；reference_query 必须为字符串"]}
+    if reference_keyword.strip() and not include_research:
+        return {"status": "invalid_input", "errors": ["reference_query 需同时显式开启 include_research_references"]}
     supplied = query.get("fields", [])
     if not isinstance(supplied, list):
         return {"status": "invalid_input", "errors": ["fields 必须是数组"]}
@@ -301,6 +372,7 @@ def recommend(query: dict) -> dict:
         ],
     }
     cases = _candidates(logic, typ)
+    research_references = _research_references(logic, typ, reference_keyword.strip()) if include_research else []
     if not cases:
         gaps.append("仓库当前没有已观察且主逻辑/主类型相符的 CASE，禁止虚构参考案例")
     if task == "text" and typ.startswith("17-"):
@@ -326,6 +398,8 @@ def recommend(query: dict) -> dict:
         "type_parent": "11-文字可视化" if typ.startswith("17-") else None,
         "classification_status": "provisional" if logic == "待判" or task == "text" else "candidate",
         "case_candidates": cases,
+        "research_reference_candidates": research_references,
+        "research_reference_status": "enabled-visual-study-only" if include_research else "not-requested",
         "chart_candidates": charts,
         "gestalt_checks": gestalt,
         "isotype": pictograms,
@@ -386,7 +460,23 @@ def self_test() -> None:
     assert recommend({"task": "lookup", "fields": [{"name": "x", "role": "category"}],
                       "alphabetical_index_verified": True})["primary_logic"] == "字母表"
     assert recommend({"task": "compare", "fields": [{"name": "x", "role": "unknown"}]})["status"] == "invalid_input"
-    print("OK: P3 router scenarios, evidence gates, graph names, CASE paths and Gestalt paths")
+    base = {"task": "compare", "fields": [{"name": "对象", "role": "category"}]}
+    strict = recommend(base)
+    assert not strict["research_reference_candidates"]
+    opted = recommend({**base, "include_research_references": True})
+    assert strict["case_candidates"] == opted["case_candidates"], "研究参考不得改变严格推荐池"
+    for item in opted["research_reference_candidates"]:
+        assert item["image_status"] == "user-provided-reference"
+        assert item["case_gate"] == "not-strictly-qualified"
+        assert (ROOT / item["path"]).is_file() and (ROOT / item["visual_analysis"]).is_file()
+    named = recommend({**base, "include_research_references": True, "reference_query": "世界杯教练"})
+    assert len(named["research_reference_candidates"]) == 1
+    assert named["research_reference_candidates"][0]["case_id"] == "06-CASE-0004"
+    absent = recommend({**base, "include_research_references": True, "reference_query": "不存在的测试关键词"})
+    assert not absent["research_reference_candidates"]
+    assert recommend({**base, "include_research_references": "true"})["status"] == "invalid_input"
+    assert recommend({**base, "reference_query": "世界杯教练"})["status"] == "invalid_input"
+    print("OK: P3 router scenarios, strict/research evidence separated, graph names, CASE paths and Gestalt paths")
 
 
 def main() -> int:

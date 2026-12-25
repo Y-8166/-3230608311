@@ -4,6 +4,8 @@ from __future__ import annotations
 import re
 import sys
 import json
+import csv
+import hashlib
 from pathlib import Path
 from urllib.parse import unquote, urlparse
 
@@ -328,6 +330,83 @@ else:
         page = vscf_dir / name
         if page.is_file() and needle not in page.read_text(encoding='utf-8'):
             issues.append(f'VSCF section missing from {name}: {needle}')
+
+
+# Research-reference re-review: visually observed evidence is distinct from a data join.
+# Scope is opt-in metadata only; teaching/legacy cases keep their existing rules.
+def _table_rows_with_heading(doc, first_col, width):
+    lines = doc.splitlines()
+    out = []
+    active = False
+    for line in lines:
+        if line.startswith("| " + first_col + " |"):
+            active = True
+            continue
+        if not active:
+            continue
+        if not line.startswith("|"):
+            break
+        fields = [x.strip() for x in line.strip().strip("|").split("|")]
+        if all(re.fullmatch(r":?-+:?", x) for x in fields):
+            continue
+        if len(fields) != width or not all(fields):
+            raise ValueError(f"malformed table row: {line[:100]}")
+        out.append(fields)
+    return out
+
+visual_counts = {}
+for cid, (f, front) in case_meta.items():
+    if fm_scalar(front, "visual_evidence_status") != "module-specific-observation":
+        continue
+    status = fm_scalar(front, "source_verification_status")
+    allowed = {
+        "confirmed-same-print-page", "confirmed-digital-project",
+        "confirmed-author-portfolio", "confirmed-independent-project",
+        "archive-locator-unreachable", "award-or-index-only",
+        "confirmed-partial-companion", "unverified",
+    }
+    if status not in allowed:
+        issues.append(f"{cid}: missing/invalid source verification status")
+    for k in ("archive_authorization", "rights_status"):
+        if not fm_scalar(front, k):
+            issues.append(f"{cid}: missing separated {k}")
+    img = (f.parent / (fm_scalar(front, "image_path") or "")).resolve()
+    if not (img.is_file() and img.is_relative_to(f.parent.resolve())):
+        issues.append(f"{cid}: case-local reference image missing")
+    elif fm_scalar(front, "image_sha256") != hashlib.sha256(img.read_bytes()).hexdigest():
+        issues.append(f"{cid}: source reference image SHA256 mismatch")
+    try:
+        a = _table_rows_with_heading((f.parent / "03-统计图形分析.md").read_text(encoding="utf-8"), "模块原型／名称", 5)
+        b = _table_rows_with_heading((f.parent / "07-Gestalt分析.md").read_text(encoding="utf-8"), "图面模块", 7)
+        if not a or [r[0] for r in a] != [r[0] for r in b]:
+            issues.append(f"{cid}: visual evidence modules do not match chart analysis modules")
+        else:
+            for ar, br in zip(a, b):
+                if br[4] != ar[3]:
+                    issues.append(f"{cid}: separate link key differs for {ar[0]}")
+                if br[2] == ar[3] or br[3] == ar[3] or br[2] == br[3]:
+                    issues.append(f"{cid}: visual evidence duplicates data key/reading for {ar[0]}")
+            visual_counts[cid] = len(b)
+        lineage = (f.parent / "02-基础数据集.md").read_text(encoding="utf-8")
+        if "| L2-方法建议 |" in lineage:
+            issues.append(f"{cid}: planned L2 method mislabeled as actual dataset")
+    except (OSError, ValueError) as error:
+        issues.append(f"{cid}: visual evidence parse failed: {error}")
+
+review_index = ROOT / "04-统计图形分析/专题研究/SCMP-复杂图表与插画关联/第三批32图_225条视觉关联证据索引.csv"
+if review_index.is_file():
+    with review_index.open(encoding="utf-8-sig", newline="") as fh:
+        evidence = list(csv.DictReader(fh))
+    counts = {}
+    for row in evidence:
+        cid = row.get("case_id")
+        counts[cid] = counts.get(cid, 0) + 1
+    if len(counts) != 32 or len(evidence) != 225:
+        issues.append("third-batch visual evidence index must contain 32 cases and 225 modules")
+    for cid, count in counts.items():
+        if visual_counts.get(cid) != count:
+            issues.append(f"{cid}: visual evidence index count differs from 07")
+    print(f"OK: research-reference visual evidence index {len(counts)} cases / {len(evidence)} module rows")
 
 if issues:
     for i in issues:
