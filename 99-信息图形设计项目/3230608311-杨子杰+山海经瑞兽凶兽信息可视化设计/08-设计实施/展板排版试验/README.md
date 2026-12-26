@@ -1,5 +1,7 @@
 # 山海异形谱 · 形态辅助展板试排
 
+[按阅读任务比选四版](三脉分流/README.md) · [三脉分流 SVG](三脉分流/rivers.svg) · [离线选版工具](三脉分流/index.html)
+
 [六征环谱 · 按六圈读形态、按山系查数量](六征环谱/README.md) · [PNG 预览](六征环谱/preview.png) · [可编辑 SVG](六征环谱/wheel.svg)
 
 [同征篇 · 插画、同征连线和原词矩阵](同征篇/README.md) · [整板 SVG](同征篇/atlas.svg)
