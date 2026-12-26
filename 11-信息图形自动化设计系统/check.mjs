@@ -9,6 +9,7 @@ import {readDesign} from './04-视觉风格系统/design.mjs'
 const url=p=>new URL(p,import.meta.url)
 const read=p=>readFileSync(url(p),'utf8').replace(/^\uFEFF/,'').replaceAll('\r\n','\n')
 const suites=[
+  '06-布局与几何计算/check-wheel.mjs',
   '06-布局与几何计算/check-atlas.mjs',
   '06-布局与几何计算/check.mjs',
   '06-布局与几何计算/check-art-matrix.mjs',
