@@ -94,3 +94,24 @@ export function channels(rows,sinks,{left=72,width=1656,unit=26,gap=10,minima=[2
   }
   return {sources,stations,targets,paths,unit,search:{trials,before,crossings}}
 }
+
+// Reserve a complete, one-record-per-member axis for direct labels. Preserve
+// all IDs and the group membership in both views. Never drop a member silently.
+export function splitLabels(rows,sinks,axis,options){
+  assert(Array.isArray(rows)&&rows.length&&rows.length<=240&&Array.isArray(sinks)&&
+    sinks.length>1&&sinks.includes(axis)&&new Set(sinks).size===sinks.length,'分离轴或数据范围无效')
+  const marks=new Map(),ids=new Set(),bands=[]
+  for(const r of rows){
+    assert([r.id,r.group,r.member,r.sink].every(valid)&&!ids.has(r.id),'编号重复或字段缺失')
+    ids.add(r.id)
+    if(r.sink!==axis){bands.push(r);continue}
+    assert(!marks.has(r.member),'同一条目在直标轴有多条记录')
+    marks.set(r.member,r)
+  }
+  const members=new Set(bands.map(r=>r.member))
+  assert(members.size===marks.size&&bands.every(r=>marks.get(r.member)?.group===r.group),
+    '每个条目须有一条直标和至少一条流带，且所属组一致')
+  const flow=channels(bands,sinks.filter(k=>k!==axis),options)
+  const labels=flow.stations.map(m=>({...marks.get(m.key),x:m.x}))
+  return {...flow,axis,labels}
+}

@@ -2,6 +2,7 @@ import assert from 'node:assert/strict'
 import {readFileSync,writeFileSync,mkdirSync} from 'node:fs'
 import {join} from 'node:path'
 import {suggest,traitReferences} from './case-guide.mjs'
+import {tracePage} from './trait-trace.mjs'
 import {traits,callouts} from './traits.mjs'
 import {relationView,overlay} from './trait-view.mjs'
 import {parseTable} from '../05-图形创意变体/transfer/logic.mjs'
@@ -20,7 +21,9 @@ if(analyze){
   const guide=traitReferences(data,labels)
   const chart=relationView(data)
   const marks=layer?overlay(layer,labels):null
+  const page=tracePage(data,chart,marks??'')
   mkdirSync(dest)
+  put('trace.html',page)
   put('plan.json',JSON.stringify({data,guide,layer,labels},null,2)+'\n')
   put('relations.svg',chart)
   if(marks)put('overlay.svg',marks)
