@@ -17,7 +17,7 @@ export function evidence(){
   for(const r of second){
     const a=index.get(key(r.case_id,r.模块))
     assert(a,'找不到模块视觉证据 '+r.case_id+' '+r.模块)
-    rows.push({id:r.case_id,title:r.中文题名,module:r.模块,cue:a.实际位置+' '+a.可见视觉线索,
+    rows.push({id:r.case_id,title:r.中文题名,module:r.模块,encoding:r.编码,join:a.数据连接键,cue:a.实际位置+' '+a.可见视觉线索,
       reading:a.阅读机制,risk:a.判断边界||r.边界风险,source:'视觉关联证据'})
   }
   return rows
@@ -46,7 +46,7 @@ export function references(rows,mode,terms=[]){
     const signal=r.module.match(signals[mode])||r.cue.match(signals[mode])
     if(!signal)continue
     const hits=termsSet.filter(t=>(r.module+' '+r.reading+' '+r.cue).includes(t))
-    ranked.push({...r,signal:signal[0],hits,priority:hits.length*3+Number(signals[mode].test(r.module))})
+    ranked.push({...r,scope:'仅供构图观察',signal:signal[0],hits,priority:hits.length*3+Number(signals[mode].test(r.module))})
   }
   ranked.sort((a,b)=>b.priority-a.priority)
   const seen=new Set()
@@ -58,11 +58,32 @@ export function suggest({task,terms=[],...spec},rows=evidence()){
   const tested=preferences[task].map((mode,rank)=>{
     const refs=references(rows,mode,terms)
     const result=place({...spec,mode})
-    // A direct topic match can promote a neighbouring method, never rescue a collision.
-    const relevance=Math.min(2,refs[0]?.hits.length||0)
-    const priority=rank*2-(refs.length?1:0)-relevance*1.5
-    return {...result,refs,priority}
+    // Geometry cannot establish a data mapping.
+    return {...result,refs,priority:rank}
   })
   return {candidates:tested.filter(p=>p.blocks.length).sort((a,b)=>a.priority-b.priority),
     rejected:tested.filter(p=>!p.blocks.length)}
+}
+
+// Only independently reviewed mappings can enter this list. Use the exact module,
+// including the local evidence on how to read it. No keyword fallback.
+export function traitReferences(data,labels=[],rows=evidence()){
+  const matches=[],blocked=[]
+  function review(id,module,condition,mapping,missing){
+    const found=rows.filter(r=>r.id===id&&r.module===module)
+    if(found.length!==1||!found[0].encoding||!found[0].join){
+      blocked.push({id,module,reason:'缺少唯一的编码或连接证据'})
+    }else if(condition)matches.push({...found[0],mapping})
+    else blocked.push({id,module,reason:missing})
+  }
+  review('12-CASE-0005','底部图鉴卡',data.subjects>1&&data.coverage.length>1,
+    '条目ID × 展示列统一对照，每格列出特征ID对应的展示词。空格标未采录。','缺少多条目或多类别')
+  review('12-CASE-0003','头部局部',labels.length>0,
+    '仅迁移局部引线。特征ID定位到原画坐标并显示原文，不推断未画出的结构。','缺少经定位的插画锚点')
+  review('12-CASE-0005','贯页S形主体',labels.length>1,
+    '按原画部位排列旁注，保留插画比例和轮廓，不套用蛇身曲线。','同一插画需提供至少两个部位锚点')
+  review('01-CASE-0022','十个八边形The rank属性面板',false,null,'无统一评分量表与方向，排除分值和半径')
+  review('01-CASE-0015','32国径向届次',false,null,'无届次与成绩阶段，排除角度和半径编码')
+  review('06-CASE-0005','双斜轴交叉电影评分',false,null,'无同一对象两组同量纲评分，排除斜轴')
+  return {matches,blocked}
 }
